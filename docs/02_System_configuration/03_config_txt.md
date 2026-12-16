@@ -259,6 +259,34 @@ throttling_temp=86000
 shutdown_temp=112000
 ```
 
+<DocScope versions=">= 3.6.0" products="RDK-X5">
+
+## 启动界面
+
+RDK X5 的 U-Boot 在启动阶段读取 `config.txt` 中的 `x5_boot_ui`，决定屏幕显示 logo 还是显示 U-Boot 与内核的启动日志。镜像自带的 `/boot/config.txt` 中写的是 `x5_boot_ui=console`，所以刷机后默认按 `console` 运行；`config.txt` 中没有该项时按 `logo` 处理。串口在两种模式下都输出 U-Boot 和内核的启动日志。
+
+| 取值 | U-Boot 阶段屏幕 | 内核启动后 |
+| --- | --- | --- |
+| `logo` | 显示 logo，U-Boot 日志只从串口输出 | 内核命令行 `console=ttyS0,<波特率> fbcon=map:1`，屏幕保持 logo，日志只从串口输出 |
+| `console`（镜像默认） | 显示 U-Boot 日志 | 内核命令行 `console=tty0 console=ttyS0,<波特率>`，日志同时显示在屏幕和串口 |
+
+镜像中的 `/boot/boot.scr` 根据 `x5_boot_ui` 生成内核命令行；两种模式都以串口 `console=ttyS0` 结尾，`/dev/console` 仍是串口，串口登录方式不变。
+
+需要屏幕只显示 logo、启动日志只从串口输出时，把 `/boot/config.txt` 中的该项改为 `logo` 并重启：
+
+```shell
+x5_boot_ui=logo
+```
+
+:::info 注意
+
+1. U-Boot 环境变量中已经设置 `x5_boot_ui` 时，以环境变量为准，`config.txt` 中的同名配置不会覆盖。
+2. `config.txt` 的查找顺序是 `mmc 1`（SD 卡）再到 `mmc 0`（eMMC）；每个设备先读根文件系统分区的 `/boot/config.txt`，再读 FAT 分区中的 `/config.txt`。
+
+:::
+
+</DocScope>
+
 ## 选项过滤
 
 支持使用 [] 设置过滤项，过滤项的设置需要在配置文件的尾部添加，因为文件前面未添加过滤项的部分属于 `all`，一旦添加过滤设置，则之后的配置只属于该过滤属性，直到配置文件结尾或者设置了另一个过滤项。
