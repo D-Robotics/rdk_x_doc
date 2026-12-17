@@ -2,6 +2,10 @@
 sidebar_position: 4
 ---
 
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
 # 微雪 WM8960 Audio HAT
 
 ## 产品简介
@@ -22,7 +26,18 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
 1. 使用`srpi-config`配置音频板  
 进入`3 Interface Options`->`I5 Audio`  
 选择`WM8960 Audio Driver HAT`：
-![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)  
+
+  <DocScope versions="< 3.6.0" products="RDK-X5">
+
+  ![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)
+
+  </DocScope>
+
+  <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+  ![srpi-audio-menu-wm8960.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-wm8960.png)
+
+  </DocScope>
 
 
 2. 根据提示执行`reboot`命令，或者运行命令`sync && reboot`重启开发板，`cat /proc/asound/cards`出现了`duplexaudioi2s1`的声卡，说明转接板安装成功。
