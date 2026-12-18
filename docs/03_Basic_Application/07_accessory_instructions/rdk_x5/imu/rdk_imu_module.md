@@ -1,5 +1,6 @@
 ---
 sidebar_position: 2
+title: RDK IMU Module（BMI088）
 ---
 ```mdx-code-block
 import Tabs from '@theme/Tabs';
