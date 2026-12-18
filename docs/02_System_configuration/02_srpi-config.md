@@ -10,7 +10,7 @@ import DocScope from '@site/src/components/DocScope';
 
 
 :::info 注意
-`srpi-config`配置工具仅适用于`RDK X3`、`RDK X5`和`RDK X3 Module`开发板。
+`srpi-config`配置工具仅适用于`RDK X3`、`RDK X3 Module`、`RDK X5`和`RDK X5 Module`开发板。
 :::
 
 ## 简介
