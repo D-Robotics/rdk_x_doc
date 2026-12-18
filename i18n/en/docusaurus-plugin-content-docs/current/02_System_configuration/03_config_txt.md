@@ -262,6 +262,36 @@ For example, set the shutdown temperature to  `112℃`:
 shutdown_temp=112000
 ```
 
+<DocScope versions=">= 3.6.0" products="RDK-X5">
+
+## Boot Screen
+
+On the RDK X5 series (RDK X5 and RDK X5 Module), U-Boot reads `x5_boot_ui` during boot to decide whether the screen displays the logo or the U-Boot and kernel boot logs. The `/boot/config.txt` in the image contains `x5_boot_ui=console`, so `console` is used by default after flashing; if this item is not set, `logo` is used. The serial port outputs U-Boot and kernel boot logs in both modes.
+
+| Value | U-Boot Screen | After Kernel Boot |
+| --- | --- | --- |
+| `logo` | Displays the logo; U-Boot logs are output only to the serial port | Kernel command line `console=ttyS0,<baudrate> fbcon=map:1`; the screen stays on the logo and logs are output only to the serial port |
+| `console` (image default) | Displays U-Boot logs | Kernel command line `console=tty0 console=ttyS0,<baudrate>`; logs are output to both the screen and the serial port |
+
+`<baudrate>` matches the debug serial port: 115200 for RDK X5 and 921600 for RDK X5 Module. For details, see [Debug Serial Port](../01_Quick_start/hardware_introduction/rdk_x5.md#debug_uart).
+
+The `/boot/boot.scr` in the image is a boot script generated from `boot.cmd` at build time. At runtime, it selects between the two kernel command lines above based on the effective `x5_boot_ui` (see the rules below). Both kernel command lines retain the serial console `console=ttyS0,<baudrate>`, so `/dev/console` remains the serial port and serial login is unchanged. Modifying `config.txt` does not require regenerating `boot.scr`; if you modify `boot.cmd` (for example, to change the baud rate) and regenerate `boot.scr`, keep the `x5_boot_ui=console` branch, as both command lines are in `boot.cmd`.
+
+Before modifying, confirm which setting takes effect:
+
+1. U-Boot environment variables take precedence. If `x5_boot_ui` is already set in the U-Boot environment, the environment variable applies, and the entry with the same name in `config.txt` does not override it. You can enter the U-Boot console through the serial port, view the value with `printenv x5_boot_ui`, delete it with `setenv x5_boot_ui` (without a value), save with `saveenv`, and reboot (the image does not provide the `fw_printenv` tool).
+2. Only when the environment variable is not set does U-Boot read `config.txt`. It searches in the following order and stops at the first valid `x5_boot_ui`: the SD card (`mmc 1`) first, then eMMC (`mmc 0`); on the same device, it reads `/boot/config.txt` on the root filesystem partition first, then `/config.txt` on the FAT partition. Therefore, if an SD card is inserted, its configuration is read first even when the board boots from eMMC.
+
+To make the screen display only the logo and send boot logs only to the serial port, change this item in `/boot/config.txt` to `logo` and reboot:
+
+```shell
+x5_boot_ui=logo
+```
+
+After rebooting, the screen displays only the logo and boot logs are output only to the serial port.
+
+</DocScope>
+
 ## Option Filtering
 
 Supports the use of [] to set filtering items. The filtering items need to be added at the end of the configuration file, because the part before the filtering item is considered 'all'. Once a filtering setting is added, the subsequent configurations belong to that filtering attribute until the end of the configuration file or another filtering item is set.

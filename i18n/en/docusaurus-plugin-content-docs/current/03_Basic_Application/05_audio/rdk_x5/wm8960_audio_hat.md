@@ -2,6 +2,10 @@
 sidebar_position: 4
 ---
 
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
 # Waveshare WM8960 Audio HAT
 
 ## Product Overview
@@ -15,7 +19,7 @@ For more details, refer to the [WM8960 Audio HAT Wiki](https://www.waveshare.net
 
 - ### Hardware Setup
 
-Connect the audio HAT to the 40-pin header of the RDK X5 as shown below:  
+Connect the audio HAT to the 40-pin header of the RDK X5 / RDK X5 Module as shown below:  
 ![image-wm8960-audio-hat-rkd-x5-setup-2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-wm8960-audio-hat-rkd-x5-setup-2.png)
 
 - ### Software Configuration
@@ -23,7 +27,18 @@ Connect the audio HAT to the 40-pin header of the RDK X5 as shown below:
 1. Use `srpi-config` to configure the audio board.  
 Go to `3 Interface Options` -> `I5 Audio`  
 Select `WM8960 Audio Driver HAT`:
-![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)  
+
+  <DocScope versions="< 3.6.0" products="RDK-X5">
+
+  ![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)
+
+  </DocScope>
+
+  <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+  ![srpi-audio-menu-wm8960.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-wm8960.png)
+
+  </DocScope>  
 
 2. Follow the prompt to reboot, or run `sync && reboot` to restart the board. If `cat /proc/asound/cards` shows a `duplexaudioi2s1` sound card, the installation was successful.
 
@@ -77,9 +92,9 @@ The onboard sound card is card 1, device number `1-0`, which is not used here.
 
 This audio HAT requires audio routing configuration before each function. The following commands must be run before each scenario.
 
-### Recording Operations
+### 1. Recording Operations
 
-#### Audio Routing and Gain Configuration Before Recording
+#### 1.1 Audio Routing and Gain Configuration Before Recording
 
 Before recording, it is necessary to correctly configure the audio input path and gain to ensure recording quality. The following commands sequentially set the input gain for left/right channels, recording volume, input path switches, etc.
 
@@ -106,7 +121,7 @@ tinymix -D 0 set 'Right Input Mixer Boost Switch' 1
 tinymix -D 0 set 'Capture Switch' 1,1
 ```
 
-#### Start Recording
+#### 1.2 Start Recording
 
 Use the `tinycap` command for recording:
 
@@ -117,9 +132,9 @@ tinycap ./2chn_test.wav -D 0 -d 0 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 After recording completes, the `2chn_test.wav` file will be generated.
 
 
-### Playback Operation
+### 2. Playback Operation
 
-#### Speaker Playback (Dual Channel)
+#### 2.1 Speaker Playback (Dual Channel)
 
 - Audio output path and volume need to be configured before playback:
 
@@ -142,7 +157,8 @@ tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
-- Simultaneous headphone and speaker playback
+#### 2.2 Simultaneous Headphone and Speaker Playback
+
 ```
 tinymix -D  0 set 'Headphone Playback Volume' 80,80
 tinymix -D  0 set 'Playback Volume' 220,220
@@ -152,7 +168,8 @@ tinymix -D  0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
-- Headphone playback only (speaker muted)
+#### 2.3 Headphone Playback Only (Speaker Muted)
+
 ```
 tinymix -D  0 set 'Headphone Playback Volume' 115,115
 tinymix -D  0 set 'Speaker Playback Volume' 0,0
@@ -168,5 +185,9 @@ Q1: Hardware and software are working, audio path is normal, speakers have sound
 
 A1: The headphone volume may be too low. Increase the headphone volume, for example:  
 `tinymix -D  0 set 'Headphone Playback Volume' 115,115`
+
+Q2: The values set with tinymix do not match expectations.
+
+A2: The tinymix command may not have taken effect, or the tinymix version may be wrong, causing abnormal parameter settings. Check the tinymix version and the usage method for the corresponding version.
 
 [See more questions here](../../../08_FAQ/04_multimedia.md)

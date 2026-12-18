@@ -4,10 +4,9 @@ sidebar_position: 2
 
 # 2.2 srpi-config Tool Configuration
 
-
-:::info Note
-The `srpi-config` configuration tool is only applicable to the `RDK X3`, `RDK X5`, and `RDK X3 Module` development boards.
-:::
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
 
 ## Introduction
 
@@ -125,6 +124,18 @@ Interface Options menu, with the following options to enable/disable: SSH, VNC, 
 - **Audio**
  Install and uninstall audio adapter boards.
  Supported audio adapter boards may include Audio Driver HAT V1, Audio Driver HAT V2, and WM8960 Audio HAT. Different hardware may support different audio adapter boards. ![image-20231123103758686](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/image-20240819164716000.png)
+
+  <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+  Starting from 3.6.0, the menu for the RDK X5 series (RDK X5 and RDK X5 Module) adds two `RDK Audio Kit` options: `RDK Audio Kit 4-Mic` (4-microphone solution, 4-channel input and 2-channel output) and `RDK Audio Kit 6-Mic` (6-microphone circular solution, 6-channel input and 2-channel output). Both use an ES8156 DAC plus dual ES7210 ADCs, and their driver loading flow is the same as the [Waveshare Audio Driver HAT REV2](../03_Basic_Application/05_audio/rdk_x5/audio_driver_hat2_rev2.md). The other menu options are `Audio Driver HAT V1`, `Hiwonder Audio Driver HAT`, `Waveshare Audio Driver HAT V2`, `WM8960 Audio Driver HAT`, and `UNSET`. After rebooting, run `cat /proc/asound/cards`: `duplexaudio` is the onboard sound card, and the appearance of `duplexaudioi2s1` indicates that the Audio Kit is loaded and effective.
+
+  ![srpi-audio-menu-rdk-audio-kit-4mic.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-rdk-audio-kit-4mic.png)
+
+  Complete operation flow (using `RDK Audio Kit 4-Mic` as an example):
+
+  ![srpi-audio-flow.gif](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-flow.gif)
+
+  </DocScope>
 
 ## Performance Options
 
