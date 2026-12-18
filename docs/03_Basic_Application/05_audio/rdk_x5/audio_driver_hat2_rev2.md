@@ -18,7 +18,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 ## 安装方法
 
 - ### 硬件部署
-1. 按照下图方式，将转接板接入 RDK X5 的 40pin header。  
+1. 按照下图方式，将转接板接入 RDK X5 / RDK X5 Module 的 40pin header。  
 ![image-audio-driver-hat-setup](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-driver-hat-setup.jpg)
 
 2. 3 个拨码开关全部拨到`OFF`位置。
@@ -26,8 +26,19 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 - ### 软件配置
 1. 使用`srpi-config`配置音频板  
 进入`3 Interface Options`->`I5 Audio`  
-选择`Audio Driver HAT V2`：
-![image-audio-codec-select-hat-v2-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hat-v2-rdkx5.png)
+选择`Audio Driver HAT V2`（3.6.0 起为 `Waveshare Audio Driver HAT V2`）：
+
+  <DocScope versions="< 3.6.0" products="RDK-X5">
+
+  ![image-audio-codec-select-hat-v2-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hat-v2-rdkx5.png)
+
+  </DocScope>
+
+  <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+  ![srpi-audio-menu-waveshare-v2.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-waveshare-v2.png)
+
+  </DocScope>
 
 2. 根据提示执行`reboot`命令，或者运行命令`sync && reboot`重启开发板，`cat /proc/asound/cards`出现除了`duplexaudio`的声卡，说明转接板安装成功。
 ```shell

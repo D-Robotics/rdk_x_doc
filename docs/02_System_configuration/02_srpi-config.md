@@ -4,6 +4,10 @@ sidebar_position: 2
 
 # 2.2 srpi-config 工具配置
 
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
 
 :::info 注意
 `srpi-config`配置工具仅适用于`RDK X3`、`RDK X5`和`RDK X3 Module`开发板。
@@ -127,6 +131,18 @@ sudo srpi-config
 - **Audio**
  安装和卸载音频转接板
  可能支持的音频转接板包括 Audio Driver HAT V1 Audio Driver HAT V2 、WM8960 Audio HAT，不同的硬件能支持的音频转接板也有差别 ![image-20231123103758686](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/image-20240819164716000.png)
+
+  <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+  RDK X5 系列（RDK X5、RDK X5 Module）从 3.6.0 起菜单新增两个 `RDK Audio Kit` 选项：`RDK Audio Kit 4-Mic`（4 麦克风方案，4 通道输入、2 通道输出）与 `RDK Audio Kit 6-Mic`（6 麦克风环形方案，6 通道输入、2 通道输出）。两者均采用 ES8156 DAC 加双 ES7210 ADC 的方案，驱动加载流程与[微雪 Audio Driver HAT REV2](../03_Basic_Application/05_audio/rdk_x5/audio_driver_hat2_rev2.md) 相同。菜单中其余选项为 `Audio Driver HAT V1`、`Hiwonder Audio Driver HAT`、`Waveshare Audio Driver HAT V2`、`WM8960 Audio Driver HAT` 与 `UNSET`。重启后执行 `cat /proc/asound/cards`，其中 `duplexaudio` 为板载声卡，出现 `duplexaudioi2s1` 说明 Audio Kit 已加载生效。
+
+  ![srpi-audio-menu-rdk-audio-kit-4mic.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-rdk-audio-kit-4mic.png)
+
+  完整操作流程（以选择 `RDK Audio Kit 4-Mic` 为例）：
+
+  ![srpi-audio-flow.gif](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-flow.gif)
+
+  </DocScope>
 
 ## Performance Options
 
