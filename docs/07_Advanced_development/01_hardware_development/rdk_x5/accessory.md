@@ -11,7 +11,7 @@ sidebar_position: 2
 
 | 类型 | 供应商 | 型号 | 描述 | 购买链接 |
 | --- | --------- | -------- | --------------- | --------- |
-| 电源 | 微雪 | PSU-27W-USB-C-CN | Type-C 接口 5V/5A 定制电源 | [购买链接](https://www.waveshare.net/shop/PSU-27W-USB-C-CN.htm)  |
+| 电源 | 微雪 | PSU-27W-USB-C-CN-B | Type-C 接口 5V/5A 定制电源 | [购买链接](https://www.waveshare.net/shop/PSU-27W-USB-C-CN-B.htm)  |
 | Wi-Fi 天线 | 微雪 | ORD-CM4-ANTENNA | SMA 天线 支持 2.4G/5G WiFi 频段 | [购买链接](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
 | 4G 通信模块 | 微雪 | SIM7600G-H 4G DTU | 工业级 4G 通信模块，支持 USB/UART/RS232/RS485 接口，4G/3G/2G 网络及 GNSS 定位 | [购买链接](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
 
