@@ -272,7 +272,7 @@ RDK X5 系列（RDK X5、RDK X5 Module）的 U-Boot 在启动阶段读取 `x5_bo
 
 `<波特率>` 与调试串口一致：RDK X5 为 115200，RDK X5 Module 为 921600，详见[调试串口](../01_Quick_start/hardware_introduction/rdk_x5.md#debug_uart)。
 
-镜像中的 `/boot/boot.scr` 是构建时由 `boot.cmd` 生成的启动脚本，运行时按 U-Boot 环境变量 `x5_boot_ui` 选择上面的两套内核命令行，两个内核命令行均保留串口 `console=ttyS0,<波特率>`，`/dev/console` 仍是串口，串口登录方式不变。修改 `config.txt` 不需要重新生成 `boot.scr`；如按需修改 `boot.cmd`（例如改波特率）再重新生成 `boot.scr`，保留 `x5_boot_ui=console` 分支即可，两套命令行都在 `boot.cmd` 里。
+镜像中的 `/boot/boot.scr` 是构建时由 `boot.cmd` 生成的启动脚本，运行时按最终生效的 `x5_boot_ui`（生效规则见下文）选择上面的两套内核命令行，两个内核命令行均保留串口 `console=ttyS0,<波特率>`，`/dev/console` 仍是串口，串口登录方式不变。修改 `config.txt` 不需要重新生成 `boot.scr`；如需修改 `boot.cmd`（例如修改波特率）并重新生成 `boot.scr`，保留 `x5_boot_ui=console` 分支即可，两套命令行都在 `boot.cmd` 里。
 
 修改前先确认哪一项生效：
 
@@ -284,6 +284,8 @@ RDK X5 系列（RDK X5、RDK X5 Module）的 U-Boot 在启动阶段读取 `x5_bo
 ```shell
 x5_boot_ui=logo
 ```
+
+重启后屏幕只显示 logo，启动日志只从串口输出。
 
 </DocScope>
 
