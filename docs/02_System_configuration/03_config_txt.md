@@ -15,7 +15,7 @@ RDK 使用配置文件`config.txt`来设置一些启动时候的系统配置。`
 
 :::info 注意
 
-1. `config.txt`配置文件仅适用于`RDK X3`、`RDK X5`和`RDK X3 Module`开发板。
+1. `config.txt`配置文件仅适用于`RDK X3`、`RDK X3 Module`、`RDK X5`和`RDK X5 Module`开发板。
 
 2. 系统版本不低于 `2.1.0`。
 
@@ -258,6 +258,36 @@ throttling_temp=86000
 ```
 shutdown_temp=112000
 ```
+
+<DocScope versions=">= 3.6.0" products="RDK-X5">
+
+## 启动界面
+
+RDK X5 系列（RDK X5、RDK X5 Module）的 U-Boot 在启动阶段读取 `x5_boot_ui`，决定屏幕显示 logo 还是显示 U-Boot 与内核的启动日志。镜像自带的 `/boot/config.txt` 中写的是 `x5_boot_ui=console`，所以刷机后默认按 `console` 运行；没有设置该项时按 `logo` 处理。串口在两种模式下都输出 U-Boot 和内核的启动日志。
+
+| 取值 | U-Boot 阶段屏幕 | 内核启动后 |
+| --- | --- | --- |
+| `logo` | 显示 logo，U-Boot 日志只从串口输出 | 内核命令行 `console=ttyS0,<波特率> fbcon=map:1`，屏幕保持 logo，日志只从串口输出 |
+| `console`（镜像默认） | 显示 U-Boot 日志 | 内核命令行 `console=tty0 console=ttyS0,<波特率>`，日志同时显示在屏幕和串口 |
+
+`<波特率>` 与调试串口一致：RDK X5 为 115200，RDK X5 Module 为 921600，详见[调试串口](../01_Quick_start/hardware_introduction/rdk_x5.md#debug_uart)。
+
+镜像中的 `/boot/boot.scr` 是构建时由 `boot.cmd` 生成的启动脚本，运行时按最终生效的 `x5_boot_ui`（生效规则见下文）选择上面的两套内核命令行，两个内核命令行均保留串口 `console=ttyS0,<波特率>`，`/dev/console` 仍是串口，串口登录方式不变。修改 `config.txt` 不需要重新生成 `boot.scr`；如需修改 `boot.cmd`（例如修改波特率）并重新生成 `boot.scr`，保留 `x5_boot_ui=console` 分支即可，两套命令行都在 `boot.cmd` 里。
+
+修改前先确认哪一项生效：
+
+1. U-Boot 环境变量优先。`x5_boot_ui` 已在 U-Boot 环境变量中设置时，以环境变量为准，`config.txt` 中的同名项不会覆盖。可经串口进入 U-Boot 控制台，用 `printenv x5_boot_ui` 查看、`setenv x5_boot_ui`（不带值）删除、`saveenv` 保存后重启（镜像未提供 `fw_printenv` 工具）。
+2. 环境变量未设置时才读 `config.txt`，按以下顺序查找，取到第一个有效的 `x5_boot_ui` 即停止：先 SD 卡（`mmc 1`）再 eMMC（`mmc 0`）；同一设备先读根文件系统分区的 `/boot/config.txt`，再读 FAT 分区的 `/config.txt`。因此插着 SD 卡时即使从 eMMC 启动，也会先读到 SD 卡里的配置。
+
+需要屏幕只显示 logo、启动日志只从串口输出时，把 `/boot/config.txt` 中的该项改为 `logo` 并重启：
+
+```shell
+x5_boot_ui=logo
+```
+
+重启后屏幕只显示 logo，启动日志只从串口输出。
+
+</DocScope>
 
 ## 选项过滤
 
