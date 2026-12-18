@@ -18,7 +18,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 ## 安装方法
 
 - ### 硬件部署
-1. 按照下图方式，将转接板接入 RDK X5 的 40pin header。  
+1. 按照下图方式，将转接板接入 RDK X5 / RDK X5 Module 的 40pin header。  
 ![image-audio-driver-hat-setup](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-driver-hat-setup.jpg)
 
 2. 3 个拨码开关全部拨到`OFF`位置。
