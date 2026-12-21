@@ -25,8 +25,8 @@ import DocScope from '@site/src/components/DocScope';
 ## 系统与手册资源汇总
 
 :::info 版本说明
-- **系统镜像 < 3.0.0**: 基于 Ubuntu 20.04
-- **系统镜像 >= 3.0.0**: 基于 Ubuntu 22.04
+- **系统镜像 <= 3.5.0**: 基于 Ubuntu 22.04
+- **系统镜像 >= 3.6.0**: 基于 Ubuntu 24.04
 :::
 
 ### 🖥️ Ubuntu 系统资源
@@ -35,9 +35,22 @@ import DocScope from '@site/src/components/DocScope';
 **适用用户：** 熟悉树莓派开发板使用，基于 RDK X3/X5 开发板，快速上手体验，聚焦应用层开发的用户。
 
 **系统特点：**
+
+<DocScope versions="<= 3.5.0" products="RDK-X5">
+
 1. Ubuntu 22.04 系统，支持图形桌面操作
 2. 新增功能组件支持在线 deb 安装，省去源码交叉编译过程
 3. 提供 Python 接口，简化图像处理、AI 推理开发难度
+
+</DocScope>
+
+<DocScope versions=">= 3.6.0" products="RDK-X5">
+
+1. Ubuntu 24.04 系统，支持图形桌面操作
+2. 新增功能组件支持在线 deb 安装，省去源码交叉编译过程
+3. 提供 Python 接口，简化图像处理、AI 推理开发难度
+
+</DocScope>
 :::
 
 <DocScope versions=">= 3.0.0" products="RDK-X3">

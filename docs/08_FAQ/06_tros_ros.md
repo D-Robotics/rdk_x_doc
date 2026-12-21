@@ -32,13 +32,14 @@ sidebar_position: 6
     * TROS (TogetheROS.Bot) 是 D-Robotics 基于开源的 ROS2（Robot Operating System 2）针对其 RDK 硬件平台进行优化和适配后发布的机器人操作系统。
     * 它通常基于某个 ROS2 的 LTS（长期支持）版本进行构建，例如：
         * 在 RDK OS 2.x (基于 Ubuntu 20.04) 上，TROS 通常基于 **ROS2 Foxy Fitzroy**。
-        * 在 RDK OS 3.x (基于 Ubuntu 22.04) 上，TROS 通常基于 **ROS2 Humble Hawksbill**。
+        * 在 RDK OS 3.x (<= 3.5.0, 基于 Ubuntu 22.04) 上，TROS 通常基于 **ROS2 Humble Hawksbill**。
+        * 在 RDK OS 3.x (>= 3.6.0, 基于 Ubuntu 24.04) 上，TROS 通常基于 **ROS2 Jazzy Jalisco**。
     * TROS 在标准的 ROS2 基础上，集成了 D-Robotics 硬件（如 BPU、VPU、JPU、Sensor 等）的驱动、硬件加速库、以及针对机器人常用功能的优化方案和示例。
     * TROS 与对应版本的标准 ROS2 在核心 API 和通信机制上是**完全兼容**的，这意味着为标准 ROS2 Foxy/Humble 开发的节点和服务通常可以直接或稍作修改后在对应版本的 TROS 上运行，反之亦然。它们可以相互通信。
 
 * **TROS 版本升级 (例如从 Foxy 到 Humble)：**
-    * 由于 TROS 的版本与 RDK OS 的底层 Ubuntu 版本紧密绑定（例如 Foxy 对应 Ubuntu 20.04，Humble 对应 Ubuntu 22.04），**通常无法直接通过`apt upgrade`等命令将 TROS 从一个大的 LTS 版本（如 Foxy）升级到另一个大的 LTS 版本（如 Humble）**。
-    * **正确的升级方式是：** 通过烧录包含了新版本 TROS（如 Humble）的、对应新 Ubuntu 版本（如 22.04）的 RDK OS 完整系统镜像，来完成整个系统和 TROS 的升级。
+    * 由于 TROS 的版本与 RDK OS 的底层 Ubuntu 版本紧密绑定（例如 Foxy 对应 Ubuntu 20.04，Humble 对应 Ubuntu 22.04，Jazzy 对应 Ubuntu 24.04），**通常无法直接通过`apt upgrade`等命令将 TROS 从一个大的 LTS 版本（如 Foxy）升级到另一个大的 LTS 版本（如 Humble 或 Jazzy）**。
+    * **正确的升级方式是：** 通过烧录包含了新版本 TROS（如 Humble 或 Jazzy）的、对应新 Ubuntu 版本（如 22.04 或 24.04）的 RDK OS 完整系统镜像，来完成整个系统和 TROS 的升级。
 
 * **板卡上的 ROS2 运行环境：**
     * RDK 板卡上安装的 TROS 本身就是一个完整的 ROS2 运行环境。
