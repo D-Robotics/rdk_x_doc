@@ -1,29 +1,46 @@
 ---
 sidebar_position: 4
+title: Waveshare WM8960 Audio HAT
+description: Install, configure, and use the Waveshare WM8960 Audio HAT audio board.
 ---
+
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
 
 # Waveshare WM8960 Audio HAT
 
-## Product Overview
-The WM8960 Audio HAT is an audio adapter board produced by Waveshare Electronics, featuring the WM8960 Codec. It supports dual-channel microphone recording and audio playback. The board is shown below:
+## Product overview
+Waveshare Electronics produces the WM8960 Audio HAT, an audio adapter board featuring the WM8960 Codec. It supports dual-channel microphone recording and audio playback. The board is shown below:
 
 ![image-audio-wm8960](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-wm8960.jpg)
 
 For more details, refer to the [WM8960 Audio HAT Wiki](https://www.waveshare.net/wiki/WM8960_Audio_HAT).
 
-## Installation
+## Install the HAT
 
-- ### Hardware Setup
+- ### Connect the hardware
 
-Connect the audio HAT to the 40-pin header of the RDK X5 as shown below:  
+Connect the audio HAT to the 40-pin header of the RDK X5 / RDK X5 Module as shown below:  
 ![image-wm8960-audio-hat-rkd-x5-setup-2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-wm8960-audio-hat-rkd-x5-setup-2.png)
 
-- ### Software Configuration
+- ### Configure the software
 
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `WM8960 Audio Driver HAT`:
-![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)  
+
+   <DocScope versions="< 3.6.0" products="RDK-X5">
+
+   ![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)
+
+   </DocScope>
+
+   <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+   ![srpi-audio-menu-wm8960.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-wm8960.png)
+
+   </DocScope>  
 
 2. Follow the prompt to reboot, or run `sync && reboot` to restart the board. If `cat /proc/asound/cards` shows a `duplexaudioi2s1` sound card, the installation was successful.
 
@@ -35,14 +52,14 @@ root@ubuntu:~# cat /proc/asound/cards
             duplex-audio
 ```
 
-- ### Uninstallation
+- ### Uninstall the HAT
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `UNSET` to uninstall the audio driver and related configurations.
 
 2. Remove the HAT from the board.
 
-## Usage
+## Use the HAT
 Check if the sound card exists and verify the device number.
 
 Confirm whether the sound card is registered via the `cat /proc/asound/cards` command (mentioned above):  
@@ -77,9 +94,9 @@ The onboard sound card is card 1, device number `1-0`, which is not used here.
 
 This audio HAT requires audio routing configuration before each function. The following commands must be run before each scenario.
 
-### Recording Operations
+### Record audio
 
-#### Audio Routing and Gain Configuration Before Recording
+#### Configure audio routing and gain before recording
 
 Before recording, it is necessary to correctly configure the audio input path and gain to ensure recording quality. The following commands sequentially set the input gain for left/right channels, recording volume, input path switches, etc.
 
@@ -93,8 +110,8 @@ tinymix -D 0 set 'Left Input Boost Mixer LINPUT1 Volume' 1
 tinymix -D 0 set 'Right Input Boost Mixer RINPUT1 Volume' 1
 
 # Set recording volume
-tinymix -D 0 set 'Capture Volume' 40,40
-tinymix -D 0 set 'ADC PCM Capture Volume' 200,200
+tinymix -D 0 set 'Capture Volume' 40 40
+tinymix -D 0 set 'ADC PCM Capture Volume' 200 200
 
 # Turn on input path switches
 tinymix -D 0 set 'Left Boost Mixer LINPUT1 Switch' 1
@@ -103,10 +120,10 @@ tinymix -D 0 set 'Left Input Mixer Boost Switch' 1
 tinymix -D 0 set 'Right Input Mixer Boost Switch' 1
 
 # Turn on recording switch
-tinymix -D 0 set 'Capture Switch' 1,1
+tinymix -D 0 set 'Capture Switch' 1 1
 ```
 
-#### Start Recording
+#### Start recording
 
 Use the `tinycap` command for recording:
 
@@ -114,14 +131,14 @@ Use the `tinycap` command for recording:
 tinycap ./2chn_test.wav -D 0 -d 0 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
-After recording completes, the `2chn_test.wav` file will be generated.
+Recording generates the `2chn_test.wav` file.
 
 
-### Playback Operation
+### Play audio
 
-#### Speaker Playback (Dual Channel)
+#### Play through the speakers (dual channel)
 
-- Audio output path and volume need to be configured before playback:
+Audio output path and volume need to be configured before playback:
 
 ```shell
 # Enable left and right channel PCM playback switches
@@ -131,8 +148,8 @@ tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 # Set speaker volume
 tinymix -D 0 set 'Speaker DC Volume' 3
 tinymix -D 0 set 'Speaker AC Volume' 3
-tinymix -D 0 set 'Speaker Playback Volume' 127, 127
-tinymix -D 0 set 'Playback Volume' 255, 255
+tinymix -D 0 set 'Speaker Playback Volume' 127 127
+tinymix -D 0 set 'Playback Volume' 255 255
 
 # Ensure output switches are enabled again
 tinymix -D 0 set 'Left Output Mixer PCM Playback Switch' 1
@@ -142,24 +159,26 @@ tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
-- Simultaneous headphone and speaker playback
-```
-tinymix -D  0 set 'Headphone Playback Volume' 80,80
-tinymix -D  0 set 'Playback Volume' 220,220
-tinymix -D  0 set 'Speaker DC Volume' 4
-tinymix -D  0 set 'Left Output Mixer PCM Playback Switch' 1
-tinymix -D  0 set 'Right Output Mixer PCM Playback Switch' 1
+#### Play through the headphones and speakers
+
+```shell
+tinymix -D 0 set 'Headphone Playback Volume' 80 80
+tinymix -D 0 set 'Playback Volume' 220 220
+tinymix -D 0 set 'Speaker DC Volume' 4
+tinymix -D 0 set 'Left Output Mixer PCM Playback Switch' 1
+tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
-- Headphone playback only (speaker muted)
-```
-tinymix -D  0 set 'Headphone Playback Volume' 115,115
-tinymix -D  0 set 'Speaker Playback Volume' 0,0
-tinymix -D  0 set 'Playback Volume' 244,244
-tinymix -D  0 set 'Speaker DC Volume' 4
-tinymix -D  0 set 'Left Output Mixer PCM Playback Switch' 1
-tinymix -D  0 set 'Right Output Mixer PCM Playback Switch' 1
+#### Play through the headphones only (speaker muted)
+
+```shell
+tinymix -D 0 set 'Headphone Playback Volume' 115 115
+tinymix -D 0 set 'Speaker Playback Volume' 0 0
+tinymix -D 0 set 'Playback Volume' 244 244
+tinymix -D 0 set 'Speaker DC Volume' 4
+tinymix -D 0 set 'Left Output Mixer PCM Playback Switch' 1
+tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
@@ -167,6 +186,10 @@ tinyplay ./2chn_test.wav -D 0 -d 0
 Q1: Hardware and software are working, audio path is normal, speakers have sound, but headphones are silent.
 
 A1: The headphone volume may be too low. Increase the headphone volume, for example:  
-`tinymix -D  0 set 'Headphone Playback Volume' 115,115`
+`tinymix -D  0 set 'Headphone Playback Volume' 115 115`
+
+Q2: The values set with tinymix do not match expectations.
+
+A2: The tinymix command may not have taken effect, or the tinymix version may be wrong, causing abnormal parameter settings. Check the tinymix version and the usage method for the corresponding version.
 
 [See more questions here](../../../08_FAQ/04_multimedia.md)

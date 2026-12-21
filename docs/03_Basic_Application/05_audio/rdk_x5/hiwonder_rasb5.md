@@ -1,6 +1,12 @@
 ---
 sidebar_position: 5
+title: 幻尔载板
+description: 介绍幻尔载板音频部分的安装、配置与使用方法。
 ---
+
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
 
 # 幻尔载板
 
@@ -13,12 +19,23 @@ sidebar_position: 5
 参考其余音频板卡，40pin 2 40pin 进行连接
 
 - ### 软件配置
-1. 使用`srpi-config`配置音频板  
-进入`3 Interface Options`->`I5 Audio`  
-选择`Hiwonder Audio Driver HAT`：
-![image-audio-codec-select-hiwonder-hat-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hiwonder-hat-rdkx5.png)
+1. 使用 `srpi-config` 配置音频板  
+进入 **3 Interface Options**->**I5 Audio**  
+选择 `Hiwonder Audio Driver HAT`：
 
-2. 根据提示执行`reboot`命令，或者运行命令`sync && reboot`重启开发板，`cat /proc/asound/cards`出现了`duplexaudioi2s1`的声卡，说明转接板安装成功。
+   <DocScope versions="< 3.6.0" products="RDK-X5">
+
+   ![image-audio-codec-select-hiwonder-hat-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hiwonder-hat-rdkx5.png)
+
+   </DocScope>
+
+   <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+   ![srpi-audio-menu-hiwonder.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-hiwonder.png)
+
+   </DocScope>
+
+2. 根据提示执行 `reboot` 命令，或者运行命令 `sync && reboot` 重启开发板，`cat /proc/asound/cards` 出现了 `duplexaudioi2s1` 的声卡，说明转接板安装成功。
 
 ```shell
 root@ubuntu:~# cat /proc/asound/cards 
@@ -29,9 +46,9 @@ root@ubuntu:~# cat /proc/asound/cards
 ```
 
 - ### 卸载方法
-1. 使用`srpi-config`配置音频板   
-进入`3 Interface Options`->`I5 Audio`  
-选择`UNSET`,即可卸载音频驱动和相关配置
+1. 使用 `srpi-config` 配置音频板   
+进入 **3 Interface Options**->**I5 Audio**  
+选择 `UNSET`,即可卸载音频驱动和相关配置
 
 2. 将载板拔掉。
 
@@ -64,20 +81,20 @@ root@ubuntu:~# cat /proc/asound/devices
 root@ubuntu:~# ls /dev/snd/
 by-path  controlC0  controlC1  pcmC0D0p  pcmC0D1c  pcmC1D0c  pcmC1D0p  timer
 ```
-通过上述查询，结合[板载 Earphone 音频口](in_board_es8326.md#运行)的介绍，可以确认，声卡 0 对应的是 `Hiwonder Audio Driver HAT` 节点；设备也是存在的, 且设备号为 `0-0` 和 `0-1` , 实际我们操作的设备应该是`pcmC0D0p 和 pcmC0D1c`。
+通过上述查询，结合 [板载 Earphone 音频口](in_board_es8326.md#运行) 的介绍，可以确认，声卡 0 对应的是 `Hiwonder Audio Driver HAT` 节点；设备也是存在的, 且设备号为 `0-0` 和 `0-1` , 实际我们操作的设备应该是 `pcmC0D0p` 和 `pcmC0D1c`。
 
-板载声卡对应的是 1，设备号为`1-0`，这里我们不会用到它。
+板载声卡对应的是 1，设备号为 `1-0`，这里我们不会用到它。
 
 
 - ### 录音
 使用如下命令先进行录制
-```
+```shell
 arecord -Dhw:0,0 -c 2 -r 48000 -f S32_LE -t wav -d 10 /userdata/record1.wav
 ```
 
 - ### 播放
 使用如下命令将刚刚录制的声音回放出来
-```
+```shell
 aplay -D hw:0,0 /userdata/record1.wav
 ```
 
