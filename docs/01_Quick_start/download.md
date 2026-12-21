@@ -25,8 +25,8 @@ import DocScope from '@site/src/components/DocScope';
 ## 系统与手册资源汇总
 
 :::info 版本说明
-- **系统镜像 <= 3.5.0**: 基于 Ubuntu 22.04
-- **系统镜像 >= 3.6.0**: 基于 Ubuntu 24.04
+- **系统镜像 &lt;= 3.5.0**: 基于 Ubuntu 22.04
+- **系统镜像 &gt;= 3.6.0**: 基于 Ubuntu 24.04
 :::
 
 ### 🖥️ Ubuntu 系统资源
@@ -934,4 +934,5 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 - 🌐 [开发者社区](https://developer.d-robotics.cc/)
 - 📧 [技术支持邮箱](mailto:developer@d-robotics.cc)
 - 📱 [官方技术交流群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=dd2ra5d5-a239-4b4d-bc26-46e3374d1428)
+
 
