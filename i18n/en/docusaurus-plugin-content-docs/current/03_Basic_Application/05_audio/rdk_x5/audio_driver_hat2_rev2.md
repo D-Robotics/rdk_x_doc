@@ -1,29 +1,46 @@
 ---
 sidebar_position: 3
+title: Waveshare Audio Driver HAT REV2
+description: Install, configure, and use the Waveshare Audio Driver HAT REV2 audio board.
 ---
+
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
 
 # Waveshare Audio Driver HAT REV2
 
-## Product Overview
+## Product overview
 The Audio Driver HAT REV2, produced by Waveshare Electronics, is an audio expansion board featuring the ES7210+ES8156 dual Codec solution. It supports 4-channel circular microphone recording, dual-channel audio playback, audio loopback, and more. The board is shown below:
 
 ![image-audio-driver-hat](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-driver-hat.jpg)
 
 For detailed information about the audio sub-board, please refer to the [Audio Driver HAT](https://www.waveshare.net/shop/Audio-Driver-HAT.htm).
 
-## Installation
+## Install the HAT
 
-- ### Hardware Setup
-1. Connect the expansion board to the 40-pin header of the RDK X3 as shown below.  
+- ### Connect the hardware
+1. Connect the expansion board to the 40-pin header of the RDK X5 / RDK X5 Module as shown below.  
 ![image-audio-driver-hat-setup](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-driver-hat-setup.jpg)
 
 2. Set all 3 DIP switches to the `OFF` position.
 
-- ### Software Configuration
+- ### Configure the software
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
-Select `Audio Driver HAT V2`:
-![image-audio-codec-select-hat-v2-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hat-v2-rdkx5.png)
+Go to **3 Interface Options** -> **I5 Audio**  
+Select `Audio Driver HAT V2` (named `Waveshare Audio Driver HAT V2` from 3.6.0):
+
+   <DocScope versions="< 3.6.0" products="RDK-X5">
+
+   ![image-audio-codec-select-hat-v2-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hat-v2-rdkx5.png)
+
+   </DocScope>
+
+   <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+   ![srpi-audio-menu-waveshare-v2.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-waveshare-v2.png)
+
+   </DocScope>
 
 2. Follow the prompts to execute the `reboot` command, or run `sync && reboot` to restart the board. If `cat /proc/asound/cards` shows a sound card other than `duplexaudio`, the expansion board is installed successfully.
 ```shell
@@ -34,14 +51,16 @@ root@ubuntu:~# cat /proc/asound/cards
                       duplex-audio
 ```
 
-- ### Uninstallation
+- ### Uninstall the HAT
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `UNSET` to uninstall the audio driver and related configurations.
 
 2. Remove the expansion board.
 
-## Usage
+## Use the HAT
+
+### Check the sound card
 
 Check if the sound card exists and verify the device number.
 
@@ -75,54 +94,63 @@ From the above, and with reference to the [Onboard Earphone Audio Port](in_board
 
 The onboard sound card corresponds to 1, with device number `1-0`, which is not used here.
 
-- ### Recording
+- ### Record audio
 
 - 2-channel microphone recording:
 
-```
+```shell
 tinycap ./2chn_test.wav -D 0 -d 1 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
 - 4-channel microphone recording:
 
-```
+```shell
 tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
-- ### Playback
+### Play audio
 
 - Dual-channel audio playback (4-channel playback is not supported):
 
-```
+```shell
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
 
-## Audio Loopback Test
+### Test audio loopback
 
-The audio loopback function can be used to capture signals from the playback channel for subsequent analysis.
-
+<DocScope versions=">= 3.5.0" products="RDK-X5">
 - **8-Channel Microphone Recording (Including Loopback)**  
-  The loopback signal on this audio board is mapped to recording channels 7 and 8. Use the 8-channel recording command:
+  The loopback signal of this audio board is mapped to recording channels 7 and 8. Use the 8-channel recording command (if the same I2S is used, keep the channel count, bit depth, and sample rate aligned; this adapter board fixes one I2S path via the DIP switches). When performing loopback, keep the playback and capture formats aligned:
+
+  First, record a segment of 16 kHz, 8-channel, 16-bit audio data to use as the playback data for loopback:
 
   ```shell
-  tinycap ./8chn_test.wav -D 0 -d 1 -c 8 -b 16 -r 48000 -p 512 -n 4 -t 5
+  tinycap ./8chn_echo_data.wav -D 0 -d 1 -c 8 -b 16 -r 16000 -p 256 -n 4 -t 5
   ```
 
-- **Simultaneously Start Dual-Channel Audio Playback**
+  Then open a terminal and start the recording process. Pay attention to the format alignment here; we set 50 seconds so there is enough time to switch terminals:
 
   ```shell
-  tinyplay ./2chn_test.wav -D 0 -d 0
+  tinycap ./8chn_capture.wav -D 0 -d 1 -c 8 -b 16 -r 16000 -p 256 -n 4 -t 50
   ```
 
-- **Analyze the Loopback Signal**  
-  After recording, use audio analysis software such as Audacity to open `8chn_test.wav` and examine the waveform or spectrum of channels 7 and 8 to verify whether the loopback function is working correctly.
+- **Start 8-channel audio playback with the aligned format in the terminal used above**
 
-## FAQ
+  ```shell
+  tinyplay ./8chn_echo_data.wav -D 0 -d 0
+  ```
+  This `8ch_test.wav` can be a self-made format-aligned sine wave audio file, which makes analysis easier.
 
-- If no sound card is detected, check whether the hardware connections and DIP switch settings are correct.
+- **Analyze the loopback signal**  
+  After recording, use audio analysis software such as Audacity to open `8chn_test.wav` and view the waveform or spectrum of channels 7 and 8 to verify whether the loopback function works properly.
 
-- If there is no sound during recording or playback, confirm that the audio file format and channel count match the command parameters.
+</DocScope>
 
-- If there is no signal in the loopback channel, ensure that the 8-channel recording command has been used correctly.
-[For more questions, see this link](../../../08_FAQ/04_multimedia.md)
+## Troubleshooting
+
+- If no sound card is detected, check whether the hardware connection and DIP switch settings are correct.
+- If there is no sound during recording or playback, confirm that the audio file format, channel count, and command parameters match.
+- If there is no signal in the loopback channel, confirm that the 8-channel recording command is used correctly; if the same I2S group is used, confirm whether the data is aligned.
+
+For other issues, refer to [Audio FAQ](../../../08_FAQ/04_multimedia.md) for more help.
