@@ -1,5 +1,6 @@
 ---
 sidebar_position: 4
+title: 微雪 WM8960 Audio HAT
 ---
 
 ```mdx-code-block
@@ -13,7 +14,7 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
 
 ![image-audio-wm8960](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-wm8960.jpg)
 
-关于音频转接板的详细介绍，请参考[WM8960 音频转接板](https://www.waveshare.net/wiki/WM8960_Audio_HAT)。
+关于音频转接板的详细介绍，请参考 [WM8960 音频转接板](https://www.waveshare.net/wiki/WM8960_Audio_HAT)。
 ## 安装方法
 
 - ### 硬件部署
@@ -23,24 +24,24 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
 
 - ### 软件配置
 
-1. 使用`srpi-config`配置音频板  
-进入`3 Interface Options`->`I5 Audio`  
-选择`WM8960 Audio Driver HAT`：
+1. 使用 `srpi-config` 配置音频板  
+进入 **3 Interface Options**->**I5 Audio**  
+选择 `WM8960 Audio Driver HAT`：
 
-  <DocScope versions="< 3.6.0" products="RDK-X5">
+   <DocScope versions="< 3.6.0" products="RDK-X5">
 
-  ![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)
+   ![image-audio-codec-select-wm8960-hat-rdkx5](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-wm8960-hat-rdkx5.png)
 
-  </DocScope>
+   </DocScope>
 
-  <DocScope versions=">= 3.6.0" products="RDK-X5">
+   <DocScope versions=">= 3.6.0" products="RDK-X5">
 
-  ![srpi-audio-menu-wm8960.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-wm8960.png)
+   ![srpi-audio-menu-wm8960.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-wm8960.png)
 
-  </DocScope>
+   </DocScope>
 
 
-2. 根据提示执行`reboot`命令，或者运行命令`sync && reboot`重启开发板，`cat /proc/asound/cards`出现了`duplexaudioi2s1`的声卡，说明转接板安装成功。
+2. 根据提示执行 `reboot` 命令，或者运行命令 `sync && reboot` 重启开发板，`cat /proc/asound/cards` 出现了 `duplexaudioi2s1` 的声卡，说明转接板安装成功。
 
 ```shell
 root@ubuntu:~# cat /proc/asound/cards 
@@ -51,9 +52,9 @@ root@ubuntu:~# cat /proc/asound/cards
 ```
 
 - ### 卸载方法
-1. 使用`srpi-config`配置音频板   
-进入`3 Interface Options`->`I5 Audio`  
-选择`UNSET`,即可卸载音频驱动和相关配置
+1. 使用 `srpi-config` 配置音频板   
+进入 **3 Interface Options**->**I5 Audio**  
+选择 `UNSET`,即可卸载音频驱动和相关配置
 
 2. 将载板拔掉。
 
@@ -69,7 +70,7 @@ root@ubuntu:~# cat /proc/asound/cards
                       duplex-audio
 ```
 
-通过`cat /proc/asound/devices` 命令确认逻辑设备
+通过 `cat /proc/asound/devices` 命令确认逻辑设备
 ```shell
 root@ubuntu:~# cat /proc/asound/devices
   2: [ 0- 0]: digital audio playback
@@ -86,15 +87,15 @@ root@ubuntu:~# cat /proc/asound/devices
 root@ubuntu:~# ls /dev/snd/
 by-path  controlC0  controlC1  pcmC0D0p  pcmC0D1c  pcmC1D0c  pcmC1D0p  timer
 ```
-通过上述查询，结合[板载 Earphone 音频口](in_board_es8326.md#运行)的介绍，可以确认，声卡 0 对应的是 `WM8960 Audio Driver HAT` 节点；设备也是存在的, 且设备号为 `0-0` 和 `0-1` , 实际我们操作的设备应该是`pcmC0D0p 和 pcmC0D1c`。
+通过上述查询，结合 [板载 Earphone 音频口](in_board_es8326.md#运行) 的介绍，可以确认，声卡 0 对应的是 `WM8960 Audio Driver HAT` 节点；设备也是存在的, 且设备号为 `0-0` 和 `0-1` , 实际我们操作的设备应该是 `pcmC0D0p` 和 `pcmC0D1c`。
 
-板载声卡对应的是 1，设备号为`1-0`，这里我们不会用到它。
+板载声卡对应的是 1，设备号为 `1-0`，这里我们不会用到它。
 
 **该音频板需要配置 Audio 路由才可以执行对应的功能，所以在以下每个场景功能执行之前都有加载特定路由的命令。**
 
-### 1. 录音操作
+### 录音操作
 
-#### 1.1 录音前的音频路由与增益配置
+#### 录音前的音频路由与增益配置
 
 在录音前，需要正确配置音频输入通路和增益，以保证录音效果。以下命令依次设置左右声道的输入增益、录音音量、输入通路开关等：
 
@@ -121,7 +122,7 @@ tinymix -D 0 set 'Right Input Mixer Boost Switch' 1
 tinymix -D 0 set 'Capture Switch' 1 1
 ```
 
-#### 1.2 开始录音
+#### 开始录音
 
 使用 `tinycap` 命令进行录音：
 
@@ -132,9 +133,9 @@ tinycap ./2chn_test.wav -D 0 -d 0 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 录音完成后，会生成 `2chn_test.wav` 文件。
 
 
-### 2. 播放操作
+### 播放操作
 
-#### 2.1 喇叭播放（双通道）
+#### 喇叭播放（双通道）
 
 播放前需配置音频输出通路和音量：
 
@@ -157,7 +158,7 @@ tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
-#### 2.2 耳机与喇叭同时播放
+#### 耳机与喇叭同时播放
 
 ```shell
 tinymix -D 0 set 'Headphone Playback Volume' 80 80
@@ -168,7 +169,7 @@ tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
-#### 2.3 仅耳机播放（喇叭静音）
+#### 仅耳机播放（喇叭静音）
 
 ```shell
 tinymix -D 0 set 'Headphone Playback Volume' 115 115

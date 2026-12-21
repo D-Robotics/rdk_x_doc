@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
+title: config.txt configuration file
 ---
-# 2.3 config.txt Configuration File
+# config.txt configuration file
 
 
 ```mdx-code-block
@@ -20,17 +21,17 @@ RDK uses the configuration file `config.txt` to set system configurations during
 
 3. The `miniboot` version cannot be earlier than the version dated `20231126`. Refer to [rdk-miniboot-update](../09_Appendix/rdk-command-manual/cmd_rdk-miniboot-update.md) for updating the miniboot on the board.
 
-4. If you add filtering items to this configuration file, please note whether the configuration items will be filtered out when using the `srpi-config` tool.
+4. If you add filtering items to this configuration file, check whether the `srpi-config` tool filters out the configuration items.
 
 :::
 
-## Device Tree Configuration
+## Device tree configuration
 
 ### dtdebug
 
-If `dtdebug` is non-zero, it will output configuration logs during the device tree configuration process in the `uboot` stage.`dtdebug` must be configured before `dtoverlay`.
+If `dtdebug` is non-zero, it outputs configuration logs during the device tree configuration process in the `uboot` stage. `dtdebug` must be configured before `dtoverlay`.
 
-```
+```text
 dtdebug=1
 ```
 
@@ -38,7 +39,7 @@ dtdebug=1
 
 Supports device tree overlays, providing a more flexible way to adjust the device tree.
 
-[RDK X3] For example, to adjust the size of `ION` memory using `ion_resize`, the following configuration will modify the `ION` memory size to `1GB`.
+[RDK X3] For example, to adjust the size of `ION` memory using `ion_resize`, the following configuration changes the `ION` memory size to `1GB`.
 
 ```Shell
 dtoverlay=ion_resize,size=0x40000000
@@ -66,7 +67,7 @@ ion=ion_carveout_size=0x14000000
 ion=ion_cma_size=0x08000000
 ```
 
-The size of each ION region can be viewed by checking the boot information:
+To view the size of each ION region, check the boot information:
 
 ```Shell
 root@ubuntu:~# dmesg | grep "Reserved ion"
@@ -78,7 +79,7 @@ root@ubuntu:~# dmesg | grep "Reserved ion"
 
 ### dtparam
 
-Supports enabling and disabling buses such as uart, i2c, spi, i2s, etc.
+Supports enabling and disabling buses such as UART, I2C, SPI, I2S, etc.
 
 Currently supported options:   
 [RDK X3]: uart3, spi0, spi1, spi2, i2c0, i2c1, i2c2, i2c3, i2c4, i2c5, i2s0, i2s1
@@ -102,18 +103,18 @@ The RDK X5 needs to pay attention to the pin multiplexing relationship. When all
 
 For example, to disable uart3:
 
-```
+```text
 dtparam=uart3=off
 ```
 
 For example, to enable i2c5:
 
-```
+```text
 dtparam=i2c5=on
 ```
 
 <DocScope versions=">=3.0.0" products="RDK-X3">
-## CPU Frequency
+## CPU frequency
 
 ### arm_boost
 
@@ -121,7 +122,7 @@ When set to 1, enables overclocking. For RDK v1.x, the maximum frequency is incr
 
 By default, overclocking is disabled. Set `arm_boost` to `1` to enable, for example:
 
-```
+```text
 arm_boost=1
 ```
 
@@ -131,11 +132,11 @@ The scheduling method for CPU frequency. Various options like `conservative`, `o
 
 For example, setting the CPU to run in performance mode:
 
-```
+```text
 governor=performance
 ```
 
-Refer to [CPU Frequency Management](frequency_management#cpu-frequency-management) for more information on CPU scheduling methods.
+Refer to [CPU Frequency Management](./04_frequency_management.md#cpu-frequency-management) for more information on CPU scheduling methods.
 
 ### frequency
 
@@ -143,16 +144,16 @@ When `governor` is set to `userspace`, this option allows the CPU to run at a fi
 
 For example, setting the CPU to run at 1GHz:
 
-```
+```text
 governor=userspace
 frequency=1000000
 ```
 
 </DocScope>
 <DocScope versions=">=3.5.0" products="RDK-X5">
-## X5 CPU Frequency
+## RDK X5 CPU frequency
 
-For details about `CPU` scheduling methods, please refer to [X5 CPU Frequency Management](frequency_management#cpu-frequency-management-1). If you plan to `overclock`, be sure to read the section on CPU Overclocking in the document to fully understand the risks and precautions.  
+For details about `CPU` scheduling methods, please refer to [X5 CPU Frequency Management](./04_frequency_management.md#cpu-frequency-management-1). If you plan to `overclock`, be sure to read the section on CPU Overclocking in the document to fully understand the risks and precautions.  
 
 This section only introduces the configuration method via `config.txt` and does not include content related to scheduling policies or the principles of overclocking.
 
@@ -160,7 +161,7 @@ This section only introduces the configuration method via `config.txt` and does 
 
 ### arm_boost
 
-When set to `1`, overclocking is enabled, increasing the maximum frequency of the RDK X5 to 1.8GHz. You can check which higher CPU frequencies are enabled after boosting by running:
+When set to `1`, this option enables overclocking and increases the maximum frequency of the RDK X5 to 1.8GHz. After boosting, run the following command to check which higher CPU frequencies are enabled:
 
 ```bash
 arm_boost=1
@@ -168,30 +169,30 @@ arm_boost=1
 ```  
 ### governor
 
-The scheduling method for CPU frequency can be selected from `conservative ondemand userspace powersave performance schedutil`. The available modes can be obtained by running `cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors`.
+Select the CPU frequency scheduling method from `conservative ondemand userspace powersave performance schedutil`. To list the available modes, run `cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors`.
 
 For example, to set the `CPU` to run in performance mode:
 
-```
+```text
 governor=performance
 ```
 
 ### frequency
 
-When the `governor` is set to `userspace`, this option can be used to set the `CPU` to run at a fixed frequency. Currently, frequencies such as `300000 600000 1200000 1500000` can generally be set. The specific list of available frequencies can be obtained by running `cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies`.
+When `governor` is `userspace`, use this option to run the `CPU` at a fixed frequency. You can generally set frequencies such as `300000 600000 1200000 1500000`. To see the exact list of available frequencies, run `cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies`.
 
 For example, to set the `CPU` to run at a reduced frequency of `1.2GHz`:  
 
-```
+```text
 governor=userspace
 frequency=1200000
 ```
 
 </DocScope>
 
-## IO Initialization
+## IO initialization
 
-### gpio
+### GPIO
 
 Supports configuring IO functionality, including multiplexing, input/output modes, high/low output levels, and pull-up/pull-down modes.
 
@@ -212,7 +213,7 @@ pn/np - No pull                        No pull-up or pull-down
 
 Configure `GPIO5` and `GPIO6` on `40Pin` as IO mode:
 
-```
+```text
 gpio=5=f3
 gpio=6=f3
 # For consecutive pins, you can also configure them in the following way
@@ -221,52 +222,52 @@ gpio=5-6=f3
 
 Configure `GPIO5` on `40Pin` as input mode:
 
-```
+```text
 gpio=5=f3
 gpio=5=ip
 ```
 
 Configure `GPIO6` on `40Pin` as output mode and drive low level:
 
-```
+```text
 gpio=6=f3
 gpio=6=op,dl
 ```
 
 Configure `GPIO6` on `40Pin` as output mode, drive high level and set pull up:
 
-```
+```text
 gpio=6=f3
 gpio=6=op,dl,pu
 ```
 
-## Temperature Control
+## Temperature control
 
 ### throttling_temp
 
-The temperature point at which the system CPU and BPU will throttle. When the temperature exceeds this point, the CPU and BPU will reduce their operating frequency to reduce power consumption. The CPU can go as low as 240MHz, while the BPU can go as low as 400MHz.  
+The temperature threshold at which the system CPU and BPU throttle. When the temperature exceeds this point, the CPU and BPU lower their operating frequency to reduce power consumption. The CPU can go as low as 240MHz, while the BPU can go as low as 400MHz.  
 
 For example, set the downclock temperature to `86℃`:
 
-```
+```text
 throttling_temp=86000
 ```
 
 ### shutdown_temp
 
-Shutdown temperature point of the system. If the temperature exceeds this point, the system will automatically shut down to protect the chip and hardware. It is recommended to perform heat dissipation treatment on the device to avoid system shutdown, as the device will not restart automatically after shutdown.  
+Shutdown temperature point of the system. If the temperature exceeds this point, the system automatically shuts down to protect the chip and hardware. To avoid shutdown, dissipate heat from the device, because the device does not restart automatically after shutdown.  
 
 For example, set the shutdown temperature to  `112℃`:
 
-```
+```text
 shutdown_temp=112000
 ```
 
 <DocScope versions=">= 3.6.0" products="RDK-X5">
 
-## Boot Screen
+## Boot screen
 
-On the RDK X5 series (RDK X5 and RDK X5 Module), U-Boot reads `x5_boot_ui` during boot to decide whether the screen displays the logo or the U-Boot and kernel boot logs. The `/boot/config.txt` in the image contains `x5_boot_ui=console`, so `console` is used by default after flashing; if this item is not set, `logo` is used. The serial port outputs U-Boot and kernel boot logs in both modes.
+On the RDK X5 series (RDK X5 and RDK X5 Module), U-Boot reads `x5_boot_ui` during boot to decide whether the screen displays the logo or the U-Boot and kernel boot logs. The `/boot/config.txt` in the image contains `x5_boot_ui=console`, so the board uses `console` by default after flashing; if this item is not set, it uses `logo`. The serial port outputs U-Boot and kernel boot logs in both modes.
 
 | Value | U-Boot Screen | After Kernel Boot |
 | --- | --- | --- |
@@ -292,11 +293,11 @@ After rebooting, the screen displays only the logo and boot logs are output only
 
 </DocScope>
 
-## Option Filtering
+## Option filtering
 
 Supports the use of [] to set filtering items. The filtering items need to be added at the end of the configuration file, because the part before the filtering item is considered 'all'. Once a filtering setting is added, the subsequent configurations belong to that filtering attribute until the end of the configuration file or another filtering item is set.
 
-The supported filtering items are differentiated by hardware model, and the following filtering items are supported:
+The following filtering items apply to different hardware models:
 
 | Filtering Item | Compatible Models         |
 | -------------- | ------------------------- |
@@ -307,7 +308,7 @@ The supported filtering items are differentiated by hardware model, and the foll
 | [rdkmd]        | RDK x3 Module             |
 | [x5-rdk]  | RDK X5 V0.1             |
 
-## Voltage Domain
+## Voltage domain
 
 ### voltage_domain
 
@@ -323,7 +324,7 @@ Only RDK Module supports this configuration.
 
 For example, to configure the 40-pin of the `RDK Module` to work in `3v3` voltage mode, the following example uses `[rdkmd]` as the filtering item:
 
-```
+```text
 # Voltage domain configuration for 40 Pin, 3.3V or 1.8V, defualt 3.3V
 # Only RDK Module supported
 [rdkmd]

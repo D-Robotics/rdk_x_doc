@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: Waveshare Audio Driver HAT REV2
 ---
 
 ```mdx-code-block
@@ -8,37 +9,37 @@ import DocScope from '@site/src/components/DocScope';
 
 # Waveshare Audio Driver HAT REV2
 
-## Product Overview
+## Product overview
 The Audio Driver HAT REV2, produced by Waveshare Electronics, is an audio expansion board featuring the ES7210+ES8156 dual Codec solution. It supports 4-channel circular microphone recording, dual-channel audio playback, audio loopback, and more. The board is shown below:
 
 ![image-audio-driver-hat](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-driver-hat.jpg)
 
 For detailed information about the audio sub-board, please refer to the [Audio Driver HAT](https://www.waveshare.net/shop/Audio-Driver-HAT.htm).
 
-## Installation
+## Install the HAT
 
-- ### Hardware Setup
+- ### Connect the hardware
 1. Connect the expansion board to the 40-pin header of the RDK X5 / RDK X5 Module as shown below.  
 ![image-audio-driver-hat-setup](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-driver-hat-setup.jpg)
 
 2. Set all 3 DIP switches to the `OFF` position.
 
-- ### Software Configuration
+- ### Configure the software
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `Audio Driver HAT V2` (named `Waveshare Audio Driver HAT V2` from 3.6.0):
 
-  <DocScope versions="< 3.6.0" products="RDK-X5">
+   <DocScope versions="< 3.6.0" products="RDK-X5">
 
-  ![image-audio-codec-select-hat-v2-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hat-v2-rdkx5.png)
+   ![image-audio-codec-select-hat-v2-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hat-v2-rdkx5.png)
 
-  </DocScope>
+   </DocScope>
 
-  <DocScope versions=">= 3.6.0" products="RDK-X5">
+   <DocScope versions=">= 3.6.0" products="RDK-X5">
 
-  ![srpi-audio-menu-waveshare-v2.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-waveshare-v2.png)
+   ![srpi-audio-menu-waveshare-v2.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-waveshare-v2.png)
 
-  </DocScope>
+   </DocScope>
 
 2. Follow the prompts to execute the `reboot` command, or run `sync && reboot` to restart the board. If `cat /proc/asound/cards` shows a sound card other than `duplexaudio`, the expansion board is installed successfully.
 ```shell
@@ -49,16 +50,16 @@ root@ubuntu:~# cat /proc/asound/cards
                       duplex-audio
 ```
 
-- ### Uninstallation
+- ### Uninstall the HAT
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `UNSET` to uninstall the audio driver and related configurations.
 
 2. Remove the expansion board.
 
-## Usage
+## Use the HAT
 
-### 1. Check the Sound Card
+### Check the sound card
 
 Check if the sound card exists and verify the device number.
 
@@ -92,30 +93,30 @@ From the above, and with reference to the [Onboard Earphone Audio Port](in_board
 
 The onboard sound card corresponds to 1, with device number `1-0`, which is not used here.
 
-- ### 2. Recording Operations
+- ### Record audio
 
 - 2-channel microphone recording:
 
-```
+```shell
 tinycap ./2chn_test.wav -D 0 -d 1 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
 - 4-channel microphone recording:
 
-```
+```shell
 tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
-### 3. Playback Operations
+### Play audio
 
 - Dual-channel audio playback (4-channel playback is not supported):
 
-```
+```shell
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
 
-### 4. Audio Loopback Test
+### Test audio loopback
 
 <DocScope versions=">= 3.5.0" products="RDK-X5">
 - **8-Channel Microphone Recording (Including Loopback)**  

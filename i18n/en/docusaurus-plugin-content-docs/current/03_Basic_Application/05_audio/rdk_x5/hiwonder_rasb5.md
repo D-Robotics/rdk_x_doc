@@ -1,5 +1,6 @@
 ---
 sidebar_position: 5
+title: Hiwonder Carrier Board
 ---
 
 ```mdx-code-block
@@ -8,30 +9,30 @@ import DocScope from '@site/src/components/DocScope';
 
 # Hiwonder Carrier Board
 
-## Product Overview
+## Product overview
 This carrier board integrates multiple peripherals. The following are instructions for using the audio section.
 
-## Installation
+## Install the carrier board
 
-- ### Hardware Deployment
+- ### Connect the hardware
 Refer to other audio boards for connection. Connect using the 40-pin to 40-pin interface.
 
-- ### Software Configuration
+- ### Configure the software
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `Hiwonder Audio Driver HAT`:
 
-  <DocScope versions="< 3.6.0" products="RDK-X5">
+   <DocScope versions="< 3.6.0" products="RDK-X5">
 
-  ![image-audio-codec-select-hiwonder-hat-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hiwonder-hat-rdkx5.png)
+   ![image-audio-codec-select-hiwonder-hat-rdkx5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-audio-codec-select-hiwonder-hat-rdkx5.png)
 
-  </DocScope>
+   </DocScope>
 
-  <DocScope versions=">= 3.6.0" products="RDK-X5">
+   <DocScope versions=">= 3.6.0" products="RDK-X5">
 
-  ![srpi-audio-menu-hiwonder.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-hiwonder.png)
+   ![srpi-audio-menu-hiwonder.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-hiwonder.png)
 
-  </DocScope>
+   </DocScope>
 
 2. Follow the prompts to execute the `reboot` command, or run `sync && reboot` to restart the board. If `cat /proc/asound/cards` shows the `duplexaudioi2s1` sound card, the carrier board is installed successfully.
 
@@ -43,14 +44,14 @@ root@ubuntu:~# cat /proc/asound/cards
             duplex-audio
 ```
 
-- ### Uninstallation
+- ### Uninstall the carrier board
 1. Use `srpi-config` to configure the audio board.  
-Go to `3 Interface Options` -> `I5 Audio`  
+Go to **3 Interface Options** -> **I5 Audio**  
 Select `UNSET` to uninstall the audio driver and related configurations.
 
 2. Remove the carrier board.
 
-## Usage
+## Use the carrier board
 Check if the sound card exists and verify the device number.
 
 To confirm the sound card is registered (as mentioned above):
@@ -83,15 +84,15 @@ Based on the above and the [onboard Earphone audio port](in_board_es8326.md#oper
 
 The onboard sound card corresponds to 1, with device number `1-0`, which is not used here.
 
-- ### Recording
+- ### Record audio
 Use the following command to record audio:
-```
+```shell
 arecord -Dhw:0,0 -c 2 -r 48000 -f S32_LE -t wav -d 10 /userdata/record1.wav
 ```
 
-- ### Playback
+- ### Play audio
 Use the following command to play back the recorded audio:
-```
+```shell
 aplay -D hw:0,0 /userdata/record1.wav
 ```
 
