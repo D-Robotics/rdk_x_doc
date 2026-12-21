@@ -32,8 +32,8 @@ sidebar_position: 6
     * TROS (TogetheROS.Bot) 是 D-Robotics 基于开源的 ROS2（Robot Operating System 2）针对其 RDK 硬件平台进行优化和适配后发布的机器人操作系统。
     * 它通常基于某个 ROS2 的 LTS（长期支持）版本进行构建，例如：
         * 在 RDK OS 2.x (基于 Ubuntu 20.04) 上，TROS 通常基于 **ROS2 Foxy Fitzroy**。
-        * 在 RDK OS 3.x (<= 3.5.0, 基于 Ubuntu 22.04) 上，TROS 通常基于 **ROS2 Humble Hawksbill**。
-        * 在 RDK OS 3.x (>= 3.6.0, 基于 Ubuntu 24.04) 上，TROS 通常基于 **ROS2 Jazzy Jalisco**。
+        * 在 RDK OS 3.x (&lt;= 3.5.0, 基于 Ubuntu 22.04) 上，TROS 通常基于 **ROS2 Humble Hawksbill**。
+        * 在 RDK OS 3.x (&gt;= 3.6.0, 基于 Ubuntu 24.04) 上，TROS 通常基于 **ROS2 Jazzy Jalisco**。
     * TROS 在标准的 ROS2 基础上，集成了 D-Robotics 硬件（如 BPU、VPU、JPU、Sensor 等）的驱动、硬件加速库、以及针对机器人常用功能的优化方案和示例。
     * TROS 与对应版本的标准 ROS2 在核心 API 和通信机制上是**完全兼容**的，这意味着为标准 ROS2 Foxy/Humble 开发的节点和服务通常可以直接或稍作修改后在对应版本的 TROS 上运行，反之亦然。它们可以相互通信。
 
@@ -271,3 +271,4 @@ sidebar_position: 6
     * 为了加速下载，国内的一些高校或机构（如清华大学 TUNA、中科大 LUG、上海交大 SJTUG 等）也提供了 ROS2 官方软件源的镜像。您可以将上述 `packages.ros.org` 的地址替换为这些镜像站的地址。具体地址请查询对应镜像站的帮助文档。
 
 **注意：** 当系统中同时存在 D-Robotics TROS 的源和 ROS2 官方源时，`apt`在安装或更新软件包时会根据包的版本和优先级进行选择。通常，TROS 的包会针对 RDK 硬件有特定优化。
+
