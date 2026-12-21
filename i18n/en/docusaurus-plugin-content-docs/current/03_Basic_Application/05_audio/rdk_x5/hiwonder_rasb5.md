@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: Hiwonder Carrier Board
+description: Install, configure, and use the audio functions on the Hiwonder Carrier Board.
 ---
 
 ```mdx-code-block

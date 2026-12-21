@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: srpi-config 工具配置
+description: 介绍 srpi-config 系统配置工具的功能与各菜单项的配置方法。
 ---
 
 # srpi-config 工具配置

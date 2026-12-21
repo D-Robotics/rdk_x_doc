@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: config.txt configuration file
+description: Configure system startup options in the config.txt configuration file.
 ---
 # config.txt configuration file
 

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: 微雪 Audio Driver HAT REV2
+description: 介绍微雪 Audio Driver HAT REV2 音频转接板的安装、配置与使用方法。
 ---
 
 ```mdx-code-block

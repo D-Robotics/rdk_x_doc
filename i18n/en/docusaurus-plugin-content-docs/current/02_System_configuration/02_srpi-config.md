@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: srpi-config tool configuration
+description: Configure the system with the srpi-config tool and its menus.
 ---
 
 # srpi-config tool configuration

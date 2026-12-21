@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: RDK IMU Module（BMI088）
+description: 介绍 RDK IMU Module（BMI088）在 RDK X5 上的安装、配置及数据读取方法。
 ---
 ```mdx-code-block
 import Tabs from '@theme/Tabs';

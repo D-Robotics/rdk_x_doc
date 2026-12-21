@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: Waveshare Audio Driver HAT REV2
+description: Install, configure, and use the Waveshare Audio Driver HAT REV2 audio board.
 ---
 
 ```mdx-code-block

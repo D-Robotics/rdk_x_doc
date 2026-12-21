@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: Waveshare WM8960 Audio HAT
+description: Install, configure, and use the Waveshare WM8960 Audio HAT audio board.
 ---
 
 ```mdx-code-block

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: 微雪 WM8960 Audio HAT
+description: 介绍微雪 WM8960 Audio HAT 音频转接板的安装、配置与使用方法。
 ---
 
 ```mdx-code-block

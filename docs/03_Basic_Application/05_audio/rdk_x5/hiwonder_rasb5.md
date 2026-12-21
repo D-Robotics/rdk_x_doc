@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: 幻尔载板
+description: 介绍幻尔载板音频部分的安装、配置与使用方法。
 ---
 
 ```mdx-code-block

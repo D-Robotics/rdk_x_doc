@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: config.txt 文件配置
+description: 介绍 config.txt 配置文件的作用及常用配置项的设置方法。
 ---
 
 # config.txt 文件配置
