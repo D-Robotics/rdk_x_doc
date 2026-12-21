@@ -32,13 +32,14 @@ This section addresses frequently asked questions about developing and using Tog
     * TROS (TogetheROS.Bot) is D-Robotics' robot operating system, optimized and adapted from open-source ROS2 for its RDK hardware platform.
     * It is usually built on a ROS2 LTS version, for example:
         * On RDK OS 2.x (Ubuntu 20.04), TROS is based on **ROS2 Foxy Fitzroy**.
-        * On RDK OS 3.x (Ubuntu 22.04), TROS is based on **ROS2 Humble Hawksbill**.
+        * On RDK OS 3.x (&lt;= 3.5.0, Ubuntu 22.04), TROS is based on **ROS2 Humble Hawksbill**.
+        * On RDK OS 3.x (&gt;= 3.6.0, Ubuntu 24.04), TROS is based on **ROS2 Jazzy Jalisco**.
     * TROS integrates D-Robotics hardware drivers (BPU, VPU, JPU, sensors, etc.), hardware acceleration libraries, and optimized solutions and examples for common robotics functions.
     * TROS is **fully compatible** with the core APIs and communication mechanisms of the corresponding ROS2 version, meaning nodes and services developed for standard ROS2 Foxy/Humble can usually run on TROS with little or no modification, and vice versa.
 
 * **TROS version upgrade (e.g., Foxy to Humble):**
-    * Since TROS versions are tightly coupled with the underlying Ubuntu version (e.g., Foxy with Ubuntu 20.04, Humble with Ubuntu 22.04), **you cannot upgrade TROS from one major LTS version to another (e.g., Foxy to Humble) simply via `apt upgrade`**.
-    * **The correct way is:** Flash a complete RDK OS system image that includes the new TROS version (e.g., Humble) and the corresponding Ubuntu version (e.g., 22.04).
+    * Since TROS versions are tightly coupled with the underlying Ubuntu version (e.g., Foxy with Ubuntu 20.04, Humble with Ubuntu 22.04, Jazzy with Ubuntu 24.04), **you cannot upgrade TROS from one major LTS version to another (e.g., Foxy to Humble or Jazzy) simply via `apt upgrade`**.
+    * **The correct way is:** Flash a complete RDK OS system image that includes the new TROS version (e.g., Humble or Jazzy) and the corresponding Ubuntu version (e.g., 22.04 or 24.04).
 
 * **ROS2 runtime environment on the board:**
     * TROS itself is a complete ROS2 runtime environment on the RDK board.
@@ -272,3 +273,4 @@ This way, compute-intensive visualization and simulation run on the PC, while th
     * For faster downloads, some Chinese universities/institutions (e.g., TUNA, USTC LUG, SJTUG) provide ROS2 mirror sources. Replace `packages.ros.org` with the mirror address as needed.
 
 **Note:** When both D-Robotics TROS and ROS2 official sources are present, `apt` will choose packages based on version and priority. TROS packages are usually optimized for RDK hardware.
+
