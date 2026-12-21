@@ -213,3 +213,4 @@ The system performs its default environment configuration on first boot, which t
 :::
 
 If the development board shows no output for an extended period after power-on (more than 2 minutes), the board has failed to boot normally. Use a serial cable for debugging to check whether the board is functioning correctly.
+
