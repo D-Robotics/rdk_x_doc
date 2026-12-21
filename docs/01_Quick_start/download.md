@@ -36,7 +36,7 @@ import DocScope from '@site/src/components/DocScope';
 
 **系统特点：**
 
-<DocScope versions="<= 3.5.0" products="RDK-X5">
+<DocScope versions="&lt;= 3.5.0" products="RDK-X5">
 
 1. Ubuntu 22.04 系统，支持图形桌面操作
 2. 新增功能组件支持在线 deb 安装，省去源码交叉编译过程
@@ -44,7 +44,7 @@ import DocScope from '@site/src/components/DocScope';
 
 </DocScope>
 
-<DocScope versions=">= 3.6.0" products="RDK-X5">
+<DocScope versions="&gt;= 3.6.0" products="RDK-X5">
 
 1. Ubuntu 24.04 系统，支持图形桌面操作
 2. 新增功能组件支持在线 deb 安装，省去源码交叉编译过程
@@ -934,3 +934,4 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 - 🌐 [开发者社区](https://developer.d-robotics.cc/)
 - 📧 [技术支持邮箱](mailto:developer@d-robotics.cc)
 - 📱 [官方技术交流群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=dd2ra5d5-a239-4b4d-bc26-46e3374d1428)
+
