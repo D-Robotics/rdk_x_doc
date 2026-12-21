@@ -25,8 +25,8 @@ import DocScope from '@site/src/components/DocScope';
 ## 系统与手册资源汇总
 
 :::info 版本说明
-- **系统镜像 < 3.0.0**: 基于 Ubuntu 20.04
-- **系统镜像 >= 3.0.0**: 基于 Ubuntu 22.04
+- **系统镜像 &lt;= 3.5.0**: 基于 Ubuntu 22.04
+- **系统镜像 &gt;= 3.6.0**: 基于 Ubuntu 24.04
 :::
 
 ### 🖥️ Ubuntu 系统资源
@@ -35,12 +35,25 @@ import DocScope from '@site/src/components/DocScope';
 **适用用户：** 熟悉树莓派开发板使用，基于 RDK X3/X5 开发板，快速上手体验，聚焦应用层开发的用户。
 
 **系统特点：**
+
+<DocScope versions="&lt;= 3.5.0" products="RDK-X5">
+
 1. Ubuntu 22.04 系统，支持图形桌面操作
 2. 新增功能组件支持在线 deb 安装，省去源码交叉编译过程
 3. 提供 Python 接口，简化图像处理、AI 推理开发难度
+
+</DocScope>
+
+<DocScope versions="&gt;= 3.6.0" products="RDK-X5">
+
+1. Ubuntu 24.04 系统，支持图形桌面操作
+2. 新增功能组件支持在线 deb 安装，省去源码交叉编译过程
+3. 提供 Python 接口，简化图像处理、AI 推理开发难度
+
+</DocScope>
 :::
 
-<DocScope versions=">= 3.0.0" products="RDK-X3">
+<DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -76,7 +89,7 @@ import DocScope from '@site/src/components/DocScope';
 </div>
 </DocScope>
 
-<DocScope versions=">= 3.5.0" products="RDK-X5">
+<DocScope versions="&gt;= 3.5.0" products="RDK-X5">
 
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
@@ -179,7 +192,7 @@ import DocScope from '@site/src/components/DocScope';
 
 ### 🔌 核心产品硬件资料
 
-<DocScope versions=">= 3.0.0" products="RDK-X3">
+<DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -226,7 +239,7 @@ import DocScope from '@site/src/components/DocScope';
 </div>
 </DocScope>
 
-<DocScope versions=">= 3.5.0" products="RDK-X5">
+<DocScope versions="&gt;= 3.5.0" products="RDK-X5">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -279,7 +292,7 @@ import DocScope from '@site/src/components/DocScope';
 RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的技术参数和使用说明。
 :::
 
-<DocScope versions=">= 3.0.0" products="RDK-X3">
+<DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -320,7 +333,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 </div>
 </DocScope>
 
-<DocScope versions=">= 3.5.0" products="RDK-X5">
+<DocScope versions="&gt;= 3.5.0" products="RDK-X5">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -738,7 +751,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 📁 [Certification](https://archive.d-robotics.cc/downloads/certification/) - 包含所有产品的认证文件
 :::
 
-<DocScope versions=">= 3.0.0" products="RDK-X3">
+<DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -794,7 +807,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 </div>
 </DocScope>
 
-<DocScope versions=">= 3.5.0" products="RDK-X5">
+<DocScope versions="&gt;= 3.5.0" products="RDK-X5">
 <div class="table-wrapper">
 <table className="no-wrap-table full-width-table">
   <thead>
@@ -852,7 +865,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 
 ---
 
-<DocScope versions=">= 3.0.0" products="RDK-X3">
+<DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 ## 附录：历史版本资料
 
 ### 📦 RDK X3 1.0 版本资料
@@ -921,3 +934,6 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 - 🌐 [开发者社区](https://developer.d-robotics.cc/)
 - 📧 [技术支持邮箱](mailto:developer@d-robotics.cc)
 - 📱 [官方技术交流群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=dd2ra5d5-a239-4b4d-bc26-46e3374d1428)
+
+
+
