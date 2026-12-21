@@ -22,8 +22,8 @@ This document summarizes the download resources related to the D-Robotics RDK su
 ## System and Manual Resources Summary
 
 :::info Version Notes
-- **System Images < 3.0.0**: Based on Ubuntu 20.04
-- **System Images >= 3.0.0**: Based on Ubuntu 22.04
+- **System Images &lt;= 3.5.0**: Based on Ubuntu 22.04
+- **System Images &gt;= 3.6.0**: Based on Ubuntu 24.04
 :::
 
 ### 🖥️ Ubuntu System Resources
@@ -32,9 +32,22 @@ This document summarizes the download resources related to the D-Robotics RDK su
 **Target Users:** Users familiar with Raspberry Pi development boards, focusing on application layer development with quick hands-on experience using RDK X3/X5 development boards.
 
 **System Features:**
+
+<DocScope versions="&lt;= 3.5.0" products="RDK-X5">
+
 1. Ubuntu 22.04 system with graphical desktop operation support
 2. New functional components support online deb installation, eliminating source code cross-compilation
 3. Provides Python interfaces to simplify image processing and AI inference development complexity
+
+</DocScope>
+
+<DocScope versions="&gt;= 3.6.0" products="RDK-X5">
+
+1. Ubuntu 24.04 system with graphical desktop operation support
+2. New functional components support online deb installation, eliminating source code cross-compilation
+3. Provides Python interfaces to simplify image processing and AI inference development complexity
+
+</DocScope>
 :::
 
 <DocScope versions=">= 3.0.0" products="RDK-X3">
@@ -909,3 +922,4 @@ If you encounter any issues during use, you can get help through the following m
 - 🌐 [Developer Community](https://developer.d-robotics.cc/en)
 - 📧 [Technical Support Email](mailto:developer@d-robotics.cc)
 - 📱 Official Technical Discussion Group
+
