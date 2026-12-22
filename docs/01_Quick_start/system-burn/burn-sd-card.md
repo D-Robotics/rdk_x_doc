@@ -70,13 +70,13 @@ RDK X5 Module 板载 eMMC，支持 Micro SD 卡和 eMMC 作为系统启动介质
 
     <DocScope versions="&lt;= 3.5.0" products="RDK-X5">
 
-    RDK X5 提供 Ubuntu 22.04 系统镜像，支持无桌面 Server 版本系统和带有桌面的 desktop 版本系统：
+    RDK X5 / RDK X5 Module 提供 Ubuntu 22.04 系统镜像，支持无桌面 Server 版本系统和带有桌面的 desktop 版本系统：
 
     </DocScope>
 
     <DocScope versions="&gt;= 3.6.0" products="RDK-X5">
 
-    RDK X5 提供 Ubuntu 24.04 系统镜像，支持无桌面 Server 版本系统和带有桌面的 desktop 版本系统：
+    RDK X5 / RDK X5 Module 提供 Ubuntu 24.04 系统镜像，支持无桌面 Server 版本系统和带有桌面的 desktop 版本系统：
 
     </DocScope>
 

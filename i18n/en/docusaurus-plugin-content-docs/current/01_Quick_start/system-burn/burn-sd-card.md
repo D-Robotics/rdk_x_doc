@@ -70,13 +70,13 @@ The RDK X5 Module has onboard eMMC and supports both microSD cards and eMMC as s
 
     <DocScope versions="&lt;= 3.5.0" products="RDK-X5">
 
-    RDK X5 provides Ubuntu 22.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
+    RDK X5 / RDK X5 Module provides Ubuntu 22.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
 
     </DocScope>
 
     <DocScope versions="&gt;= 3.6.0" products="RDK-X5">
 
-    RDK X5 provides Ubuntu 24.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
+    RDK X5 / RDK X5 Module provides Ubuntu 24.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
 
     </DocScope>
 

@@ -2,12 +2,12 @@
   "VERSION_PRODUCT_MATRIX": {
     "3.0.0": ["RDK X3", "RDK X3 Module"],
     "3.5.0": ["RDK X5", "RDK X5 Module"],
-    "3.6.0": ["RDK X5"]
+    "3.6.0": ["RDK X5", "RDK X5 Module"]
   },
   "PRODUCT_VERSION_MATRIX": {
     "RDK X3": ["3.0.0"],
     "RDK X3 Module": ["3.0.0"],
     "RDK X5": ["3.5.0", "3.6.0"],
-    "RDK X5 Module": ["3.5.0"]
+    "RDK X5 Module": ["3.5.0", "3.6.0"]
   }
 }
