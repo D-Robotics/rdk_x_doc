@@ -1,14 +1,14 @@
 ---
 sidebar_position: 5
 sidebar_versions: ">= 3.6.0"
-sidebar_products: "RDK X5, RDK X5 Module"
+sidebar_products: "RDK X5"
 ---
 
 # 7.2.5 Boot Time Optimization
 
 ## Overview
 
-After power-on, the RDK X5 / RDK X5 Module takes about half a minute to reach the desktop. Devices that are frequently powered on and off go through this wait every time, which hurts the user experience and slows down post-flash verification on the production line. This document consolidates a set of verified boot-time optimizations covering five areas: service trimming, kernel boot parameters, U-Boot configuration, kernel image compression, and display pipeline / I/O adjustments. With the optimizations in this guide applied, the boot time is noticeably shorter; exact before/after figures are given at the end of this guide.
+After power-on, the RDK X5 takes about half a minute to reach the desktop. Devices that are frequently powered on and off go through this wait every time, which hurts the user experience and slows down post-flash verification on the production line. This document consolidates a set of verified boot-time optimizations covering five areas: service trimming, kernel boot parameters, U-Boot configuration, kernel image compression, and display pipeline / I/O adjustments. With the optimizations in this guide applied, the boot time is noticeably shorter; exact before/after figures are given at the end of this guide.
 
 All operations are performed on the board as the root user. Each optimization item provides a check method (skip if already applied), detailed steps, risk notes, and rollback instructions; after finishing everything, verify the results using the methods in the "Result Verification" section.
 
@@ -238,7 +238,7 @@ ln -sfn /dev/null /etc/systemd/system/chrony.service
 systemctl daemon-reload
 ```
 
-Risk notes: medium. The RDK X5 / RDK X5 Module has no battery-backed RTC; after a power cut the clock resets. With sync disabled the clock no longer auto-syncs, affecting HTTPS certificate validation, log timestamps and scheduled tasks. Sync manually once when online:
+Risk notes: medium. The X5 has no battery-backed RTC; after a power cut the clock resets. With sync disabled the clock no longer auto-syncs, affecting HTTPS certificate validation, log timestamps and scheduled tasks. Sync manually once when online:
 
 ```bash
 timedatectl set-ntp true
@@ -254,7 +254,7 @@ systemctl enable --now ntp.service
 
 ## Slim Down Kernel Boot Parameters
 
-Problem: without quiet, the kernel streams hundreds of init log lines to the serial console ttyS0 (115200 bps on RDK X5, 921600 bps on RDK X5 Module). At 10 bits per character that is about 11520 bytes/s; roughly 400 lines × 80 characters ≈ 32000 characters ≈ 2.8 s of pure output. The serial FIFO is only 16~64 bytes, so the CPU blocks waiting for transmissions when the buffer fills.
+Problem: without quiet, the kernel streams hundreds of init log lines to the serial console ttyS0 (115200 bps). At 10 bits per character that is about 11520 bytes/s; roughly 400 lines × 80 characters ≈ 32000 characters ≈ 2.8 s of pure output. The serial FIFO is only 16~64 bytes, so the CPU blocks waiting for transmissions when the buffer fills.
 
 Check method (≥1 means already applied, skip):
 
