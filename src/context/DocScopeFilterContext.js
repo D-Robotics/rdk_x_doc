@@ -305,13 +305,15 @@ export function DocScopeFilterProvider({ children }) {
       if (list.length === 0) {
         return;
       }
-      const nextP = list[0];
+      // 尝试保持当前产品；如果新版本不支持当前产品，则使用该版本的第一个产品
+      const currentProductCanonical = resolveCanonicalProductKeyForMatrix(product);
+      const nextP = list.includes(currentProductCanonical) ? currentProductCanonical : list[0];
       const next = new URLSearchParams(location.search);
       next.set('v', newV);
       next.set('p', nextP);
       replaceSearch(history, location, `?${next.toString()}`);
     },
-    [location, history, locale, def.version, hasBuildScope],
+    [location, history, locale, def.version, hasBuildScope, product],
   );
 
   const setProduct = useCallback(
