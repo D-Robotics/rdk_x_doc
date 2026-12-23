@@ -15,8 +15,8 @@
 <script defer="defer" src="https://cloud.umami.is/script.js" data-website-id="b0c771b8-947e-4fa4-8880-606ecab89c36"></script>
 <script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_x_doc/js/umami-events.js" defer="defer"></script><link rel="stylesheet" href="/rdk_x_doc/assets/css/styles.e1cc0745.css">
-<script src="/rdk_x_doc/assets/js/runtime~main.6604be51.js" defer="defer"></script>
-<script src="/rdk_x_doc/assets/js/main.ca54bb21.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/runtime~main.cb1c9198.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/main.5b267f7b.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -62,7 +62,8 @@
 <li>它通常基于某个 ROS2 的 LTS（长期支持）版本进行构建，例如：<!-- -->
 <ul>
 <li>在 RDK OS 2.x (基于 Ubuntu 20.04) 上，TROS 通常基于 <strong>ROS2 Foxy Fitzroy</strong>。</li>
-<li>在 RDK OS 3.x (基于 Ubuntu 22.04) 上，TROS 通常基于 <strong>ROS2 Humble Hawksbill</strong>。</li>
+<li>在 RDK OS 3.x (&lt;= 3.5.0, 基于 Ubuntu 22.04) 上，TROS 通常基于 <strong>ROS2 Humble Hawksbill</strong>。</li>
+<li>在 RDK OS 3.x (&gt;= 3.6.0, 基于 Ubuntu 24.04) 上，TROS 通常基于 <strong>ROS2 Jazzy Jalisco</strong>。</li>
 </ul>
 </li>
 <li>TROS 在标准的 ROS2 基础上，集成了 D-Robotics 硬件（如 BPU、VPU、JPU、Sensor 等）的驱动、硬件加速库、以及针对机器人常用功能的优化方案和示例。</li>
@@ -72,8 +73,8 @@
 <li>
 <p><strong>TROS 版本升级 (例如从 Foxy 到 Humble)：</strong></p>
 <ul>
-<li>由于 TROS 的版本与 RDK OS 的底层 Ubuntu 版本紧密绑定（例如 Foxy 对应 Ubuntu 20.04，Humble 对应 Ubuntu 22.04），<strong>通常无法直接通过<code>apt upgrade</code>等命令将 TROS 从一个大的 LTS 版本（如 Foxy）升级到另一 个大的 LTS 版本（如 Humble）</strong>。</li>
-<li><strong>正确的升级方式是：</strong> 通过烧录包含了新版本 TROS（如 Humble）的、对应新 Ubuntu 版本（如 22.04）的 RDK OS 完整系统镜像，来完成整个系统和 TROS 的升级。</li>
+<li>由于 TROS 的版本与 RDK OS 的底层 Ubuntu 版本紧密绑定（例如 Foxy 对应 Ubuntu 20.04，Humble 对应 Ubuntu 22.04 ，Jazzy 对应 Ubuntu 24.04），<strong>通常无法直接通过<code>apt upgrade</code>等命令将 TROS 从一个大的 LTS 版本（如 Foxy）升级到另一个大的 LTS 版本（如 Humble 或 Jazzy）</strong>。</li>
+<li><strong>正确的升级方式是：</strong> 通过烧录包含了新版本 TROS（如 Humble 或 Jazzy）的、对应新 Ubuntu 版本（如 22.04 或 24.04）的 RDK OS 完整系统镜像，来完成整个系统和 TROS 的升级。</li>
 </ul>
 </li>
 <li>
@@ -87,7 +88,7 @@
 </ul>
 </li>
 <li>
-<p><strong>注意：</strong> 任何在 x86 平台直接编译（而非交叉编译）的 ROS 功能包都不能直接在 ARM 架构的 RDK 板卡上运行，反之亦然。需要确保程序是为目标平台的架构编译的。</p>
+<p><strong>注意：</strong> 任何在 x86 平台直接编译（而非交叉编译）的 ROS  功能包都不能直接在 ARM 架构的 RDK 板卡上运行，反之亦然。需要确保程序是为目标平台的架构编译的。</p>
 </li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q3-tros-是如何安装在-rdk-板卡上的是否需要手动安装">Q3: TROS 是如何安装在 RDK 板卡上的？是否需要手动安装？<a href="#q3-tros-是如何安装在-rdk-板卡上的是否需要手动安装" class="hash-link" aria-label="Q3: TROS 是如何安装在 RDK 板卡上的？是否需要手动安装？的直接链接" title="Q3: TROS 是如何安装在 RDK 板卡上的？是否需要手动安装？的直接链接">​</a></h3>
@@ -113,7 +114,7 @@
 <ul>
 <li><strong>体验功能：</strong> 如果您只是想体验 TROS 的已有功能，通常<strong>不需要</strong>进行源码编译。直接烧录最新的 RDK OS 系统镜像，参考手册运行预编译好的功能包即可。</li>
 <li><strong>二次开发：</strong> 如果您需要在某个官方提供的 TROS 功能包基础上进行修改和二次开发，那么您需要下载该功能包的源码，并在其基础上进行修改和编译。这种情况下，通常建议直接在<strong>RDK 板卡端</strong>进行编译（如果板卡资源允许且安装了必要的编译工具），或者在配置好的<strong>交叉编译 Docker 环境</strong>中进行。</li>
-<li><strong>完整构建 TROS：</strong> 如果您需要从零开始构建整个 TROS 发行版（例如，为了深度定制或移植到新的硬件平台），这是一个非常复杂的过程，通常需要使用官方提供的<strong>交叉编译 Docker 环境</strong>，在性能强劲的 x86 Ubuntu 开发机上进行。</li>
+<li><strong>完整构建 TROS：</strong> 如果您需要从零开始构建整个 TROS 发  行版（例如，为了深度定制或移植到新的硬件平台），这是一个非常复杂的过程，通常需要使用官方提供的<strong>交叉编译 Docker 环境</strong>，在性能强劲的 x86 Ubuntu 开发机上进行。</li>
 </ul>
 </li>
 <li>
@@ -156,10 +157,10 @@
 <li><strong>检查网络和软件源：</strong> 确保板卡网络连接正常，并且能够访问 ROS 官方的软件源（<code>packages.ros.org</code>）以及 Ubuntu 的官方软件源。</li>
 <li><strong>查看错误日志：</strong> 仔细阅读安装过程中出现的任何错误信息，它们通常会指出问题的具体原因（如依赖冲突、下载失败、编译错误等）。</li>
 </ol>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q7-tros-中的多媒体方案如视频流处理编解码有哪些推荐的参考资源">Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？<a href="#q7-tros-中的多媒体方案如视频流处理编解码有哪些推荐的参考资源" class="hash-link" aria-label="Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？的直接链接" title="Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？的直接链接">​</a></h3>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q7-tros-中的多媒体方案如视频流处理编解码有哪些推荐的参考资源">Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？<a href="#q7-tros-中的多媒体方案如视频流处理编解码有哪些推荐的参考资源" class="hash-link" aria-label="Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？的直接链接" title="Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？的直接链  接">​</a></h3>
 <p><strong>A:</strong> D-Robotics 官方 TROS 手册中通常会有专门的章节或示例介绍如何在 ROS2 环境中使用 RDK 的多媒体能力。</p>
 <ul>
-<li><strong>社  区手册 - 机器人开发 - 应用示例 - 视频应用 (video_boxs)：</strong>
+<li><strong>社区手册 - 机器人开发 - 应用示例 - 视频应用 (video_boxs)：</strong>
 <a href="https://developer.d-robotics.cc/rdk_doc/Robot_development/apps/video_boxs" target="_blank" rel="noopener noreferrer">https://developer.d-robotics.cc/rdk_doc/Robot_development/apps/video_boxs</a>
 (请确认此链接为最新且有效。)
 这个链接指向的页面或其子页面通常会包含：<!-- -->
@@ -216,7 +217,7 @@
 <li>
 <p><strong>代理服务器设置：</strong></p>
 <ul>
-<li>如果您电脑的网络连接配置了代理服务器，请检查代理设置是否可能阻止了对局域网内 IP 地址（RDK 板卡）的直接访问。尝试临时禁用代理或配置  代理例外规则。</li>
+<li>如果您电脑的网络连接配置了代理服务器，请检查代理设置是否可能阻止了对局域网内 IP 地址（RDK 板卡）的直接访问。尝试临时禁用代理或配置代理例外规则。</li>
 </ul>
 </li>
 <li>
@@ -243,7 +244,7 @@
 <li>
 <p><strong>浏览器兼容性或缓存：</strong></p>
 <ul>
-<li>尝试清除浏览器缓存，或使用不同的浏览器（如 Chrome, Firefox, Edge 的最新版本）进行测试。</li>
+<li>尝试清除浏览器缓存，或使用不 同的浏览器（如 Chrome, Firefox, Edge 的最新版本）进行测试。</li>
 <li>查看浏览器开发者工具的控制台（Console）和网络（Network）标签页，看是否有 JavaScript 错误、WebSocket 连接错误或资源加载失败等问题。</li>
 </ul>
 </li>
@@ -263,7 +264,7 @@
 </ul>
 </li>
 <li>
-<p><strong>配置 TROS 语音节点的麦克风设备号 ：</strong></p>
+<p><strong>配置 TROS 语音节点的麦克风设备号：</strong></p>
 <ul>
 <li>TROS 的智能语音相关节点（例如，负责录音或语音识别的节点）通常会有一个参数（例如在 launch 文件或参数配置文件中）用于指定使用哪个麦克风设备。这个参数的名称可能是 <code>micphone_name</code>、<code>device_name</code>、<code>alsa_device</code> 或类似。</li>
 <li>该参数的值通常是 ALSA 设备名，格式为 <code>hw:X,Y</code>，其中 <code>X</code> 是声卡序号 (Card Number)，<code>Y</code> 是该声卡上的 PCM 设备序号 (Device Number)。</li>
@@ -279,7 +280,7 @@
 </ul>
 </li>
 <li>
-<p><strong>权限问题：</strong> 确保运行语音节点的进程有权限访问音频设备。</p>
+<p><strong>权限问题：</strong> 确保运行语音节点的进程有权限访 问音频设备。</p>
 </li>
 </ol>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q11-为什么不建议在-rdk-这种嵌入式终端设备上直接运行-rviz-或-gazebo推荐的做法是什么">Q11: 为什么不建议在 RDK 这种嵌入式终端设备上直接运行 Rviz 或 Gazebo？推荐的做法是什么？<a href="#q11-为什么不建议在-rdk-这种嵌入式终端设备上直接运行-rviz-或-gazebo推荐的做法是什么" class="hash-link" aria-label="Q11: 为什么不建议在 RDK 这种嵌入式终端设备上直接运行 Rviz 或 Gazebo？推荐的做法是什么？的直接链接" title="Q11: 为什么不建议在 RDK 这种嵌入式终端设备上直接运行 Rviz 或 Gazebo？推荐的做法是什么？的直接链接">​</a></h3>
@@ -302,8 +303,8 @@
 <li><strong>分布式 ROS 网络：</strong> 利用 ROS/ROS2 的分布式特性，将 Rviz 或 Gazebo 运行在与 RDK 板卡<strong>处于同一局域网下的一台性能较好的 PC 或 Ubuntu 虚拟机</strong>上。</li>
 <li><strong>话题订阅/发布：</strong>
 <ul>
-<li>RDK 板卡上的节点负责发布传感器数据（如图像、点云、里程计等）、机器人状态、AI 检测结果等话题。</li>
-<li>PC 上运行的 Rviz 订阅这些来自 RDK 板卡的话题，进行数据显示和可视化  。</li>
+<li>RDK 板卡上的节点负责发布传感器  数据（如图像、点云、里程计等）、机器人状态、AI 检测结果等话题。</li>
+<li>PC 上运行的 Rviz 订阅这些来自 RDK 板卡的话题，进行数据显示和可视化。</li>
 <li>PC 上运行的 Gazebo 可以仿真机器人模型和环境，并通过 ROS 话题与 RDK 板卡上的控制节点进行交互（例如，RDK 发送控制指令给 Gazebo 中的机器人，Gazebo 发布仿真传感数据给 RDK）。</li>
 </ul>
 </li>
@@ -386,6 +387,6 @@
 </ul>
 </li>
 </ul>
-<p><strong>注意：</strong> 当系统中同时存在 D-Robotics TROS 的源和 ROS2 官方源时，<code>apt</code>在安装或更新软件包时会根据包的版本和优先级进行选择。通常，TROS 的包会针对 RDK 硬件有特定优化。</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-21T11:31:08.000Z" itemprop="dateModified">2026年12月21日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/FAQ/toolchain"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">8.5 AI 模型、算法与工具链</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/FAQ/desktop_app"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">8.7 桌面应用</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#q1-tros-相关的软件包运行发生错误推荐的预先排查步骤有哪些" class="table-of-contents__link toc-highlight">Q1: TROS 相关的软件包运行发生错误，推荐的预先排查步骤有哪些？</a></li><li><a href="#q2-tros-和标准的-ros2-有什么区别tros-foxy-版本如何升级到-tros-humble-版本" class="table-of-contents__link toc-highlight">Q2: TROS 和标准的 ROS2 有什么区别？TROS Foxy 版本如何升级到 TROS Humble 版本？</a></li><li><a href="#q3-tros-是如何安装在-rdk-板卡上的是否需要手动安装" class="table-of-contents__link toc-highlight">Q3: TROS 是如何安装在 RDK 板卡上的？是否需要手动安装？</a></li><li><a href="#q4-tros-相关功能包的源代码在哪里可以找到" class="table-of-contents__link toc-highlight">Q4: TROS 相关功能包的源代码在哪里可以找到？</a></li><li><a href="#q5-tros-功能包的源码编译有哪些注意事项" class="table-of-contents__link toc-highlight">Q5: TROS 功能包的源码编译有哪些注意事项？</a></li><li><a href="#q6-在-rdk-板卡上尝试安装标准-ros2-时报错怎么办" class="table-of-contents__link toc-highlight">Q6: 在 RDK 板卡上尝试安装标准 ROS2 时报错，怎么办？</a></li><li><a href="#q7-tros-中的多媒体方案如视频流处理编解码有哪些推荐的参考资源" class="table-of-contents__link toc-highlight">Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考资源？</a></li><li><a href="#q8-启动-usb-或-mipi-摄像头节点后终端提示标定数据不存在例如-usb_camera_calibrationyaml-does-not-exist这是正常的吗" class="table-of-contents__link toc-highlight">Q8: 启动 USB 或 MIPI 摄像头节点后，终端提示“标定数据不存在”（例如 <code>[usb_camera_calibration.yaml] does not exist!</code>），这是正常的吗？</a></li><li><a href="#q9-使用-tros-的-websocket-可视化功能时浏览器页面上不显示图像或-ai-结果可能是什么原因" class="table-of-contents__link toc-highlight">Q9: 使用 TROS 的 WebSocket 可视化功能时，浏览器页面上不显示图像或 AI 结果，可能是什么原因？</a></li><li><a href="#q10-使用-tros-的智能语音功能时报错或者想使用自己的-usb-麦克风应该如何配置" class="table-of-contents__link toc-highlight">Q10: 使用 TROS 的智能语音功能时报错，或者想使用自己的 USB 麦克风，应该如何配置？</a></li><li><a href="#q11-为什么不建议在-rdk-这种嵌入式终端设备上直接运行-rviz-或-gazebo推荐的做法是什么" class="table-of-contents__link toc-highlight">Q11: 为什么不建议在 RDK 这种嵌入式终端设备上直接运行 Rviz 或 Gazebo？推荐的做法是什么？</a></li><li><a href="#q12-rdk-x3-的内核版本较老是否还能支持使用-realsense-d435i-深度相机如何安装" class="table-of-contents__link toc-highlight">Q12: RDK X3 的内核版本较老，是否还能支持使用 RealSense D435i 深度相机？如何安装？</a></li><li><a href="#q13-如何为-tros-配置零拷贝zero-copy数据传输环境" class="table-of-contents__link toc-highlight">Q13: 如何为 TROS 配置零拷贝（Zero-Copy）数据传输环境？</a></li><li><a href="#q14-除了-d-robotics-官方的-apt-源是否有其他-ros2-的公开软件源可以使用" class="table-of-contents__link toc-highlight">Q14: 除了 D-Robotics 官方的 APT 源，是否有其他 ROS2 的公开软件源可以使用？</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
+<p><strong>注意：</strong> 当系统中同时存在 D-Robotics TROS 的源和 ROS2 官方源时，<code>apt</code>在安装或更新软件包时会根据包的版本和优先级进行选择。通常，TROS 的包会针对 RDK 硬件有特定优化。</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-23T09:18:59.000Z" itemprop="dateModified">2026年12月23日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/FAQ/toolchain"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">8.5 AI 模型、算法与工具链</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/FAQ/desktop_app"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">8.7 桌面应用</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#q1-tros-相关的软件包运行发生错误推荐的预先排查步骤有哪些" class="table-of-contents__link toc-highlight">Q1: TROS 相关的软件包运行发生错误，推荐的预先排查步骤有哪些？</a></li><li><a href="#q2-tros-和标准的-ros2-有什么区别tros-foxy-版本如何升级到-tros-humble-版本" class="table-of-contents__link toc-highlight">Q2: TROS 和标准的 ROS2 有什么区别？TROS Foxy 版本如何升级到 TROS Humble 版本？</a></li><li><a href="#q3-tros-是如何安装在-rdk-板卡上的是否需要手动安装" class="table-of-contents__link toc-highlight">Q3: TROS 是如何安装在 RDK 板卡上的？是否需要手动安装？</a></li><li><a href="#q4-tros-相关功能包的源代码在哪里可以找到" class="table-of-contents__link toc-highlight">Q4: TROS 相关功能包的源代码在哪里可以找到？</a></li><li><a href="#q5-tros-功能包的源码编译有哪些注意事项" class="table-of-contents__link toc-highlight">Q5: TROS 功能包的源码编译有哪些注意事项？</a></li><li><a href="#q6-在-rdk-板卡上尝试安装标准-ros2-时报错怎么办" class="table-of-contents__link toc-highlight">Q6: 在 RDK 板卡上尝试安装标准 ROS2 时报错，怎么办？</a></li><li><a href="#q7-tros-中的多媒体方案如视频流处理编解码有哪些推荐的参考资源" class="table-of-contents__link toc-highlight">Q7: TROS 中的多媒体方案（如视频流处理、编解码）有哪些推荐的参考 资源？</a></li><li><a href="#q8-启动-usb-或-mipi-摄像头节点后终端提示标定数据不存在例如-usb_camera_calibrationyaml-does-not-exist这是正常的吗" class="table-of-contents__link toc-highlight">Q8: 启动 USB 或 MIPI 摄像头节点后，终端提示“标定数据不存在”（例如 <code>[usb_camera_calibration.yaml] does not exist!</code>），这是正常的吗？</a></li><li><a href="#q9-使用-tros-的-websocket-可视化功能时浏览器页面上不显示图像或-ai-结果可能是什么原因" class="table-of-contents__link toc-highlight">Q9: 使用 TROS 的 WebSocket 可视化功能时，浏览器页面上不显示图像或 AI 结果，可能是什么原因？</a></li><li><a href="#q10-使用-tros-的智能语音功能时报错或者想使用自己的-usb-麦克风应该如何配置" class="table-of-contents__link toc-highlight">Q10: 使用 TROS 的智能语音功能时报错，或者想使用自己的 USB 麦克风，应该如何配置？</a></li><li><a href="#q11-为什么不建议在-rdk-这种嵌入式终端设备上直接运行-rviz-或-gazebo推荐的做法是什么" class="table-of-contents__link toc-highlight">Q11: 为什么不建议在 RDK 这种嵌入式终端设备上直接运行 Rviz 或 Gazebo？推荐的做法是什么？</a></li><li><a href="#q12-rdk-x3-的内核版本较老是否还能支持使用-realsense-d435i-深度相机如何安装" class="table-of-contents__link toc-highlight">Q12: RDK X3 的内核版本较老，是否还能支持使用 RealSense D435i 深度相机？如何安装？</a></li><li><a href="#q13-如何为-tros-配置零拷贝zero-copy数据传输环境" class="table-of-contents__link toc-highlight">Q13: 如何为 TROS 配置零拷贝（Zero-Copy）数据传输环境？</a></li><li><a href="#q14-除了-d-robotics-官方的-apt-源是否有其他-ros2-的公开软件源可以使用" class="table-of-contents__link toc-highlight">Q14: 除了 D-Robotics 官方的 APT 源，是否有其他 ROS2 的公开软件源可以使用？</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>
