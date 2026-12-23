@@ -79,7 +79,7 @@ A 12V power supply is provided on the chassis. 12V is provided to the radar, TOF
 ## 3. Preparation of operating environment
 :::info attention
 
-Please obtain the code or function package for TOF camera, LiDAR, chassis, and IMU based on the actual device model. Only the source code for the sweet potato accessory IMU is provided here.
+Please obtain the code or function package for TOF camera, LiDAR, chassis, and IMU based on the actual device model. Only the source code for the BMI088 IMU accessory is provided here.
 :::
 
 ### 3.1 Sensors check
