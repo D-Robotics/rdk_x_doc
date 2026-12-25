@@ -809,7 +809,7 @@ Which method(s) to use depends on the specific error, available resources, and b
             1.  Pull the appropriate TROS cross-compilation Docker image from the official source (Docker Hub or D-Robotics server).
             2.  Start the Docker container as per the docs, mounting your ROS workspace source directory.
             3.  Inside the container, use `colcon build` with the appropriate cross-compilation parameters (usually pre-set in Docker).
-        * **Refer to official manuals:** The TROS User Manual's sections on "Source Installation", "Developer Guide", or "Cross-Compilation" usually have detailed Docker usage and command examples. For example: [TROS Manual - Cross-Compilation Docker Reference](https://developer.d-robotics.cc/rdk_doc/Robot_development/quick_start/cross_compile) (check link validity).
+        * **Refer to official manuals:** The TROS User Manual's sections on "Source Installation", "Developer Guide", or "Cross-Compilation" usually have detailed Docker usage and command examples. For example: [TROS Manual - Cross-Compilation Docker Reference](https://developer.d-robotics.cc/rdk_doc/Robot_development/quick_start/cross_compile).
     * **Manual ROS/TROS cross-compilation setup (not recommended, very complex):** If not using the official Docker environment, setting up a full ROS/TROS cross-compilation environment from scratch is very complex and error-prone. You must cross-compile all core ROS components, message types, dependencies, and configure many build parameters and environment variables. This is only for advanced users.
 
 **General cross-compilation advice:**
