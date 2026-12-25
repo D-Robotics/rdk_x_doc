@@ -47,7 +47,7 @@ dtdebug=1
 dtoverlay=ion_resize,size=0x40000000
 ```
 
-【RDK X5】通过 dtoverlay_spi5_spidev 增加/dev/spidev5.0（注意：CAN 设备也接到了 SPI5，spidev 和 CAN 只能二选一）
+【RDK X5】通过 dtoverlay_spi5_spidev 增加 /dev/spidev5.0（注意：CAN 与 spidev 共用 SPI5，同一时间只能使能其中一个）
 
 ```Shell
 dtoverlay=dtoverlay_spi5_spidev
