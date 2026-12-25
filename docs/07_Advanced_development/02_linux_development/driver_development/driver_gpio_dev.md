@@ -16,33 +16,33 @@ IO 管脚的复用和配置可以在 [datasheets](https://archive.d-robotics.cc/
 
 ### 示例
 
-以查询`gpio120`号管脚的复用、方向控制、数据寄存器地址为例进行说明：
+以查询 `gpio120` 号管脚的复用、方向控制、数据寄存器地址为例进行说明：
 
 **功能复用寄存器说明：**
 
 - 打开 《PL-2500-3-X3 PIN SW Reg-V1.2.xls》，选择  `PIN SW Register` 的数据表。
-- 第一行会标明功能复用的基地为`0xA6004000`。
+- 第一行会标明功能复用的基地为 `0xA6004000`。
 
-- 在`GPIO`列找到 `GPIO[120]`，这一项对应的信息即是管脚 `120`的上电默认状态、复用、驱动能力、上下拉、施密特触发配置。如下图所示。
+- 在 `GPIO` 列找到 `GPIO[120]`，这一项对应的信息即是管脚 `120` 的上电默认状态、复用、驱动能力、上下拉、施密特触发配置。如下图所示。
 
 ![image-20220529112804426](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development/function_register_cn.png)
 
-- 找到以上配置项后，基地址加上偏移的值即该管家的复用控制寄存器，例如`GPIO120`的复用寄存器为 `0xA6004000 + 0x1E0 = 0xA600410E0`。
-- 配置功能复用寄存器时，建议先把该值先读出来，然后设置想要设置的对应 bit 后再写回。例如配置`GPIO120`为`GPIO`模式，则只设置 `0xA600410E0` 寄存器的低两位为`0x3`，保持其他启动强度、上下拉、斯密特触发配置不变，除非你明确知道你需要对它们也做修改。
+- 找到以上配置项后，基地址加上偏移的值即该管家的复用控制寄存器，例如 `GPIO120` 的复用寄存器为 `0xA6004000 + 0x1E0 = 0xA600410E0`。
+- 配置功能复用寄存器时，建议先把该值先读出来，然后设置想要设置的对应 bit 后再写回。例如配置 `GPIO120` 为 `GPIO` 模式，则只设置 `0xA600410E0` 寄存器的低两位为 `0x3`，保持其他启动强度、上下拉、斯密特触发配置不变，除非你明确知道你需要对它们也做修改。
 
 **GPIO 控制和数据寄存器：**
 
-- 打开 《RM-2500-5-X3M Register Reference Manual-GPIO&PIN-V1.1.pdf》，本文档分两个主要章节，`GPIO`章节是描述管脚的控制寄存器、输出数据寄存器、输入数据寄存器和管脚电压域配置寄存器（偏移为 0x170 和 0x174 的两个寄存器是管脚电压域配置寄存器）。`Pin Group`章节与寄存器复用《PL-2500-3-X3 PIN SW Reg-V1.2.xls》表内容一样。
-- 控制、数据寄存器的基地址在每页表格的第一行会显示，为`BASE_ADDR:0xA600_3000 `，查询到的偏移地址加上本基地址就是对应的完整寄存器地址。
-- 旭日 X3M 芯片总共有`120`个可用的管脚，分成 7 个 bank，每个 bank 最多 16 个管脚，控制和数据寄存器以一个 bank 为一个控制单元。例如`GPIO120`的 bank 为`120除以16后取整为7`，在 bank 中的管脚编号为`120对16取余数为8`。由此我们就可以找到对应的寄存器地址为如下图所示。`GPIO120`的寄存器即以下图中寄存器`GPIO7_xxx`中对应的`bit8`（从 bit0 开始计算）。
+- 打开 《RM-2500-5-X3M Register Reference Manual-GPIO&PIN-V1.1.pdf》，本文档分两个主要章节，`GPIO` 章节是描述管脚的控制寄存器、输出数据寄存器、输入数据寄存器和管脚电压域配置寄存器（偏移为 0x170 和 0x174 的两个寄存器是管脚电压域配置寄存器）。`Pin Group` 章节与寄存器复用《PL-2500-3-X3 PIN SW Reg-V1.2.xls》表内容一样。
+- 控制、数据寄存器的基地址在每页表格的第一行会显示，为 `BASE_ADDR:0xA600_3000 `，查询到的偏移地址加上本基地址就是对应的完整寄存器地址。
+- 旭日 X3M 芯片总共有 `120` 个可用的管脚，分成 7 个 bank，每个 bank 最多 16 个管脚，控制和数据寄存器以一个 bank 为一个控制单元。例如 `GPIO120` 的 bank 为 `120除以16后取整为7`，在 bank 中的管脚编号为 `120对16取余数为8`。由此我们就可以找到对应的寄存器地址为如下图所示。`GPIO120` 的寄存器即以下图中寄存器 `GPIO7_xxx` 中对应的 `bit8`（从 bit0 开始计算）。
 
 ![image-20220529115057783](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development/gpio_control_and_data_register_cn.png)
 
 ### GPIO 帮助工具
 
-通过以上章节，相信你已经具备自主查询、设置各管脚的配置的能力。针对旭日 X3M 芯片，D-Robotics 还提供了一个小软件帮助用户快速完成以上寄存器的查询，并且提供管脚设置的帮助命令，可以从 [D-Robotics GPIO 帮助工具](http://archive.d-robotics.cc/downloads/software_tools/rdk_x3_gpio/)下载使用。
+通过以上章节，相信你已经具备自主查询、设置各管脚的配置的能力。针对旭日 X3M 芯片，D-Robotics 还提供了一个小软件帮助用户快速完成以上寄存器的查询，并且提供管脚设置的帮助命令，可以从 [D-Robotics GPIO 帮助工具](http://archive.d-robotics.cc/downloads/software_tools/rdk_x3_gpio/) 下载使用。
 
-工具的界面如下图所示，用户可以控制输入 `GPIO编号` 或者 `GPIO管脚 `来查询管脚的各种寄存器地址，并且生成 gpio 功能的帮助命令，命令说明请查看 [GPIO 用户空间使用说明](#user-space)了解详情。
+工具的界面如下图所示，用户可以控制输入 `GPIO编号` 或者 `GPIO管脚 ` 来查询管脚的各种寄存器地址，并且生成 gpio 功能的帮助命令，命令说明请查看 [GPIO 用户空间使用说明](#user-space) 了解详情。
 
 ![image-20220529120102028](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development/image-20220529120102028.png)
 
@@ -198,7 +198,7 @@ echo 4 > /sys/class/gpio/unexport
 
 如果在内核配置中打开了 Linux Kernel 的 CONFIG_DEBUG_FS 选项，并且挂载了 debugfs 文件系统
 
-```
+```bash
 mount -t debugfs none /sys/kernel/debug
 ```
 

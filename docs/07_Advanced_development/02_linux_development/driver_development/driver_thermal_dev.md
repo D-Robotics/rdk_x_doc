@@ -15,7 +15,7 @@ sidebar_position: 10
 -   name 是指温度传感器的名字。
 -   temp1_input 是指温度的值，默认精度是 0.001 摄氏度。
 
-```
+```bash
 # cat /sys/class/hwmon/hwmon0/name
 pvt_ts
 # cat /sys/class/hwmon/hwmon0/temp1_input
@@ -45,13 +45,13 @@ Linux Thermal 是 Linux 系统下温度控制相关的模块，主要用来控�
 
 目前默认的策略通过以下命令可知是使用的 step_wise。
 
-```
+```bash
 cat /sys/class/thermal/thermal_zone0/policy
 ```
 
  通过以下命令可看到支持的策略：user_space、step_wise 一共两种。
 
-```
+```bash
 cat /sys/class/thermal/thermal_zone0/available_policies
 ```
 
@@ -62,19 +62,19 @@ cat /sys/class/thermal/thermal_zone0/available_policies
 
 例如：动态切换策略为 user_space 模式
 
-```
+```bash
 echo user_space > /sys/class/thermal/thermal_zone0/policy 
 ```
 
 执行以下命令可看到有三个 trip_point（触发温度）。
 
-```
+```bash
 ls -l  /sys/devices/virtual/thermal/thermal_zone0
 ```
 
 目前默认选择的 trip-point 是 trip_point_1_temp（温度是 75 度）。
 
-```
+```text
 trip_point_*_hyst (*:0 - 2) # 滞后温度
 trip_point_*_temp (*: 0 - 2) # 触发温度
 trip_point_*_type (*: 0 - 2) # 触发点的类型
@@ -82,13 +82,13 @@ trip_point_*_type (*: 0 - 2) # 触发点的类型
 
 如果想要结温到 85 摄氏度才去降频：
 
-```
+```bash
 echo 85000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp
 ```
 
 如果想要调整关机温度为 105 摄氏度： 
 
-```
+```bash
 echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_2_temp
 ```
 

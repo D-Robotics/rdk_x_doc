@@ -4,6 +4,9 @@ id: ai-python-api
 title: BPU 算法接口手册
 sidebar_label: BPU 算法推理
 ---
+
+# BPU 算法接口手册
+
 ## 简介
 RDK X5 3.5.0 版本之后，使用 Python 进行算法推理、目标检测、语义分割等部分，全升级为 hbm_runtime 接口，该接口是基于 pybind11 的 Python 绑定接口，用于访问和操作 libdnn C++ 库，提供高性能的神经网络模型加载和推理功能。
 
@@ -92,7 +95,7 @@ RDK X5 3.5.0 版本之后，使用 Python 进行算法推理、目标检测、�
   sudo dpkg -i hobot-spdev_4.0.2-20250714201215_arm64.deb
   ```
 t-get install hobot-spdev
-  ```
+  ```text
 
 - 常见问题
   - 如果 .deb 安装后文件未生效，检查是否有其他依赖阻止其覆盖（如已有老版本 hobot-spdev）。
@@ -112,9 +115,9 @@ t-get install hobot-spdev
   ```
 
 ## 快速开始（Quick Start）
-  本节介绍如何使用hbm_runtime进行模型加载和推理。只需几行代码，即可运行模型并获取输出结果。
+  本节介绍如何使用 hbm_runtime 进行模型加载和推理。只需几行代码，即可运行模型并获取输出结果。
 ### 环境准备
-  请确保已正确安装 HBMRuntime（详见[安装说明](#安装说明installation)），并已具备模型文件 bin 模型。
+  请确保已正确安装 HBMRuntime（详见 [安装说明](#安装说明installation)），并已具备模型文件 bin 模型。
 ### 示例
 #### 单模型单输入推理
   适用于模型只有一个输入张量的情况。
@@ -201,7 +204,7 @@ for output_name, output_data in results[model_name].items():
 | 输入维度/类型如何确认？  | 使用 `model.input_shapes`、`model.input_dtypes`。           |
 | 如何确认 BPU 核心分配？  | 使用 bpu_cores 参数指定 [0, 1, 2, 3]，具体需看硬件的支持情况。|
 
-  如需更复杂用法（多输入模型、量化参数读取等），请参考[API部分](#模块类函数说明api-reference)。
+  如需更复杂用法（多输入模型、量化参数读取等），请参考 [API 部分](#模块类函数说明api-reference)。
 
 ## 模块/类/函数说明（API Reference）
 Python 模块 hbm_runtime 是通过 PyBind11 封装的地平线 BIN 模型推理接口，基于底层 libdnn 实现。提供统一封装的模型加载、输入输出信息查询、推理执行等功能，支持多模型加载、多输入推理、指定推理模型，BPU Core、推理任务优先级等。
@@ -315,7 +318,7 @@ print("版本:", HB_HBMRuntime.version)
   - 功能说明：
     - 每个 HBM 文件中的备注信息。
   - 结构说明：
-    - Dict[str, int]：键为.bin 文件名（例如 "resnet18"），值为HBM 文件中的注释或元信息字符串。
+    - Dict[str, int]：键为.bin 文件名（例如 "resnet18"），值为 HBM 文件中的注释或元信息字符串。
   - 示例：
     ```python
     #打印所有模型文件的描述信息
@@ -407,13 +410,13 @@ print("版本:", HB_HBMRuntime.version)
     - 每个输入张量的 stride 步长信息
   - 结构说明：
     - 外层 Dict[str, ...]：模型名称。
-    - 内层Dict[str, List[int]]：键为输入名，值为输入张量的stride信息。
+    - 内层 Dict[str, List[int]]：键为输入名，值为输入张量的 stride 信息。
   - 示例：
     ```python
     print(model.input_strides)
     # 输出：{'yolov5x_672x672_nv12': {'data_uv': [-1, -1, 2, 1], 'data_y': [-1, -1, 1, 1]}}
     ```
-    注意： stride 的详细含义可参考[OE文档](https://developer-legacy.d-robotics.cc/api/v1/fileData/horizon_j5_open_explorer_cn_doc/runtime/source/bpu_sdk_api/source/bpu_sdk_api_doc.html?highlight=stride#hbdnntensorproperties)中 hbDNNTensorProperties 中的描述；
+    注意： stride 的详细含义可参考 [OE 文档](https://developer-legacy.d-robotics.cc/api/v1/fileData/horizon_j5_open_explorer_cn_doc/runtime/source/bpu_sdk_api/source/bpu_sdk_api_doc.html?highlight=stride#hbdnntensorproperties) 中 hbDNNTensorProperties 中的描述；
 - output_counts: Dict[str, int]
   - 功能说明：
     - 每个模型输出张量数量。
@@ -496,17 +499,17 @@ print("版本:", HB_HBMRuntime.version)
     -  每个输出张量的 stride 步长信息
   - 结构说明：
     - 外层 Dict[str, ...]：模型名称。
-    - 内层Dict[str, List[int]]：键为输出名，值为输出张量的stride信息。
+    - 内层 Dict[str, List[int]]：键为输出名，值为输出张量的 stride 信息。
   - 示例：
     ```python
     print(model.output_strides)
     # 输出：{'yolov5x_672x672_nv12': {'1310': [1806336, 43008, 1024, 4], '1312': [451584, 21504, 1024, 4], 'output': [7225344, 86016, 1024, 4]}}
     ```
-    注意： stride 的详细含义可参考[OE文档](https://developer-legacy.d-robotics.cc/api/v1/fileData/horizon_j5_open_explorer_cn_doc/runtime/source/bpu_sdk_api/source/bpu_sdk_api_doc.html?highlight=stride#hbdnntensorproperties)中 hbDNNTensorProperties 中的描述；
+    注意： stride 的详细含义可参考 [OE 文档](https://developer-legacy.d-robotics.cc/api/v1/fileData/horizon_j5_open_explorer_cn_doc/runtime/source/bpu_sdk_api/source/bpu_sdk_api_doc.html?highlight=stride#hbdnntensorproperties) 中 hbDNNTensorProperties 中的描述；
 
 - sched_params: Dict[str, SchedParam]
   - 功能说明：
-    sched_params是用于获取当前所有模型的调度参数（Scheduling Parameters），包括每个模型的：
+    sched_params 是用于获取当前所有模型的调度参数（Scheduling Parameters），包括每个模型的：
     - 优先级（priority）
     - 自定义 ID（customId）
     - 分配的 BPU 核心（bpu_cores）
@@ -514,7 +517,7 @@ print("版本:", HB_HBMRuntime.version)
     这些调度参数用于影响模型在硬件上运行的方式，尤其在多模型部署或多核设备上尤为重要。
   - 结构说明：
     - 外层 Dict[str, ...]：模型名称。
-    - 内层SchedParam ：为SchedParam 类的实例，包含该模型的调度参数priority、customId、bpu_cores和deviceId；
+    - 内层 SchedParam ：为 SchedParam 类的实例，包含该模型的调度参数 priority、customId、bpu_cores 和 deviceId；
       ```python
       {
           "模型名": SchedParam(
@@ -546,7 +549,7 @@ print("版本:", HB_HBMRuntime.version)
     #   bpu_cores: [-1]
     #   deviceId: 0
     ```
-    注意：bpu_cores返回-1表示由调度器自动分配；
+    注意：bpu_cores 返回-1 表示由调度器自动分配；
 ##### 推理执行函数
 - run(input_tensor, **kwargs)
   - 函数签名
@@ -667,8 +670,8 @@ print("版本:", HB_HBMRuntime.version)
     ```
 - kwargs 参数详细说明
   - model_name
-    - 类型：str模型字符串
-    - 说明：指定当前推理使用的模型，必须是当前加载的模型之一。在前两个run方法中，若加的模型只有一个，此参数可省略，若有多个模型，必须指定该参数。第三个run方法中还是可省略，省略后会推理multi_input_tensors中给出的所有模型，若指定，则只会推理指定的模型。
+    - 类型：str 模型字符串
+    - 说明：指定当前推理使用的模型，必须是当前加载的模型之一。在前两个 run 方法中，若加的模型只有一个，此参数可省略，若有多个模型，必须指定该参数。第三个 run 方法中还是可省略，省略后会推理 multi_input_tensors 中给出的所有模型，若指定，则只会推理指定的模型。
     - 示例：
         ```python
         outputs = model.run(input_tensor，model_name="resnet18")
@@ -690,7 +693,7 @@ print("版本:", HB_HBMRuntime.version)
     |-------------|----------------------------------|----------------------------------------------------------------------|
     | priority    | 可选字典（模型名 -> int）        | 设置每个模型的调度优先级，范围通常为 0～255，数值越高优先级越高       |
     | bpu_cores   | 可选字典（模型名 -> List[int]）  | 指定模型绑定的 BPU 核心索引列表，默认表示自动分配，具体需看硬件支持情况 |
-    | custom_id   | 可选字典（模型名 -> int）        | 自定义优先级，例如：时间戳、frame id等，数值越小优先级越高。优先级：priority > customId。|
+    | custom_id   | 可选字典（模型名 -> int）        | 自定义优先级，例如：时间戳、frame id 等，数值越小优先级越高。优先级：priority > customId。|
     | device_id   | 可选字典（模型名 -> int）        | 指定模型运行在哪个设备上                                             |
 
   - 返回值
@@ -735,7 +738,7 @@ print("版本:", HB_HBMRuntime.version)
 - priority: Dict[str, int]
  每个模型的优先级设置。键为模型名，值为优先级整数（数值越大，优先级越高，取值范围为 0~255）。
 - customId: Dict[str, int]
- 自定义优先级，例如：时间戳、frame id等，数值越小优先级越高。优先级：priority > customId。
+ 自定义优先级，例如：时间戳、frame id 等，数值越小优先级越高。优先级：priority > customId。
 - bpu_cores: Dict[str, List[int]]
  模型绑定的 BPU 核心编号列表。键为模型名，值为一个整数列表，例如 [0], [0, 1] 表示绑定一个或多个核心。
 - deviceId: Dict[str, int]

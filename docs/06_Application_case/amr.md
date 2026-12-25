@@ -20,12 +20,12 @@ sidebar_products: RDK-X5
 ### 2.1 组件清单
 |  名称                     | 数量      | 备注    |
 | -------------------------| ---------| --------|
-| RDK X5                   | 1        | 地瓜     |
+| RDK X5                   | 1        | D-Robotics     |
 | AMR 底盘（舵轮）+上装+螺丝零件| 1        | 煜禾森     |
 | 单线激光雷达               | 1        | 氪见   |
 | tof 摄像头                 | 1        | 光鉴   |
-| 双目摄像头（230ai）        | 1        |  地瓜配件  |
-| IMU（BMI088）             | 1        | 地瓜配件  |
+| 双目摄像头（230ai）        | 1        |  D-Robotics 配件  |
+| IMU（BMI088）             | 1        | D-Robotics 配件  |
 | usb 转网口转换器            | 1        |    |
 | 0.3m 网线                 | 1        |    |
 | 12v 转 5V4A(MAX 5A)        | 1        |    |
@@ -80,7 +80,7 @@ sidebar_products: RDK-X5
 ## 3. 运行环境准备
 :::info 注意
 
-tof 相机、激光雷达、底盘、imu 请根据实际设备型号获取代码或者功能包，此处仅提供地瓜配件 imu 的源代码。
+tof 相机、激光雷达、底盘、imu 请根据实际设备型号获取代码或者功能包，此处仅提供 D-Robotics 配件 imu 的源代码。
 :::
 
 ### 3.1 传感器检查
@@ -694,7 +694,7 @@ source /opt/tros/humble/setup.bash
 ros2 launch <path_of_launch_file>
 ```
 
-####  3. 同一局域网下的 PC 打开浏览器，在网址处输入：板子 ip:8000，即可查看识别效果
+####  3. 同一局域网下的 PC 打开浏览器，在网址处输入：开发板 ip:8000，即可查看识别效果 {#3-同一局域网下的-pc-打开浏览器在网址处输入板子-ip8000即可查看识别效果}
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/06_Application_case/amr/yolov8seg_web.jpg)
 
 ## 5. 代码介绍
@@ -780,7 +780,7 @@ https://github.com/D-Robotics/hobot_dnn
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/06_Application_case/amr/detection_framework.jpg)
 
 #### 5.3.3 详细说明：
-  1. 使用模型为官版 yolov8-seg，源码仓库链接https://github.com/ultralytics/ultralytics
+  1. 使用模型为官版 yolov8-seg，源码仓库链接 https://github.com/ultralytics/ultralytics
   2. 编解码功能使用 RDK X5 上的硬件单元加速，大幅降低 CPU 占用的同时提升格式转换效率
   3. 工程使用代码为 tros 的 hobot_dnn_example，除 yolov8-seg 外，同时支持多种模型的推理使用
 

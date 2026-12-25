@@ -4553,7 +4553,7 @@ typedef struct HB_VENC_RECV_PIC_PARAM_S
 > 定义编码器参考参数结构体。
 
 【结构定义】
-```
+```c
 typedef struct HB_VENC_REF_PARAM_S
 {
     uint32_t use_longterm;

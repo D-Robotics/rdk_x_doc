@@ -29,7 +29,7 @@ import DocScope from '@site/src/components/DocScope';
      [旭日 X3 派 Ubuntu 镜像](https://archive.d-robotics.cc/downloads/os_images/)，选择 1.x.x 版本目录下的镜像<br/>
      [旭日 X3 派资料包](https://developer-legacy.d-robotics.cc/api/v1/static/fileData/X3%E6%B4%BE%E8%B5%84%E6%96%99%E5%8C%85_20220711175326.zip)<br/>
 
--  **RDK X3 Module**出厂已经烧写测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成[系统烧录](./01_Quick_start/install_os/rdk_x3_module/01_system_burn.md)章节。
+-  **RDK X3 Module**出厂已经烧录测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成 [系统烧录](./01_Quick_start/install_os/rdk_x3_module/01_system_burn.md) 章节。
 
 用户如需确认系统版本号，可通过该命令查询 `cat /etc/version`, 2.1.0 及以上版本可以通过 `rdkos_info` 命令查看具体的版本信息。
 :::
@@ -115,7 +115,7 @@ import DocScope from '@site/src/components/DocScope';
 
 ## 生态项目对接支持
 
-针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“地瓜生态项目对接中心”** 作为统一协同入口。
+针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“D-Robotics 生态项目对接中心”** 作为统一协同入口。
 
 当您涉及以下场景时，建议通过该入口提交项目信息：
 
@@ -133,8 +133,8 @@ import DocScope from '@site/src/components/DocScope';
 4. 问题闭环跟踪  
 5. 产品路线协同沟通（如涉及）  
 
-👉 项目对接入口：  
-[地瓜生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
+项目对接入口：
+[D-Robotics 生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
 
 :::note 说明
 本入口适用于明确的项目或商业落地需求。  
@@ -174,7 +174,7 @@ import DocScope from '@site/src/components/DocScope';
 
 3. 系统与媒体优化 (System & Media Improvements)
 
-- [System] 启动稳定性增强： 针对底层 Bootloader 进行了深度优化，适配多品牌 SD/TF 卡，显著提高了冷启动与热重启的成功率。
+- [System] 启动稳定性增强： 针对底层 Bootloader 进行了深度优化，适配多品牌 SD/Micro SD 卡，显著提高了冷启动与热重启的成功率。
 - [System] 音频配置优化： srpi-config 现已支持与 Ubuntu PulseAudio 通道同步切换，减少用户手动配置成本。
 - [Media] 媒体链路修复： 大规模修复了 ISP、VIO、编解码模块在特定异常场景下的稳定性问题；优化了 HDMI 对多分辨率显示器的兼容性。
 
@@ -209,7 +209,7 @@ TROS V2.4.3
 - 支持普通内核，实时内核切换；
 - 支持 CPU,GPU 桌面切换,默认 CPU 桌面;
 - 上电后一段时间内，根据所在地自动切换成官方源和清华源；
-- 支持通过桌面来配置 wifi 热点；
+- 支持通过桌面来配置 Wi-Fi 热点；
 - 支持通过桌面来配置有线网络；
 - 适配新硬件 X5_MD_V1P1，X5_MD_V1P0；
 - rdk-miniboot-update 限制烧录旧版本 miniboot；
@@ -221,7 +221,7 @@ TROS V2.4.3
 - 修复 8G 板卡，内存减少 2G 的问题，需要更新 miniboot；
 - 优化 can 通信，支持高速双向通信；
 - 更正引脚电压域和驱动强度配置；
-- 修复 X5 MD emmc 系统无法使用 rdk-backup 进行备份的问题；
+- 修复 X5 MD eMMC 系统无法使用 rdk-backup 进行备份的问题；
 - 修复休眠唤醒异常；
 - 修补其他系统和示例 BUG；
 
@@ -229,7 +229,7 @@ TROS V2.4.3
 
 镜像更新
 
-- **20250610** 更新 ROS 仓库 GPG 签名密钥；支持[实时内核切换](./Advanced_development/linux_development/realtime_kernel#x5-系列板卡)；集成了最新版的 iniboot 固件，使用 rdk-miniboot-update 命令烧录 nand 后，会释放更多内存给系统。
+- **20250610** 更新 ROS 仓库 GPG 签名密钥；支持 [实时内核切换](./Advanced_development/linux_development/realtime_kernel#x5-系列板卡)；集成了最新版的 iniboot 固件，使用 rdk-miniboot-update 命令烧录 nand 后，会释放更多内存给系统。
 - **20250604** 修复了配置幻尔载板系统启动失败的问题。
 
 系统层更新
@@ -258,7 +258,7 @@ TROS V2.4.3
 - **设备树覆盖支持** 增加 1_wire 设备树覆盖（dtoverlay）示例，为定制硬件连接提供更多选择。
 - **双目算法升级**  StereoNet 深度算法升级，显著提升深度效果；新增 ZED 相机支持，实现双目图像采集，搭配 StereoNet 轻松构建智能视觉系统。
 - **全新应用方案：智能视频盒子** hobot_rtsp_client：支持 RTSP 拉流、解码、智能推理，并通过 Web 界面展示推理结果，快速集成边缘 AI 解决方案。
-- **开放词汇检测方案：DOSOD** hobot_dosod：基于地瓜自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活。
+- **开放词汇检测方案：DOSOD** hobot_dosod：基于 D-Robotics 自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活。
 
 **问题修复与优化：**
 
@@ -283,7 +283,7 @@ TROS V2.4.3
 
 <font color="red">注意事项：</font>
 
-- 旧版本使用`apt update && apt upgrade`升级到该版本时，需要先卸载`tros-humble-stereonet-model`，再安装`tros-humble-hobot-stereonet`包。
+- 旧版本使用 `apt update && apt upgrade` 升级到该版本时，需要先卸载 `tros-humble-stereonet-model`，再安装 `tros-humble-hobot-stereonet` 包。
 ```shell
 sudo apt-get remove tros-humble-stereonet-model
 sudo dpkg --remove --force-all tros-humble-stereonet-model

@@ -10,7 +10,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ``` -->
 
-### Q1: 下载 Visual Studio Code 应用打不开？
+## Q1: 下载 Visual Studio Code 应用打不开？
 
 <!-- <Tabs groupId="accessory">
 <TabItem value="rdk_s600" label="rdk_s600"> -->

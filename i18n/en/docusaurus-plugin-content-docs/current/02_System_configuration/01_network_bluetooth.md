@@ -170,7 +170,7 @@ After making the changes, reboot to apply the configuration.
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=12
 
-The development board integrates a 2.4GHz wireless WiFi module, supporting both Soft AP and Station modes. It runs in Station mode by default. The following sections describe how to use both modes.
+The development board integrates a 2.4GHz wireless Wi-Fi module, supporting both Soft AP and Station modes. It runs in Station mode by default. The following sections describe how to use both modes.
 
 ### Station Mode
 
@@ -370,7 +370,7 @@ The development board's wireless network runs in Station mode by default. To use
 
 ### Soft AP Mode (NetworkManager): RDK X5 (>= 3.3.0) RDK X3 (>= 3.0.2)
 
-Newer system versions can also use NetworkManager to create a WiFi hotspot.
+Newer system versions can also use NetworkManager to create a Wi-Fi hotspot.
 
 Click the wireless network icon in the top-right corner of the desktop and select `Edit Connections...`
 

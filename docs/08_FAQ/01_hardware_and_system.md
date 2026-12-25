@@ -18,20 +18,20 @@ import DocScope from '@site/src/components/DocScope';
 
 <DocScope versions=">=3.0.0" products="RDK X3">
 
-认证配件及购买链接请参考[RDK X3 认证配件清单](/Advanced_development/hardware_development/rdk_x3/accessory)
+认证配件及购买链接请参考 [RDK X3 认证配件清单](/Advanced_development/hardware_development/rdk_x3/accessory)
 
 </DocScope>
 
 <DocScope versions=">=3.5.0" products="RDK X5">
 
-认证配件及购买链接请参考[RDK X5 认证配件清单](/Advanced_development/hardware_development/rdk_x5/accessory)
+认证配件及购买链接请参考 [RDK X5 认证配件清单](/Advanced_development/hardware_development/rdk_x5/accessory)
 
 </DocScope>
 
-### Q1: 什么是 D-Robotics RDK 套件？
-**A:** D-Robotics Developer Kits，简称[D-Robotics RDK 套件](https://developer.d-robotics.cc/rdk_doc/)，是基于 D-Robotics 智能芯片打造的机器人开发者套件，目前主要包括**RDK X3（旭日 X3 派）**、**RDK X3 Module（旭日 X3 模组）**、**RDK X5**、**RDK X5 Module（旭日 X5 模组）**、**RDK S100**等系列。
+## Q1: 什么是 D-Robotics RDK 套件？
+**A:** D-Robotics Developer Kits，简称 [D-Robotics RDK 套件](https://developer.d-robotics.cc/rdk_doc/)，是基于 D-Robotics 智能芯片打造的机器人开发者套件，目前主要包括**RDK X3（旭日 X3 派）**、**RDK X3 Module（旭日 X3 模组）**、**RDK X5**、**RDK X5 Module（旭日 X5 模组）**、**RDK S100**等系列。
 
-### Q2: 如何查看 RDK 板卡的系统版本号？
+## Q2: 如何查看 RDK 板卡的系统版本号？
 **A:** 登录到 RDK 板卡的系统后，您可以使用以下命令：
 1.  **查看系统大版本号：**
     ```bash
@@ -39,7 +39,7 @@ import DocScope from '@site/src/components/DocScope';
     ```
     例如，输出可能是 `2.0.0` 或 `x3_ubuntu_v1.1.6`。
 
-2.  **查看已安装的地瓜核心功能包版本：**
+2.  **查看已安装的 D-Robotics 核心功能包版本：**
     ```bash
     apt list --installed | grep hobot
     ```
@@ -65,7 +65,7 @@ import DocScope from '@site/src/components/DocScope';
     x3_ubuntu_v1.1.6
     ```
 
-### Q3: 不同 RDK OS 系统版本和硬件平台之间有什么对应关系？
+## Q3: 不同 RDK OS 系统版本和硬件平台之间有什么对应关系？
 **A:**
 * **RDK OS 2.x 及更新版本系统 (如 2.0.0, 2.1.0, 3.0.x)：**
     * 基于 D-Robotics Linux 开源代码包制作。
@@ -75,19 +75,19 @@ import DocScope from '@site/src/components/DocScope';
     * 主要支持早期的 RDK X3 硬件。
 
 **重要注意事项：**
-* **版本升级：** 1.x 版本系统**无法**通过`apt`命令直接升级到 2.x 或更新版本的系统。如需升级，必须通过烧录新版本系统镜像的方式重新[安装操作系统](/install_os)。
+* **版本升级：** 1.x 版本系统**无法**通过 `apt` 命令直接升级到 2.x 或更新版本的系统。如需升级，必须通过烧录新版本系统镜像的方式重新 [安装操作系统](/install_os)。
 * **TROS 兼容性：** 不同大版本的 TROS（如基于 Foxy 的 TROS 和基于 Humble 的 TROS）通常与特定的 RDK OS 大版本绑定。例如，RDK OS 2.x 通常搭载基于 ROS2 Foxy 的 TROS，而 RDK OS 3.x 通常搭载基于 ROS2 Humble 的 TROS。
 
-### Q4: 摄像头插拔有什么注意事项？
+## Q4: 摄像头插拔有什么注意事项？
 **A:** **严禁在开发板未断电的情况下插拔摄像头，否则非常容易烧坏摄像头模组或主板接口。** 请务必在断开开发板所有电源后，再进行摄像头的连接或移除操作。
 
-### Q5: RDK X3 的调试串口线如何正确连接?
+## Q5: RDK X3 的调试串口线如何正确连接?
 **A:** RDK X3 的调试串口线一端（通常是白色 XH 连接器或对应排针）连接到 RDK X3 板上的 DEBUG 串口接口。由于接口通常有防呆设计（如凹槽或特定引脚顺序），正反面一般不易接错。另一端连接到 USB 转串口模块（如 CH340、CP210x 等），串口模块再通过 USB 连接到电脑。
 连接示意图：
 ![RDK X3 串口连接示意图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/hardware_and_system/connect.png)
 **重点关注：** 确保串口模块的 TX 连接到 RDK 的 RX，RX 连接到 RDK 的 TX，GND 连接到 GND。
 
-### Q6: F37 和 GC4663 MIPI 摄像头如何连接到 RDK X3? 连接后如何验证？
+## Q6: F37 和 GC4663 MIPI 摄像头如何连接到 RDK X3? 连接后如何验证？
 **A:** F37 和 GC4663 这类 MIPI 摄像头模组通常通过 24pin FPC（柔性扁平电缆）与开发板连接。
 **连接注意：** FPC 排线的两端通常有蓝色加强筋，请确保**蓝色加强筋的一面朝上**（或朝向连接器卡扣的扳手面，具体取决于连接器类型）插入到开发板和摄像头模组的连接器中，并锁紧卡扣。
 F37 摄像头连接示意图：
@@ -101,7 +101,7 @@ F37 摄像头连接示意图：
     sudo python3 mipi_camera.py
     ```
     如果一切正常，您应该能通过 HDMI 输出或其他指定方式看到摄像头捕捉的画面以及可能的 AI 算法处理结果。
-    示例算法渲染结果 HDMI 输出（检测到`teddy bear`、`cup`和`vase`）：
+    示例算法渲染结果 HDMI 输出（检测到 `teddy bear`、`cup` 和 `vase`）：
     ![MIPI 摄像头算法渲染结果示例](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/hardware_and_system/image-20220511181747071.png)
 
 3.  **通过 `i2cdetect` 命令检查 I2C 通信：**
@@ -112,7 +112,7 @@ F37 摄像头连接示意图：
     ```
     **预期输出示例：**
     * **F37 (通常地址为 0x40):**
-        ```
+        ```text
               0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
         00:
         ...
@@ -121,7 +121,7 @@ F37 摄像头连接示意图：
         ...
         ```
     * **GC4663 (通常地址为 0x29):**
-        ```
+        ```text
               0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
         00:
         ...
@@ -129,19 +129,19 @@ F37 摄像头连接示意图：
         30: -- -- -- -- -- -- -- -- -- -- -- UU -- -- -- --
         ...
         ```
-    如果`i2cdetect`能够扫描到摄像头的 I2C 地址，说明摄像头至少在 I2C 通信层面被识别了。
+    如果 `i2cdetect` 能够扫描到摄像头的 I2C 地址，说明摄像头至少在 I2C 通信层面被识别了。
 
-### Q7: 开发板启动异常、上电后无任何显示或反复重启，可能是什么原因？如何排查？
+## Q7: 开发板启动异常、上电后无任何显示或反复重启，可能是什么原因？如何排查？
 **A:** 这类问题通常与供电、启动介质（SD 卡/eMMC）或硬件连接有关。
 * **供电不足或不稳定：**
     * **现象：** 系统在 U-Boot 加载内核时或内核启动初期无明显错误日志就直接重启；绿灯状态异常（如 RDK X3 绿灯不闪烁或常亮）；HDMI 完全黑屏。
-        ![Uboot 引导内核时因供电不足重启日志示例](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/system/image-20230914173433676.png)
+        ![U-Boot 引导内核时因供电不足重启日志示例](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/system/image-20230914173433676.png)
         ![内核启动数秒后因供电不足重启日志示例](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/system/image-20230914174123619.png)
     * **排查与解决：**
         * 确保使用符合开发板要求的电源适配器（RDK X3 推荐至少 5V/2A，建议使用支持 QC/PD 的 5V/3A 或更高规格适配器）。
         * **禁止**使用 PC 的 USB 接口为开发板供电。
         * 使用质量可靠的 USB Type-C 供电线。
-        * 参考官方推荐的[基础配件清单](/Advanced_development/hardware_development/rdk_x3/accessory)中的电源适配器型号。
+        * 参考官方推荐的 [基础配件清单](/Advanced_development/hardware_development/rdk_x3/accessory) 中的电源适配器型号。
 
 * **启动介质问题 (Micro SD 卡/eMMC)：**
     * **现象：** 串口日志提示无法挂载文件系统、找不到分区、MMC/SD 卡初始化错误或超时。
@@ -162,15 +162,15 @@ F37 摄像头连接示意图：
     * 如果以上都已排除，移除所有非必要外设（USB 设备、扩展板等）再尝试启动。
     * 极端情况下可能存在板卡本身硬件故障。
 
-* **详细排查指南：** 请参考官方论坛的[板卡无法启动问题定位指南](https://developer.d-robotics.cc/forumDetail/229678192959702636)。连接调试串口并记录完整的启动日志对于问题定位至关重要。
+* **详细排查指南：** 请参考官方论坛的 [板卡无法启动问题定位指南](https://developer.d-robotics.cc/forumDetail/229678192959702636)。连接调试串口并记录完整的启动日志对于问题定位至关重要。
 
-### Q8: RDK X3 对供电有什么具体要求？
+## Q8: RDK X3 对供电有什么具体要求？
 **A:** RDK X3 通过 USB Type-C 接口供电，并兼容 QC (Quick Charge) 和 PD (Power Delivery) 快充协议。
 * **推荐：** 使用支持 QC 或 PD 快充协议的电源适配器。
 * **最低要求：** 至少搭配 **5V 直流 2A** 的电源适配器。为保证稳定运行，尤其是在连接外设或运行高负载应用时，建议使用 **5V/3A** 或更高规格的适配器。
 * **警告：** **强烈不建议**使用 PC 的 USB 接口为开发板供电，因为其输出电流往往不足，容易导致开发板工作异常（如无法启动、HDMI 无输出、绿灯状态异常、系统反复重启等）。
 
-### Q9: RDK X3 是否有推荐的 SD 卡品牌或规格？
+## Q9: RDK X3 是否有推荐的 SD 卡品牌或规格？
 **A:**
 * **规格：** 建议使用高速 **C10 (Class 10)** 或更高级别 (例如 UHS Speed Class 1 (U1) 或 UHS Speed Class 3 (U3), Application Performance Class A1 或 A2) 的 Micro SD 卡。容量建议 **16GB 或以上**。
 * **兼容性：** 一些较老、非品牌或低速的 SD 卡可能会存在烧录镜像后无法启动、系统运行缓慢或数据读写不稳定的问题。
@@ -179,17 +179,17 @@ F37 摄像头连接示意图：
     * 闪迪示例链接 (来自原始文档): `https://item.jd.com/1875992.html#crumb-wrap`
     (请注意，链接仅为原始文档提供，具体购买时请仔细甄别产品型号和渠道。)
 
-### Q10: `apt update` 命令执行失败或报错如何处理？
+## Q10: `apt update` 命令执行失败或报错如何处理？
 
-#### 常见报错类型
+### 常见报错类型
 - 密钥验证失败或过期
 - 软件源域名无法解析
 - 锁文件被占用
 - 网络连接问题
 
-#### 问题排查与解决
+### 问题排查与解决
 
-##### 1. 软件源域名变更或 GPG 密钥问题
+#### 1. 软件源域名变更或 GPG 密钥问题
 
 **典型报错信息：**
 - `Clearsigned file isn't valid, got 'NOSPLIT'`
@@ -208,7 +208,7 @@ F37 摄像头连接示意图：
    ```
 
    正确的配置应类似：
-   ```
+   ```bash
    deb [signed-by=/usr/share/keyrings/sunrise.gpg] http://archive.d-robotics.cc/ubuntu-rdk-s100 jammy main #RDK S100
    # deb [signed-by=/usr/share/keyrings/sunrise.gpg] http://archive.d-robotics.cc/ubuntu-rdk-x5 jammy universe #RDK X5
    # deb [signed-by=/usr/share/keyrings/sunrise.gpg] http://archive.d-robotics.cc/ubuntu-rdk jammy universe #RDK X3
@@ -216,7 +216,7 @@ F37 摄像头连接示意图：
 
 2. **更新域名配置**
 
-   如果发现旧域名（如 `archive.sunrisepi.tech` 或 `sunrise.horizon.cc`等），需要更新：
+   如果发现旧域名（如 `archive.sunrisepi.tech` 或 `sunrise.horizon.cc` 等），需要更新：
    ```bash
    # 替换旧域名为新域名
    sudo sed -i 's/archive.sunrisepi.tech/archive.d-robotics.cc/g' /etc/apt/sources.list.d/sunrise.list
@@ -242,9 +242,9 @@ F37 摄像头连接示意图：
         ```
 
 
-##### 2. APT 锁文件被占用
+#### 2. APT 锁文件被占用
 * **报错示例：**
-    ```
+    ```text
     E: Could not get lock /var/lib/apt/lists/lock. It is held by process XXXX (apt-get)
     N: Be aware that removing the lock file is not a solution and may break your system.
     E: Unable to lock directory /var/lib/apt/lists/
@@ -256,7 +256,7 @@ F37 摄像头连接示意图：
         ```bash
         sudo kill XXXX
         ```
-    3.  **清理锁文件（⚠️ 谨慎操作）：** 在确认没有 apt 或 dpkg 进程正在运行后，可以尝试移除相关的锁文件。**此操作有一定风险，可能破坏您的包管理系统，请务必谨慎。**
+    3. **清理锁文件（谨慎操作）：** 在确认没有 apt 或 dpkg 进程正在运行后，可以尝试移除相关的锁文件。**此操作有一定风险，可能破坏您的包管理系统，请务必谨慎。**
         ```bash
         sudo rm /var/lib/apt/lists/lock
         sudo rm /var/cache/apt/archives/lock
@@ -266,7 +266,7 @@ F37 摄像头连接示意图：
         ```
     4.  再次尝试 `sudo apt update`。
 
-##### 3. ROS2 GPG 密钥问题
+#### 3. ROS2 GPG 密钥问题
 
 **典型报错信息：**
 
@@ -293,7 +293,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。
         ```
 
 
-### Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?
+## Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?
 **A:** 可以使用地瓜机器人提供的 `hrut_somstatus` 工具来查看实时的系统状态，包括 CPU 各个核心的占用率、BPU（AI 计算单元）的使用率、内存使用情况、芯片温度等。
 在板卡终端执行：
 
@@ -303,7 +303,7 @@ sudo hrut_somstatus
 
 该命令通常会以一定的时间间隔持续刷新显示状态信息。按 Ctrl+C 可以退出。
 
-### Q12: 如何为 RDK 应用设置开机自启动?
+## Q12: 如何为 RDK 应用设置开机自启动?
 **A:** 主要有两种方式：
 1.  **通过 `/etc/rc.local` 文件 (传统方式)：**
     编辑该文件 (如果不存在，可能需要手动创建或从模板配置并启用 `rc-local.service`)，在 `exit 0` 语句之前加入您要执行的命令。确保脚本具有可执行权限。
@@ -363,13 +363,13 @@ sudo hrut_somstatus
 * 如果应用需要图形界面，确保 `DISPLAY` 环境变量已正确设置，并且 X Server 已运行。
 * 建议将应用的输出重定向到日志文件，以便排查自启动失败的原因。
 
-### Q13: 开发板的默认登录账户和密码是什么？
+## Q13: 开发板的默认登录账户和密码是什么？
 **A:** 开发板通常默认支持以下两种账户：
 * **普通用户：** 用户名 `sunrise`，密码 `sunrise`
 * **超级用户 (root)：** 用户名 `root`，密码 `root`
   (请注意，具体默认账户和密码可能因您烧录的系统镜像版本和来源略有不同，建议查阅该镜像的发行说明。)
 
-### Q14: 如何在 RDK 板卡上挂载 NTFS 文件系统的 U 盘或硬盘并支持读写？
+## Q14: 如何在 RDK 板卡上挂载 NTFS 文件系统的 U 盘或硬盘并支持读写？
 **A:** Ubuntu 系统默认对 NTFS 文件系统的写入支持可能不完整或仅为只读。为了获得完整的 NTFS 读写支持，需要安装 `ntfs-3g` 软件包：
 1.  **安装 `ntfs-3g`：**
     ```bash
@@ -390,7 +390,7 @@ sudo hrut_somstatus
         ```
     现在，您应该可以在 `/mnt/my_ntfs_disk` 目录下对 NTFS 分区进行读写操作了。
 
-### Q15: RDK 开发板是否支持本地安装 VS Code？如何在 PC 上使用 VS Code 远程连接开发板？
+## Q15: RDK 开发板是否支持本地安装 VS Code？如何在 PC 上使用 VS Code 远程连接开发板？
 **A:**
 * **本地安装 VS Code：** RDK 开发板作为嵌入式 ARM 架构设备，通常**不直接支持**在其上本地安装并运行完整版的 VS Code 桌面应用程序。VS Code 官方主要提供 x86_64 架构的桌面版。
 * **远程开发 (推荐方式)：**
@@ -401,9 +401,9 @@ sudo hrut_somstatus
   3.  在 VS Code 中配置 SSH 连接到 RDK 板卡（通常是 `ssh 用户名@板卡IP地址`）。
   4.  连接成功后，您可以直接在 VS Code 中打开 RDK 板卡上的文件夹进行开发。
 
-### Q16: RDK 开发板如何启用和使用 ADB (Android Debug Bridge) 调试功能？
+## Q16: RDK 开发板如何启用和使用 ADB (Android Debug Bridge) 调试功能？
 **A:** RDK 的 Ubuntu 系统中通常默认已经编译并可能启动了 `adbd` (ADB 守护进程) 服务，但其默认配置和 USB 接口的功能模式可能需要调整才能用于 ADB 连接。
-1.  **确认`adbd`服务：** 检查服务是否运行，或是否有启动脚本。
+1.  **确认 `adbd` 服务：** 检查服务是否运行，或是否有启动脚本。
 2.  **USB 接口模式：** RDK 板卡的 USB Type-C 口或特定的 Micro USB 口（通常标有 OTG 或 Device 功能）可能需要被配置为 USB Device 模式（而不是 Host 模式）才能被 PC 识别为 ADB 设备。这有时可以通过 `srpi-config` 工具或修改设备树/内核参数来配置。
 3.  **PC 端准备：** 在您的电脑上安装 ADB 工具包（通常作为 Android SDK Platform Tools 的一部分提供）。
 4.  **连接：** 使用 USB 线将 PC 与 RDK 板卡上配置为 Device 模式的 USB 口连接。
@@ -413,7 +413,7 @@ sudo hrut_somstatus
 **注意：** 具体的启用步骤可能因 RDK 型号和系统版本而异。请务必查阅对应板卡和系统版本的官方文档中关于 ADB 功能配置的详细说明。有时，官方提供的 `bootloader` 更新教程中也可能包含 ADB 的配置或使用前提。
 参考 (来自原始文档，可能主要关于 bootloader 更新，但可间接涉及 ADB 环境)：[bootloader 镜像更新](https://developer.d-robotics.cc/forumDetail/88859074455714818) (建议查找更专注于 ADB 配置的官方文档或社区帖子)。
 
-### Q17: 开发板和电脑之间的文件传输有哪些常用方式？
+## Q17: 开发板和电脑之间的文件传输有哪些常用方式？
 **A:** 有多种方式可以在 RDK 开发板和电脑之间传输文件：
 1.  **SCP (Secure Copy Protocol) - 基于 SSH：**
     * **从电脑拷贝文件到开发板：**
@@ -434,7 +434,7 @@ sudo hrut_somstatus
     许多 FTP 客户端软件（如 FileZilla, WinSCP）支持 SFTP 协议，可以提供图形化的文件传输界面。连接时选择 SFTP 协议，并使用 SSH 的用户名、密码和 IP 地址。
 
 3.  **USB 存储设备 (U 盘/移动硬盘)：**
-    * 将 U 盘等格式化为开发板支持的文件系统（如 FAT32, exFAT, 或安装了`ntfs-3g`后的 NTFS）。
+    * 将 U 盘等格式化为开发板支持的文件系统（如 FAT32, exFAT, 或安装了 `ntfs-3g` 后的 NTFS）。
     * 在电脑上存入文件，然后将 U 盘插入开发板的 USB Host 口。
     * 在开发板上挂载 U 盘 (`sudo mount /dev/sda1 /mnt/usb_disk` - 设备节点可能变化)，然后进行文件操作。
 
@@ -462,20 +462,20 @@ sudo hrut_somstatus
 
 选择哪种方式取决于文件大小、传输频率、网络环境以及个人偏好。对于开发过程中的代码和配置文件同步，SCP/SFTP 或 VS Code 的 Remote-SSH 内置的文件同步功能通常最为便捷。
 
-### Q18: RDK X3 不同系统版本的有线网口的 IP 是什么？
+## Q18: RDK X3 不同系统版本的有线网口的 IP 是什么？
 **A:**
 * RDK X3 **2.0.0 (包括 2.0.0) 以下**版本的 RDK OS 系统镜像，有线网口默认 IP：`192.168.1.10/24`
 * RDK X3 **2.1.0 (包括 2.1.0) 以上**版本的 RDK OS 系统镜像，有线网口默认 IP：`192.168.127.10/24`
 
-### Q19: RDK X5 不同系统版本的网口的 IP 是什么？
+## Q19: RDK X5 不同系统版本的网口的 IP 是什么？
 **A:** (以 RDK OS 3.0.0 版本为例)
 * RDK X5 **3.0.0** 版本的 RDK OS 系统镜像，有线网口默认 IP：`192.168.127.10/24`
 * RDK X5 **3.0.0** 版本的 RDK OS 系统镜像，闪连口（USB Device 口），为虚拟 USB 网卡，默认 IP：`192.168.128.10/24`
 
-### Q20: 系统执行 `apt upgrade` 时桌面环境黑屏怎么办？
+## Q20: 系统执行 `apt upgrade` 时桌面环境黑屏怎么办？
 **A:** 建议通过串口终端或 SSH 远程登录后，在纯字符界面的终端中执行系统更新命令（如 `sudo apt update && sudo apt upgrade`）。直接在图形桌面的终端中更新，有时在升级桌面自身相关的包时可能会导致显示中断或 X Server 重启，从而造成黑屏现象。
 
-### Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？
+## Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？
 **A:** RDK X3 板卡的 HDMI 接口是**输出接口**，用于将板卡的图形界面或视频信号输出到显示设备（如 HDMI 显示器、电视机）。
 电脑上的 HDMI 接口通常也都是**输出接口**（用于连接外接显示器）或者在特定情况下（如带有视频采集卡的台式机、部分一体机或笔记本）可能有 HDMI**输入接口**。
 * 如果将 RDK X3 的 HDMI 输出连接到电脑的 HDMI 输出接口，两者都是输出设备，自然无法显示。
@@ -484,20 +484,20 @@ sudo hrut_somstatus
 * **VNC 远程桌面：** 如果 RDK X3 烧录的是 Desktop 版本的系统并开启了 VNC 服务，您可以通过网络在电脑上使用 VNC 客户端远程访问其桌面。
 * **视频推流：** 将 RDK X3 的摄像头画面或处理结果通过网络推流（如 RTSP、WebRTC），然后在电脑上使用播放器或浏览器接收观看。
 
-### Q22: 为什么 SD 卡插上去能启动，但是拔下来后下次就启动不了了？
+## Q22: 为什么 SD 卡插上去能启动，但是拔下来后下次就启动不了了？
 **A:** 这取决于您的 RDK 板卡型号和启动方式：
 * **对于 RDK X3（标准版，通常从 SD 卡启动）和设置为 SD 卡启动模式的 RDK X3 Module：** 在这种情况下，Micro SD 卡是作为操作系统和用户数据的**唯一存储介质**。系统运行时所有文件都存储在 SD 卡上。因此，SD 卡必须**始终插入**板卡才能正常启动和运行。如果拔下 SD 卡，系统自然无法找到引导文件和操作系统，下次将无法启动。
 * **对于配置为从 eMMC 启动模式的 RDK X3 Module：** 这种板卡板载了 eMMC 存储芯片，操作系统可以烧录并运行在 eMMC 中。在这种模式下，启动时**不需要**插入 SD 卡（除非您希望从 SD 卡临时引导）。如果 eMMC 中的系统完好，板卡应该能从 eMMC 正常启动。此时插入的 SD 卡可以用作额外的外部存储设备，例如挂载到某个目录下存放数据。如果您拔下了作为外部存储的 SD 卡，并不会影响从 eMMC 启动的系统。
 
 请确认您的板卡型号和当前的启动介质设置。
 
-### Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？
+## Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？
 **A:** RDK OS 的 Server 版和 Desktop 版在预装的软件包上存在显著差异，最主要的是 Desktop 版包含了图形用户界面（如 XFCE 桌面环境）及其相关组件，而 Server 版通常不包含这些，以节省资源。
-* **理论上：** 您可以通过在 Server 版系统上手动安装所有 Desktop 版所需的软件包（如`xserver-xorg`, `xfce4`, `lightdm`等以及它们的依赖）来将其“升级”为一个具有图形界面的系统。
+* **理论上：** 您可以通过在 Server 版系统上手动安装所有 Desktop 版所需的软件包（如 `xserver-xorg`, `xfce4`, `lightdm` 等以及它们的依赖）来将其“升级”为一个具有图形界面的系统。
 * **官方支持与稳定性：** 官方通常**不提供或不推荐**这种手动升级路径，并且不对通过此方式构建的 Desktop 系统的稳定性和完整性进行保证或测试。手动安装过程复杂，容易遗漏依赖或产生配置冲突。
 * **推荐做法：** 如果您需要 Desktop 版的完整功能和最佳体验，强烈建议直接下载并烧录官方发布的**Desktop 版本系统镜像**。这是确保系统稳定性和功能完整的最佳途径。
 
-### Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？
+## Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？
 **A:** HDMI 显示问题可能由多种原因造成：
 1.  **显示器兼容性：**
     * 部分显示器可能与 RDK 板卡输出的特定分辨率或刷新率不完全兼容。
@@ -511,7 +511,7 @@ sudo hrut_somstatus
 4.  **供电问题：** 虽然不直接，但严重的供电不足可能导致系统无法正常初始化显示子系统。
 5.  **硬件问题：** 极少数情况下，可能是板卡的 HDMI 接口或显示器本身的硬件故障。
 
-### Q25: 连接的 HDMI 显示器不被支持，如何抓取 EDID 信息以供技术支持分析？
+## Q25: 连接的 HDMI 显示器不被支持，如何抓取 EDID 信息以供技术支持分析？
 **A:** 如果您的 HDMI 显示器无法正常显示或显示异常，技术支持人员可能需要您提供该显示器的 EDID (Extended Display Identification Data) 信息来帮助诊断问题或添加兼容性支持。EDID 包含了显示器的特性、支持的分辨率和时序等信息。
 获取 EDID 信息的方法通常有：
 1.  **通过 Linux 命令行工具（如果板卡能部分启动或通过其他方式访问）：**
@@ -525,7 +525,7 @@ sudo hrut_somstatus
 获取到 EDID 数据（通常是一个二进制文件或十六进制文本）后，可以将其提供给技术支持。
 具体在地瓜机器人 RDK 平台抓取 EDID 的方法，请参考官方论坛的指导帖子：[如何提供不支持显示器的 EDID 信息](https://developer.d-robotics.cc/forumDetail/235046352323895808)
 
-### Q26: SD 卡有时不识别或识别不稳定怎么办？
+## Q26: SD 卡有时不识别或识别不稳定怎么办？
 **A:** SD 卡不识别或识别不稳定的问题，可以从以下几个方面排查：
 1.  **SD 卡本身质量：**
     * 使用劣质、老化或损坏的 SD 卡是常见原因。请尝试更换一张新的、质量可靠的品牌高速 Micro SD 卡（如 Class 10, U1/U3 级别）。
@@ -544,7 +544,7 @@ sudo hrut_somstatus
 
 如果在串口日志中看到类似 "mmc0: error -110 whilst initialising SD card" 或 "Card did not respond to voltage select" 等信息，通常指向 SD 卡识别或初始化失败。
 
-### Q27: 系统启动的时候卡在 `hobot>` U-Boot 命令行界面怎么办？
+## Q27: 系统启动的时候卡在 `hobot>` U-Boot 命令行界面怎么办？
 **A:** 当系统启动时停留在 `hobot>` 提示符，这表示板卡已进入 U-Boot (Universal Boot Loader) 的命令行模式，而没有继续引导加载 Linux 内核。可能的原因有：
 1.  **串口干扰：** 在板卡上电启动的最初几秒内，如果调试串口接收到了某些非预期的字符或电平信号（例如，键盘误触、串口终端软件自动发送的某些控制字符），可能会中断 U-Boot 的自动引导流程，使其停在命令行。
 2.  **引导顺序配置：** U-Boot 内部有引导顺序的配置（如先尝试 SD 卡，再尝试 eMMC 或网络引导）。如果配置被意外更改，或者首选的引导介质上没有有效的系统，也可能停在命令行。
@@ -557,7 +557,7 @@ sudo hrut_somstatus
 * **检查启动介质：** 确认 SD 卡或 eMMC 中的系统镜像是否完好且可引导。
 * **复位 U-Boot 环境变量（谨慎操作）：** 如果怀疑 U-Boot 环境变量被错误修改，可以尝试恢复到默认设置（具体命令需查阅对应 U-Boot 版本的文档，如 `env default -a; saveenv; reset`）。**此操作会清除所有自定义环境变量，请谨慎。**
 
-### Q28: 旭日 X3 派如何从 40pin GPIO 给板卡供电？RDK X3 呢？
+## Q28: 旭日 X3 派如何从 40pin GPIO 给板卡供电？RDK X3 呢？
 **A:**
 * **旭日 X3 派 (Sunrise X3 Pi)：** 根据官方说明，旭日 X3 派**不可以**通过 40pin GPIO 进行供电。其电源设计可能未包含从 GPIO 获取主电源的路径或保护。
 * **RDK X3 (标准版/核心板)：** RDK X3（非特指旭日 X3 派）的某些版本**可以**通过 40pin GPIO 中的 5V 引脚进行供电。但即使可以，这通常也不是推荐的主要供电方式，其稳定性和电流承载能力可能不如专用的 Type-C 电源接口。
@@ -567,7 +567,7 @@ sudo hrut_somstatus
 
 如何区分 RDK X3 和旭日 X3 派，请参考本 FAQ 中相关问题的解答。
 
-### Q29: 镜像烧录失败的常见原因有哪些？
+## Q29: 镜像烧录失败的常见原因有哪些？
 **A:** 使用烧录工具（如 balenaEtcher, Rufus）向 SD 卡烧录系统镜像时失败，可能的原因包括：
 1.  **镜像文件问题：**
     * **未完全解压：** 确保您烧录的是从压缩包（如 `.zip`, `.gz`, `.xz`）中**完全解压**出来的 `.img` 后缀的原始镜像文件，而不是直接烧录压缩包。
@@ -588,7 +588,7 @@ sudo hrut_somstatus
 5.  **交叉验证：**
 如果条件允许，尝试在另一台电脑上使用同一个 SD 卡和读卡器进行烧录，或者在同一台电脑上使用不同的 SD 卡/读卡器组合，以帮助定位问题环节。
 
-### Q30: 连接不上 RDK X3 的 VNC 远程桌面怎么办？
+## Q30: 连接不上 RDK X3 的 VNC 远程桌面怎么办？
 **A:** 如果无法通过 VNC 客户端连接到 RDK X3 的远程桌面，请按以下步骤检查：
 1.  **确认系统版本与 VNC 服务状态：**
     * **Desktop 版本镜像：** 确保您为 RDK X3 烧录的是**Desktop 版本**的系统镜像。Server 版本的系统默认不包含图形桌面环境和 VNC 服务。
@@ -608,14 +608,14 @@ sudo hrut_somstatus
 5.  **资源占用：**
     RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服务时，CPU 和内存资源消耗较大。如果板卡负载过高，VNC 服务可能会响应缓慢或连接失败。
 
-### Q31: 使用 RDK X5 的 `/app/pydev_demo/02_camera_hdmi_output` 和 `03_yolov5_camera_hdmi_output` 示例时，没有画面显示，只有一个黑色窗口，是什么原因？
+## Q31: 使用 RDK X5 的 `/app/pydev_demo/02_camera_hdmi_output` 和 `03_yolov5_camera_hdmi_output` 示例时，没有画面显示，只有一个黑色窗口，是什么原因？
 **A:**
-1.  **更新软件包：** 首先，请确保您的 RDK X5 系统上的所有`hobot*`开头的软件包都已更新到最新版本。在确保地瓜机器人官方 APT 源配置正确后，执行：
+1.  **更新软件包：** 首先，请确保您的 RDK X5 系统上的所有 `hobot*` 开头的软件包都已更新到最新版本。在确保地瓜机器人官方 APT 源配置正确后，执行：
     ```bash
     sudo apt update && sudo apt upgrade
     ```
     然后重启板卡。
-2.  **示例目的理解：** 这两个示例（尤其是 `02_camera_hdmi_output`）的核心目的是演示如何将摄像头获取的 NV12 格式图像数据，通过硬件 BT1120 接口直接从 HDMI 物理端口输出。这种方式是硬件直出，**并不是在 XFCE 桌面环境中通过`cv2.imshow()`等方式渲染一个窗口来显示画面**。因此，您在桌面上看到的那个黑色或灰色窗口，可能只是一个空的占位窗口或者根本不是图像显示窗口。真正的图像是直接输出到连接的 HDMI 显示器上的。
+2.  **示例目的理解：** 这两个示例（尤其是 `02_camera_hdmi_output`）的核心目的是演示如何将摄像头获取的 NV12 格式图像数据，通过硬件 BT1120 接口直接从 HDMI 物理端口输出。这种方式是硬件直出，**并不是在 XFCE 桌面环境中通过 `cv2.imshow()` 等方式渲染一个窗口来显示画面**。因此，您在桌面上看到的那个黑色或灰色窗口，可能只是一个空的占位窗口或者根本不是图像显示窗口。真正的图像是直接输出到连接的 HDMI 显示器上的。
 3.  **关闭桌面环境 (针对 HDMI 硬件直出)：** 如果您运行的是 Desktop 版本的 RDK X5 系统，并且希望通过这些示例实现 HDMI 硬件直出预览画面的效果，您**必须先关闭 XFCE 图形桌面环境**，否则可能会产生冲突或报错，HDMI 也不会显示预期的图像。执行以下命令关闭桌面：
     ```bash
     sudo systemctl stop lightdm
@@ -623,18 +623,18 @@ sudo hrut_somstatus
     关闭桌面后，您需要通过 SSH 或串口登录来运行这些示例程序。
 4.  **Sensor 分辨率选择：** 部分新版本的示例在启动时会提示用户选择 Sensor 的分辨率（例如输入 0-4 之间的数字）。请按照程序运行时的提示进行操作。
 
-### Q32: 运行 RDK X5 的 `/app/pydev_demo/02_camera_hdmi_output` 或 `03_yolov5_camera_hdmi_output` 示例时，HDMI 输出的图像是倒向的，或者不显示 YOLOv5 的检测框，是什么情况？
+## Q32: 运行 RDK X5 的 `/app/pydev_demo/02_camera_hdmi_output` 或 `03_yolov5_camera_hdmi_output` 示例时，HDMI 输出的图像是倒向的，或者不显示 YOLOv5 的检测框，是什么情况？
 **A:**
-* **图像倒向/无检测框 (在 XFCE 桌面环境下运行)：** 如果您是在 XFCE 图形桌面环境下直接运行这些 Python 示例，并且通过`cv2.imshow()`看到了一个窗口，那么这个窗口显示的图像可能确实是倒向的（这取决于 OpenCV 获取图像的方式和原始 Sensor 的朝向），并且**不会显示通过 HDMI 硬件 OSD 叠加的检测框**。因为`cv2.imshow()`是在 CPU 上渲染，而示例中 YOLOv5 的检测框等信息可能是设计为通过硬件 OSD（Overlay Screen Display）直接叠加到 HDMI 输出信号上的。
+* **图像倒向/无检测框 (在 XFCE 桌面环境下运行)：** 如果您是在 XFCE 图形桌面环境下直接运行这些 Python 示例，并且通过 `cv2.imshow()` 看到了一个窗口，那么这个窗口显示的图像可能确实是倒向的（这取决于 OpenCV 获取图像的方式和原始 Sensor 的朝向），并且**不会显示通过 HDMI 硬件 OSD 叠加的检测框**。因为 `cv2.imshow()` 是在 CPU 上渲染，而示例中 YOLOv5 的检测框等信息可能是设计为通过硬件 OSD（Overlay Screen Display）直接叠加到 HDMI 输出信号上的。
 * **正确的 HDMI 硬件直出预览方式：**
     1.  如 Q31 所述，必须先执行 `sudo systemctl stop lightdm` 关闭图形桌面环境。
     2.  通过 SSH 或串口登录到 RDK X5。
-    3.  运行示例程序。此时，摄像头画面以及由硬件 OSD 叠加的检测框（对于`03_yolov5_camera_hdmi_output`示例）会直接输出到连接的 HDMI 显示器上。
+    3.  运行示例程序。此时，摄像头画面以及由硬件 OSD 叠加的检测框（对于 `03_yolov5_camera_hdmi_output` 示例）会直接输出到连接的 HDMI 显示器上。
 
 简而言之，这些特定示例的预期效果（包括正确的图像朝向和硬件 OSD）需要在关闭桌面环境后，通过 HDMI 物理端口直接观察。
 
-### Q33: TF 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？
-**A:** 如果 Micro SD 卡接触不良、损坏或不兼容，您可能会在系统启动的串口日志或通过`dmesg`命令查看到的内核日志中观察到类似以下的错误信息，这些信息通常与 MMC (MultiMediaCard) 控制器无法正确初始化或与 SD 卡通信有关：
+## Q33: Micro SD 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？ {#q33-tf-卡micro-sd-卡接触不良或损坏时可能会在内核日志中看到哪些典型错误信息}
+**A:** 如果 Micro SD 卡接触不良、损坏或不兼容，您可能会在系统启动的串口日志或通过 `dmesg` 命令查看到的内核日志中观察到类似以下的错误信息，这些信息通常与 MMC (MultiMediaCard) 控制器无法正确初始化或与 SD 卡通信有关：
 ```bash
 mmc0: card never left busy state
 mmc0: error -110 whilst initialising SD card
@@ -648,7 +648,7 @@ no mmc device at slot X
 ```
 出现这类日志通常意味着需要检查 SD 卡是否插好、更换 SD 卡或检查 SD 卡槽。
 
-### Q34: RDK X5 是否支持实时 Linux 内核（RT-Linux）？如何获取和使用？
+## Q34: RDK X5 是否支持实时 Linux 内核（RT-Linux）？如何获取和使用？
 **A:** 是的，RDK X5 支持 Preempt-RT（实时抢占）内核，这对于需要低延迟和确定性响应的机器人应用非常重要。
 * **获取方式：**
     1.  **系统镜像：** 通常需要您的 RDK X5 系统版本支持（例如，官方文档中提到的 RDK OS 3.0.1 或更新版本）。
@@ -665,7 +665,7 @@ no mmc device at slot X
     6.  重启板卡。
     7.  通过 `uname -a` 命令验证当前运行的是否为实时内核（通常版本号中会带有 `-rt` 标识）。
 
-### Q35: RDK X5 使用 VNC 远程桌面时感觉显示卡顿，有什么优化或解决方法？
+## Q35: RDK X5 使用 VNC 远程桌面时感觉显示卡顿，有什么优化或解决方法？
 **A:** VNC 远程桌面是通过网络传输屏幕数据并在客户端渲染，其流畅度受多种因素影响，尤其是在没有独立 GPU 辅助渲染的嵌入式设备上。针对 RDK X5 VNC 卡顿问题，可以尝试以下方法：
 1.  **连接 HDMI 显示器或 HDMI 欺骗器 (Dummy Plug)：**
     * 有些嵌入式系统在未检测到物理显示器连接时，可能会限制图形渲染的性能或帧率。尝试连接一个真实的 HDMI 显示器，或者使用一个 HDMI 欺骗器（也叫 HDMI 虚拟显示器、假负载），让系统认为有显示器连接，有时可以改善 VNC 的性能。这与某些 Raspberry Pi 设备上的类似现象相似。
@@ -679,7 +679,7 @@ no mmc device at slot X
 5.  **关闭不必要的图形应用：** 在 VNC 会话中，关闭 RDK X5 桌面上不必要的、占用图形资源的应用程序。
 6.  **检查系统负载：** 使用 `top` 或 `htop` 命令检查 RDK X5 的 CPU 和内存占用情况。如果系统本身负载过高，VNC 性能自然会受影响。
 
-### Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？
+## Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？
 **A:** 板卡温度过高会影响性能稳定性，甚至可能损坏硬件。处理方法如下：
 1.  **检查并改善散热方式：**
     * **被动散热 vs. 主动散热：** 确认板卡当前的散热方案。对于需要长时间高负载运行（如持续 AI 推理、视频处理）的场景，仅靠小面积的被动散热片可能不足。强烈建议使用**主动散热**方案，例如带有风扇的散热片，或者将板卡安装在有良好空气流通的机箱内。
@@ -695,7 +695,7 @@ no mmc device at slot X
 
 **重要提示：** “发热量小不代表温度会低”。即使芯片本身设计功耗不高，如果散热不良，热量积聚仍然会导致表面温度快速升高。良好的散热设计是保证嵌入式系统稳定运行的关键。
 
-### Q37: 如何在 Conda 虚拟环境中获取和使用地瓜机器人 RDK 特定的 Python 包（如 `hobot.GPIO`, `hobot_dnn` 等）？
+## Q37: 如何在 Conda 虚拟环境中获取和使用地瓜机器人 RDK 特定的 Python 包（如 `hobot.GPIO`, `hobot_dnn` 等）？
 **A:** 地瓜机器人官方提供的 `hobot.GPIO`、`hobot_dnn` 等 Python 包通常是为 RDK 的系统 Python 环境预编译和优化的，它们可能依赖于系统底层的特定库文件和驱动程序。在 Conda 等 Python 虚拟环境中使用这些包可能会遇到一些挑战，因为虚拟环境旨在隔离依赖。
 
 以下是一些可能的方法和注意事项：
@@ -703,7 +703,7 @@ no mmc device at slot X
 1.  **官方是否提供 Conda 支持或 `.whl` 文件：**
     * 首先，查阅最新的地瓜机器人官方文档、开发者社区或 GitHub 仓库，看官方是否提供了针对 Conda 环境的安装说明，或者是否直接发布了可以在 Conda 环境中通过 `pip` 安装的 `.whl` 格式的这些包。这是最理想的情况。
 2.  **尝试在 Conda 环境中通过 `pip` 安装系统路径下的包（如果 `.whl` 不可用）：**
-    * 如果这些包已经安装在 RDK 的系统 Python 环境中（例如在 `/usr/lib/python3/dist-packages/` 或类似路径下），并且您的 Conda 环境使用的 Python 版本与系统 Python 及这些包编译时所用的 Python 版本兼容，**有时**可以直接在激活 Conda 环境后，尝试用 `pip` 指向这些包的路径进行安装，但这通常不被推荐，且成功率不高，因为 `pip` 主要用于从 PyPI 或本地`.whl`/源码包安装。
+    * 如果这些包已经安装在 RDK 的系统 Python 环境中（例如在 `/usr/lib/python3/dist-packages/` 或类似路径下），并且您的 Conda 环境使用的 Python 版本与系统 Python 及这些包编译时所用的 Python 版本兼容，**有时**可以直接在激活 Conda 环境后，尝试用 `pip` 指向这些包的路径进行安装，但这通常不被推荐，且成功率不高，因为 `pip` 主要用于从 PyPI 或本地 `.whl`/源码包安装。
 3.  **修改 `PYTHONPATH` 或 `sys.path` (不推荐，易出错)：**
     * 一种不规范的方法是，在激活 Conda 环境后，手动将系统 Python 环境中这些特定包的路径添加到 Conda 环境的 `PYTHONPATH` 环境变量中，或者在 Python 脚本中动态修改 `sys.path`。
     * **风险：** 这种方法非常容易导致依赖冲突、版本不匹配以及难以追踪的运行时错误，因为 Conda 环境的隔离性被破坏了。强烈不推荐用于生产或复杂项目。
@@ -714,10 +714,10 @@ no mmc device at slot X
 6.  **从源码编译（如果官方提供源码且允许）：**
     * 如果这些特定包的源码是开放的，并且有针对 ARM 架构的编译指南，理论上您可以尝试在您的 Conda 环境中从源码编译和安装这些包。但这通常需要较高的技术能力和时间投入。
 
-**总结：** 优先查找官方对 Conda 环境的支持。如果官方不支持，直接使用系统 Python 环境可能是最稳妥的方案。避免通过修改`PYTHONPATH`等方式强行混合不同环境的包，除非您非常清楚潜在的风险和如何解决冲突。
+**总结：** 优先查找官方对 Conda 环境的支持。如果官方不支持，直接使用系统 Python 环境可能是最稳妥的方案。避免通过修改 `PYTHONPATH` 等方式强行混合不同环境的包，除非您非常清楚潜在的风险和如何解决冲突。
 
-### Q38: 编译自己开发的 Linux 内核模块（`.ko`文件）后，加载时遇到“驱动签名报错”或“Required key not available”等问题怎么办？
-**A:** 较新版本的 Linux 内核，尤其是在启用了 Secure Boot 的系统上，或者某些发行版的默认安全策略，会要求加载到内核中的模块（`.ko`文件）必须具有有效的数字签名。如果您自行编译了一个内核模块但没有对其进行签名，在尝试使用 `insmod` 或 `modprobe` 加载时就可能遇到此类错误。
+## Q38: 编译自己开发的 Linux 内核模块（`.ko` 文件）后，加载时遇到“驱动签名报错”或“Required key not available”等问题怎么办？ {#q38-编译自己开发的-linux-内核模块ko文件后加载时遇到驱动签名报错或required-key-not-available等问题怎么办}
+**A:** 较新版本的 Linux 内核，尤其是在启用了 Secure Boot 的系统上，或者某些发行版的默认安全策略，会要求加载到内核中的模块（`.ko` 文件）必须具有有效的数字签名。如果您自行编译了一个内核模块但没有对其进行签名，在尝试使用 `insmod` 或 `modprobe` 加载时就可能遇到此类错误。
 
 **解决方法通常涉及以下步骤：**
 
@@ -755,8 +755,8 @@ no mmc device at slot X
 * **请务必参考您所使用的 Linux 发行版和内核版本的官方文档中关于“内核模块签名 (Kernel Module Signing)”的详细指南。**
 * 地瓜机器人官方 RDK 文档中关于“Linux 开发”或“驱动开发”的章节，也可能包含针对 RDK 平台的具体模块签名指导：[内核头文件与模块编译](../07_Advanced_development/02_linux_development/kernel_headers.md) (请查找此文档中关于模块签名的具体章节)。
     
-### Q39: 如何升级 RDK X5 的 MiniBoot？
-**A:** 在 RDK X5 上，可以通过 `srpi-config` 工具来方便地升级 MiniBoot（U-Boot 的早期引导加载程序部分，负责更底层的硬件初始化和引导）。
+## Q39: 如何升级 RDK X5 的 miniboot？
+**A:** 在 RDK X5 上，可以通过 `srpi-config` 工具来方便地升级 miniboot（U-Boot 的早期引导加载程序部分，负责更底层的硬件初始化和引导）。
 
 **步骤如下：**
 1.  **通过 SSH 或串口登录到 RDK X5 的系统终端。**
@@ -764,23 +764,23 @@ no mmc device at slot X
     ```bash
     sudo srpi-config
     ```
-3.  **导航到 MiniBoot 更新选项：**
+3.  **导航到 miniboot 更新选项：**
     在 `srpi-config` 的菜单中，通常的路径是：
     * 选择 `1 System Options` (或类似名称的系统选项)
-    * 然后选择 `S7 Update MiniBoot` (或类似名称的 MiniBoot 更新选项，具体编号和名称可能随 `srpi-config` 版本略有调整)
+    * 然后选择 `S7 Update MiniBoot` (或类似名称的 miniboot 更新选项，具体编号和名称可能随 `srpi-config` 版本略有调整)
 4.  **按照提示进行操作：**
-    工具会引导您完成升级过程。这通常需要 RDK X5 能够连接到互联网，以便下载最新的 MiniBoot 固件包。
+    工具会引导您完成升级过程。这通常需要 RDK X5 能够连接到互联网，以便下载最新的 miniboot 固件包。
 5.  **完成并重启：**
-    升级完成后，按照提示退出 `srpi-config` 并重启 RDK X5 使新的 MiniBoot 生效。
+    升级完成后，按照提示退出 `srpi-config` 并重启 RDK X5 使新的 miniboot 生效。
 
 **验证升级：**
-您可以在 RDK X5 重启后的串口启动日志中，查看 U-Boot 的版本信息。更新后的 MiniBoot 通常会显示更新的编译日期和版本号。
+您可以在 RDK X5 重启后的串口启动日志中，查看 U-Boot 的版本信息。更新后的 miniboot 通常会显示更新的编译日期和版本号。
 例如，更新后的版本信息可能类似 (日期和具体版本号会变化)：
 `U-Boot 2022.10+ (Dec 26 2024 - 16:58:41 +0800)`
 
-**注意：** 升级 MiniBoot 是一个底层固件操作，请确保在稳定的电源和网络环境下进行，并仔细阅读 `srpi-config` 工具的提示信息。
+**注意：** 升级 miniboot 是一个底层固件操作，请确保在稳定的电源和网络环境下进行，并仔细阅读 `srpi-config` 工具的提示信息。
 
-### Q40: 在编译大型项目（如使用 gcc/make/cmake/colcon 构建 ROS2 工作空间）或运行内存消耗较大的工具（如`hb_mapper`模型转换）时，遇到内存不足的错误怎么办？
+## Q40: 在编译大型项目（如使用 gcc/make/cmake/colcon 构建 ROS2 工作空间）或运行内存消耗较大的工具（如 `hb_mapper` 模型转换）时，遇到内存不足的错误怎么办？ {#q40-在编译大型项目如使用-gccmakecmakecolcon-构建-ros2-工作空间或运行内存消耗较大的工具如hb_mapper模型转换时遇到内存不足的错误怎么办}
 **A:** 内存不足（Out of Memory, OOM）是嵌入式设备或资源受限的开发机上编译大型项目或运行内存密集型应用时常见的问题。以下是一些解决方法：
 
 1.  **增加 Swap 交换空间：**
@@ -800,7 +800,7 @@ no mmc device at slot X
         free -h
         ```
     * **使其开机自动挂载：** 编辑 `/etc/fstab` 文件，在末尾添加一行：
-        ```
+        ```text
         /swapfile none swap sw 0 0
         ```
     * **关闭 Swap（如果需要）：**
@@ -851,10 +851,10 @@ no mmc device at slot X
 
 选择哪种方法或组合取决于具体的错误信息、可用资源以及对编译时间的要求。增加 Swap 通常是比较通用的缓解方法。
 
-### Q41: RDK 相关问题进行预排查的通用建议有哪些？
+## Q41: RDK 相关问题进行预排查的通用建议有哪些？
 **A:** 在遇到 RDK 相关问题并寻求帮助前，建议进行以下预排查：
 1.  **查阅最新官方手册：** 确保您参考的是官方最新版本的用户手册、开发文档和发行说明。官方文档通常会包含最新的信息和已知问题的解决方案。您可以从地瓜机器人开发者社区获取最新文档：[RDK 资料中心](https://developer.d-robotics.cc/information)
-2.  **更新系统及相关软件包：** 许多问题可能在较新的软件版本中得到修复。请确保您的 RDK 板卡上的操作系统以及所有`hobot-*`、`tros-*`等关键软件包都已更新到最新稳定版本。通常可以通过以下命令进行更新：
+2.  **更新系统及相关软件包：** 许多问题可能在较新的软件版本中得到修复。请确保您的 RDK 板卡上的操作系统以及所有 `hobot-*`、`tros-*` 等关键软件包都已更新到最新稳定版本。通常可以通过以下命令进行更新：
     ```bash
     sudo apt update && sudo apt upgrade
     ```
@@ -869,7 +869,7 @@ no mmc device at slot X
     * **您已尝试过的解决方法及其结果。**
     提供充分的信息有助于他人更快地理解和定位您的问题。
 
-### Q42: Docker 镜像、OE 包或嵌入式开发 Samples 包下载失败或速度慢怎么办？
+## Q42: Docker 镜像、OE 包或嵌入式开发 Samples 包下载失败或速度慢怎么办？
 **A:**
 1.  **Docker 镜像（例如用于算法工具链、交叉编译环境）：**
     * **官方来源：** Docker 镜像通常首发于 Docker Hub。地瓜机器人官方也可能在自己的服务器或特定的开发者社区资源帖中提供部分关键镜像的下载链接或拉取方式。
@@ -888,11 +888,11 @@ no mmc device at slot X
     * **错峰下载：** 尝试在网络负载较低的时段进行下载。
     * **官方渠道优先：** 始终优先从地瓜机器人官方开发者社区、官方文档中提供的链接或官方 GitHub 仓库获取各类开发资源，以确保文件的正确性、完整性和安全性。
 
-### Q43: 为 RDK 进行交叉编译的环境应该如何配置？
+## Q43: 为 RDK 进行交叉编译的环境应该如何配置？
 **A:** 为 RDK 板卡（通常是 ARM 架构）上的应用程序进行交叉编译，一般需要在 x86 架构的 Linux 开发主机（推荐使用 Ubuntu LTS 版本，如 Ubuntu 20.04 或 22.04）上配置交叉编译工具链和相应的目标系统 SDK（Sysroot）。具体配置步骤会因您要编译的程序类型（例如，普通的 Linux C/C++程序、ROS/TROS 功能包）以及目标 RDK 的型号和系统版本而有所不同。
 
 1.  **编译普通 Linux C/C++应用程序：**
-    * **获取交叉编译工具链：** 地瓜机器人官方会为每个 RDK 系列（如 X3、X5 等）提供相应的交叉编译工具链（例如，包含`aarch64-linux-gnu-gcc`, `aarch64-linux-gnu-g++`等工具）。这个工具链可能作为 SDK 的一部分提供，或者需要从开发者社区单独下载。
+    * **获取交叉编译工具链：** 地瓜机器人官方会为每个 RDK 系列（如 X3、X5 等）提供相应的交叉编译工具链（例如，包含 `aarch64-linux-gnu-gcc`, `aarch64-linux-gnu-g++` 等工具）。这个工具链可能作为 SDK 的一部分提供，或者需要从开发者社区单独下载。
     * **安装与配置工具链：** 按照官方文档的指引，将下载的工具链压缩包解压到您开发主机上的一个合适路径（例如 `/opt/toolchains/`）。然后，需要将工具链的 `bin` 目录（包含编译器等可执行文件）添加到您开发主机的 `PATH` 环境变量中，这样系统才能找到这些交叉编译命令。
     * **准备 Sysroot：** 交叉编译不仅需要编译器，还需要目标板卡系统环境中的库文件（如 glibc, libstdc++, 以及其他依赖库）和头文件。这部分内容集合称为 Sysroot。Sysroot 可以从官方提供的 RDK SDK 中提取，或者从一个已经烧录好系统的 RDK 板卡的根文件系统中复制得到。在编译时，需要通过编译器的 `--sysroot=<path_to_sysroot>` 参数来指定 Sysroot 的路径。
     * **使用 CMake 进行交叉编译：** 如果您的项目使用 CMake 作为构建系统，推荐创建一个 CMake 工具链配置文件（toolchain file，例如 `aarch64-rdk.cmake`）。在这个文件中，您需要指定：

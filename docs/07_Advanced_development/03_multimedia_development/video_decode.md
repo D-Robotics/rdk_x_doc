@@ -865,4 +865,4 @@ VDEC 错误码如下表：
 | -269024274 | HB_ERR_VDEC_NULL_PTR               | 空指针             |
 
 ## 参考代码
-VDEC 部分示例代码可以参考，[sample_video_codec](./multimedia_samples#sample_video_codec)。
+VDEC 部分示例代码可以参考，[sample_video_codec](./multimedia_samples.md#sample_video_codec)。

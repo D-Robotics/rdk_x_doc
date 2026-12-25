@@ -4,6 +4,9 @@ id: ai-python-api
 title: BPU Algorithm API Guide
 sidebar_label: BPU algorithm inference
 ---
+
+# BPU Algorithm API Guide
+
 ## Introduction 
 
 After version RDK X5 3.5.0, the parts related to algorithm inference, object detection, semantic segmentation, etc., using Python have been fully upgraded to the `hbm_runtime` interface. This interface is a Python binding interface based on pybind11, used to access and operate the `libdnn` C++ library, providing high-performance neural network model loading and inference capabilities.

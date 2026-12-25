@@ -12,7 +12,7 @@ Execute the `mobilenetv2.py` program:
   sunrise@ubuntu:/app/pydev_demo/01_classification_sample/02_mobilenetv2$ sudo python3 ./mobilenetv2.py
   ```
 
-### Expected Output
+## Expected Output
 The prediction results of the image classification algorithm are output. `zebra_cls.jpg` is an image of a zebra. According to the `ImageNet` dataset classification, the returned result shows that the confidence for "zebra" is 0.9936.
 
 ```shell

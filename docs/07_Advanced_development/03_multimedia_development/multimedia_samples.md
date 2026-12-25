@@ -8,13 +8,13 @@ sidebar_position: 2
 
 ### 程序功能
 
-下图所示为 X3M 的视频数据通路框图，其中的专业名词解释请查看 [多媒体开发概述-术语约定](./overview#terminology)。
+下图所示为 X3M 的视频数据通路框图，其中的专业名词解释请查看 [多媒体开发概述-术语约定](./overview.md#terminology)。
 
 ![image-20220517184132422](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517184132422.png)
 
-`get_sif_data` 完成 `sensor` 、`MIPI CSI` 和 `SIF` 模块的初始化，实现从`SIF`模块获取视频帧数据的功能，支持从`SIF`模块获取`Raw`、`YUV`两种格式的图像。
+`get_sif_data` 完成 `sensor` 、`MIPI CSI` 和 `SIF` 模块的初始化，实现从 `SIF` 模块获取视频帧数据的功能，支持从 `SIF` 模块获取 `Raw`、`YUV` 两种格式的图像。
 
-`get_sif_data` 可以有效帮助用户调试`sensor`和`X3M`的点亮调试，在打通`sensor -> SIF`的数据通路后，再调试其他模块的功能。
+`get_sif_data` 可以有效帮助用户调试 `sensor` 和 `X3M` 的点亮调试，在打通 `sensor -> SIF` 的数据通路后，再调试其他模块的功能。
 
 ### 程序开发
 
@@ -22,7 +22,7 @@ sidebar_position: 2
 
 源码位于 `/app/multimedia_samples/get_sif_data`
 
-```
+```text
 .
 ├── main.c                       # 主程序，完成sensor列表的加载，和命令控制
 ├── Makefile			 # 编译makefile
@@ -41,7 +41,7 @@ sidebar_position: 2
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`get_sif_data`程序
+进入源码目录，执行以下命令进行编译生成 `get_sif_data` 程序
 
 
 ```bash
@@ -112,11 +112,11 @@ SENSOR_MODULE_INSTALL(sensor_probe);
 
 #### 硬件连接
 
-RDK X3 开发板通过`mipi host`接口用于连接`Sensor`模组，请根据当前要调试的`Sensor`模组型号正确连接。
+RDK X3 开发板通过 `mipi host` 接口用于连接 `Sensor` 模组，请根据当前要调试的 `Sensor` 模组型号正确连接。
 
 #### 程序部署
 
-按照上面的编译流程生成出`get_sif_data`后，执行该程序，根据提示选择当前连接在开发板上的 sensor 类别，比如当前连接的是 `F37 sensor`，则选择 1。 
+按照上面的编译流程生成出 `get_sif_data` 后，执行该程序，根据提示选择当前连接在开发板上的 sensor 类别，比如当前连接的是 `F37 sensor`，则选择 1。 
 
 如果初始化成功，会自动获取第一帧图像（pipe0_plane0_1920x1080_frame_001.raw）保存在程序运行的目录下（退出程序后执行 ls -l pipe0_plane0_1920x1080_frame_* 可以查看），并打印用户可以使用的命令，运行过程如下：
 
@@ -149,7 +149,7 @@ Command:
 
 **命令解释：**
 
-- g： 获取一帧图像，支持输入多个`g`来连续获取图像，例如输入 `gggg`
+- g： 获取一帧图像，支持输入多个 `g` 来连续获取图像，例如输入 `gggg`
 
 
 ```bash
@@ -184,7 +184,7 @@ dumpToFile raw cost time 57 ms
 - q: 退出程序
 
 
-```
+```text
 Command: Command: q
 quit
 [  256.825912] [S0][V1]sif_video_streamoff
@@ -207,19 +207,19 @@ quit
 
 #### 运行效果说明
 
-执行程序后会获取到如 `pipe0_plane0_1920x1080_frame_4609.raw` 一样命名的`raw`图像，或者如`pipe0_1920x1080_frame_1024.yuv`一样命名的`yuv`图像。
+执行程序后会获取到如 `pipe0_plane0_1920x1080_frame_4609.raw` 一样命名的 `raw` 图像，或者如 `pipe0_1920x1080_frame_1024.yuv` 一样命名的 `yuv` 图像。
 
 请使用 [hobotplayer](https://archive.d-robotics.cc/downloads/hobotplayer/hobotplayerv.2.07.1.rar) 工具浏览图像，图像的参数配置说明如下：
 
 - 浏览 RAW 图
 
-按照如下图所示步骤配置选项，其中`file config`里面关注`pic_type`、`raw_type`、 `pix_length` 、`width`和`height`的配置，F37 配置为（PIC_RAW、MIPI_RAW、RAW_BIT_10， 1920，1080），IMX415 配置为（PIC_RAW、MIPI_RAW、RAW_BIT_12， 3840，2160）
+按照如下图所示步骤配置选项，其中 `file config` 里面关注 `pic_type`、`raw_type`、 `pix_length` 、`width` 和 `height` 的配置，F37 配置为（PIC_RAW、MIPI_RAW、RAW_BIT_10， 1920，1080），IMX415 配置为（PIC_RAW、MIPI_RAW、RAW_BIT_12， 3840，2160）
 
 ![image-20220517211101610](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517211101610.png)
 
 - 浏览 YUV 图
 
-按照如下图所示步骤配置选项，其中`file config`里面关注`pic_type`、`yuv_type`、`width`和`height`的配置，F37 配置为（PIC_YUV、YUV_NV12， 1920，1080），IMX415 配置为（YUV_NV12， 3840，2160）
+按照如下图所示步骤配置选项，其中 `file config` 里面关注 `pic_type`、`yuv_type`、`width` 和 `height` 的配置，F37 配置为（PIC_YUV、YUV_NV12， 1920，1080），IMX415 配置为（YUV_NV12， 3840，2160）
 
 ![image-20220517212105959](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517212105959.png)
 
@@ -227,13 +227,13 @@ quit
 
 ### 程序功能
 
-下图所示为 X3M 的视频数据通路框图，其中的专业名词解释请查看 [多媒体开发概述-术语约定](./overview#terminology)。
+下图所示为 X3M 的视频数据通路框图，其中的专业名词解释请查看 [多媒体开发概述-术语约定](./overview.md#terminology)。
 
 ![image-20220517184132422](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517184132422.png)
 
-`get_isp_data` 完成 `sensor` 、`MIPI CSI`  `SIF` 和 `ISP` 模块的初始化，实现从`ISP`模块获取视频帧数据的功能，支持从`ISP`模块获取`YUV`格式的图像。
+`get_isp_data` 完成 `sensor` 、`MIPI CSI`  `SIF` 和 `ISP` 模块的初始化，实现从 `ISP` 模块获取视频帧数据的功能，支持从 `ISP` 模块获取 `YUV` 格式的图像。
 
-`get_isp_data` 可以有效帮助用户调试`sensor`和`X3M`的 ISP 效果调试，在打通`sensor -> SIF -> ISP `的数据通路后，再调试其他模块的功能。
+`get_isp_data` 可以有效帮助用户调试 `sensor` 和 `X3M` 的 ISP 效果调试，在打通 `sensor -> SIF -> ISP ` 的数据通路后，再调试其他模块的功能。
 
 ### 程序开发
 
@@ -241,7 +241,7 @@ quit
 
 源码位于 `/app/multimedia_samples/get_isp_data`
 
-```
+```text
 .
 ├── main.c                       # 主程序，完成sensor列表的加载，和命令控制
 ├── Makefile			 # 编译makefile
@@ -258,7 +258,7 @@ quit
 
 #### 编译
 
-当前代码通过一个 Makefile 文件配置编译，进入源码目录，执行以下命令进行编译生成`get_isp_data`程序：
+当前代码通过一个 Makefile 文件配置编译，进入源码目录，执行以下命令进行编译生成 `get_isp_data` 程序：
 
 ```bash
 $ cd /app/multimedia_samples/get_sif_data
@@ -330,11 +330,11 @@ SENSOR_MODULE_INSTALL(sensor_probe);
 
 #### 硬件连接
 
-RDK X3 开发板通过`mipi host`接口用于连接`Sensor`模组，请根据当前要调试的`Sensor`模组型号正确连接。
+RDK X3 开发板通过 `mipi host` 接口用于连接 `Sensor` 模组，请根据当前要调试的 `Sensor` 模组型号正确连接。
 
 #### 程序部署
 
-按照上面的编译流程生成出`get_isp_data`后，执行该程序，根据提示选择当前连接在开发板上的 sensor 类别，比如当前连接的是 `F37 sensor`，则选择 1。  
+按照上面的编译流程生成出 `get_isp_data` 后，执行该程序，根据提示选择当前连接在开发板上的 sensor 类别，比如当前连接的是 `F37 sensor`，则选择 1。  
 
 如果初始化成功，会自动获取第一帧图像（pipe0_1920x1080_frame_001.yuv）保存在程序运行的目录下（退出程序后执行 ls -l pipe0_1920x1080_frame_* 可以查看），并打印用户可以使用的命令，运行过程如下：
 
@@ -367,7 +367,7 @@ Command:
 
 **命令解释：**
 
-- g： 获取一帧图像，支持输入多个`g`来连续获取图像，例如输入 `gggg`
+- g： 获取一帧图像，支持输入多个 `g` 来连续获取图像，例如输入 `gggg`
 
 
 ```bash
@@ -402,7 +402,7 @@ dumpToFile yuv cost time 57 ms
 - q: 退出程序
 
 
-```
+```text
 Command: Command: q
 quit
 [  256.825912] [S0][V1]sif_video_streamoff
@@ -425,13 +425,13 @@ quit
 
 #### 运行效果说明
 
-执行程序后会获取到如 `pipe0_1920x1080_frame_4609.yuv` 一样命名的`yuv`图像
+执行程序后会获取到如 `pipe0_1920x1080_frame_4609.yuv` 一样命名的 `yuv` 图像
 
 请使用 [hobotplayer](https://archive.d-robotics.cc/downloads/hobotplayer/hobotplayerv.2.07.1.rar) 工具浏览图像，图像的参数配置说明如下：
 
 - 浏览 YUV 图
 
-按照如下图所示步骤配置选项，其中`file config`里面关注`pic_type`、`yuv_type`、`width`和`height`的配置，F37 配置为（PIC_YUV、YUV_NV12， 1920，1080），IMX415 配置为（YUV_NV12， 3840，2160）
+按照如下图所示步骤配置选项，其中 `file config` 里面关注 `pic_type`、`yuv_type`、`width` 和 `height` 的配置，F37 配置为（PIC_YUV、YUV_NV12， 1920，1080），IMX415 配置为（YUV_NV12， 3840，2160）
 
 ![image-20220517212105959](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517212105959.png)
 
@@ -439,14 +439,14 @@ quit
 
 ### 程序功能
 
-`sample_isp`程序完成`isp`图像接口初始化，主要功能是调用每一个`isp`图像进行接口动态设置/获取参数，并返回测试结果
+`sample_isp` 程序完成 `isp` 图像接口初始化，主要功能是调用每一个 `isp` 图像进行接口动态设置/获取参数，并返回测试结果
 
 ### 程序开发
 
 #### 源码结构
 
-源码位于`/app/multimedia_samples/sample_isp`
-```
+源码位于 `/app/multimedia_samples/sample_isp`
+```text
 .
 ├── main.c			# 主程序
 ├── Makefile			# 编译makefile
@@ -458,7 +458,7 @@ quit
 当前代码通过一个 Makefile 文件配置编译
 
 进入源码目录，执行以下命令进行编译生成 `sample_isp`
-```
+```bash
 $ cd /app/multimedia_samples/sample_isp
 $ make clean # 清理源码，保持干净的代码环境
 $ make
@@ -472,9 +472,9 @@ main.c  main.o  Makefile  sample_isp
 
 #### 程序部署
 
-按照上面的编译流程生成出`sample_isp`后，运行该程序。
+按照上面的编译流程生成出 `sample_isp` 后，运行该程序。
 
-注意此程序运行前需要有当前的 sensor 程序在运行中，sensor 的程序可以直接使用`Sunrise_camera`, `sample_isp`运行过程如下
+注意此程序运行前需要有当前的 sensor 程序在运行中，sensor 的程序可以直接使用 `Sunrise_camera`, `sample_isp` 运行过程如下
 
 ```bash
 chmod +x sample_isp
@@ -617,7 +617,7 @@ ISP_TEST>
 
 ### 程序功能
 
-`sample_vps` 程序使用一个 `vps grp` 的多个不同通道，对 `YUV` 图像进行裁剪，旋转，缩放等操作，展示 `vps` 的基本用法。更多丰富的 `vps` 图像处理使用请参考[视频处理](./video_processing)章节。
+`sample_vps` 程序使用一个 `vps grp` 的多个不同通道，对 `YUV` 图像进行裁剪，旋转，缩放等操作，展示 `vps` 的基本用法。更多丰富的 `vps` 图像处理使用请参考 [视频处理](./video_processing.md) 章节。
 
 ### 程序开发
 
@@ -625,7 +625,7 @@ ISP_TEST>
 
 源码位于：`/app/multimedia_samples/sample_vps`
 
-```
+```text
 .
 |-- 19201080.yuv      # 回灌使用NV12格式文件 
 |-- main.c            # 主程序
@@ -636,7 +636,7 @@ ISP_TEST>
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`sample_vps`
+进入源码目录，执行以下命令进行编译生成 `sample_vps`
 
 ```shell
 $ cd /app/multimedia_samples/sample_vps
@@ -650,7 +650,7 @@ $ ls
 
 #### 程序部署
 
-按照上面的编译流程生成出 `sample_vps` ，确保当前目录下存在`19201080.yuv`，然后执行程序 `./sample_vps`
+按照上面的编译流程生成出 `sample_vps` ，确保当前目录下存在 `19201080.yuv`，然后执行程序 `./sample_vps`
 
 #### 运行效果说明
 `YUV` 图片通过回灌方式，利用 `vps` 进行裁剪，旋转，缩放等功能，保存对应处理后的 `YUV` 图像。
@@ -663,7 +663,7 @@ $ ls
 
 ### 程序功能
 
-`sample_vps_zoom` 程序使用 `vps` 的硬件模块 `ipu` 和 `pym` 对 `YUV` 图像中的部分区域做多倍放大处理，对处理后的 `YUV`图像编码成 `H264` 视频流，可以直接使用 `MPC-BE` 等工具进行预览，类似电子云台中的`zoom` 功能。整个程序的 `Pipeline` 如下图所示：
+`sample_vps_zoom` 程序使用 `vps` 的硬件模块 `ipu` 和 `pym` 对 `YUV` 图像中的部分区域做多倍放大处理，对处理后的 `YUV` 图像编码成 `H264` 视频流，可以直接使用 `MPC-BE` 等工具进行预览，类似电子云台中的 `zoom` 功能。整个程序的 `Pipeline` 如下图所示：
 
 ![Pipeline](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/vps_zoom_pipeline.png)
 
@@ -675,7 +675,7 @@ $ ls
 
 源码位于：`/app/multimedia_samples/sample_vps_zoom`
 
-```
+```text
 .
 |-- 19201080.yuv      # 回灌使用NV12格式文件 
 |-- main.c            # 主程序
@@ -686,7 +686,7 @@ $ ls
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`sample_vps_zoom`程序：
+进入源码目录，执行以下命令进行编译生成 `sample_vps_zoom` 程序：
 
 ```shell
 $ cd /app/multimedia_samples/sample_vps_zoom
@@ -715,7 +715,7 @@ $ ls
 
 ### 程序功能
 
-`sample_osd` 程序用于给 `vps` 通道输出的 `YUV` 数据叠加时间戳，汉语文字 `osd`。更多丰富的 `osd` 图像处理使用请参考[区域处理](./region_processing)章节。
+`sample_osd` 程序用于给 `vps` 通道输出的 `YUV` 数据叠加时间戳，汉语文字 `osd`。更多丰富的 `osd` 图像处理使用请参考 [区域处理](./region_processing.md) 章节。
 
 ### 程序开发
 
@@ -723,7 +723,7 @@ $ ls
 
 源码位于：`/app/multimedia_samples/sample_osd`
 
-```
+```text
 .
 |-- 1280720.yuv       # 回灌使用NV12格式文件 
 |-- main.c            # 主程序
@@ -734,7 +734,7 @@ $ ls
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`sample_osd`程序
+进入源码目录，执行以下命令进行编译生成 `sample_osd` 程序
 
 ```shell
 $ cd sample/sample_osd
@@ -748,7 +748,7 @@ $ ls
 
 #### 程序部署
 
-按照上面的编译流程生成出`sample_osd`后，确保当前目录下面存在`1280720.yuv`，执行`sample_osd`
+按照上面的编译流程生成出 `sample_osd` 后，确保当前目录下面存在 `1280720.yuv`，执行 `sample_osd`
 
 #v## 运行效果说明
 
@@ -760,13 +760,13 @@ $ ls
 
 ### 程序功能
 
-`sample_vdec_basic` 实现最基础解码功能，读取本地`H264`/`H265`/`JPEG`文件，进行解码保存`NV12`结果
+`sample_vdec_basic` 实现最基础解码功能，读取本地 `H264`/`H265`/`JPEG` 文件，进行解码保存 `NV12` 结果
 
-`sample_venc_basic` 实现最基础编码功能，读取`NV12`图像，编码为`H264`（或`H265`或`JPEG`），并保存为本地文件
+`sample_venc_basic` 实现最基础编码功能，读取 `NV12` 图像，编码为 `H264`（或 `H265` 或 `JPEG`），并保存为本地文件
 
-`sample_vdec_two_channel` 面向需要多通道同时解码的场景，在`sample_vdec_basic` 基础上增加一路解码通道，实现双通道解码功能。读取本地`H264`/`H265`/`JPEG`文件，两路同时进行解码分别保存`NV12`文件。
+`sample_vdec_two_channel` 面向需要多通道同时解码的场景，在 `sample_vdec_basic` 基础上增加一路解码通道，实现双通道解码功能。读取本地 `H264`/`H265`/`JPEG` 文件，两路同时进行解码分别保存 `NV12` 文件。
 
-`sample_venc_two_channel` 面向需要多通道同时编码的场景，在`sample_venc_basic` 基础上增加一路编码通道，实现双通道编码功能。读取本地`NV12`文件，两路同时进行解码分别保存`H264`（或`H265`或`JPEG`）。
+`sample_venc_two_channel` 面向需要多通道同时编码的场景，在 `sample_venc_basic` 基础上增加一路编码通道，实现双通道编码功能。读取本地 `NV12` 文件，两路同时进行解码分别保存 `H264`（或 `H265` 或 `JPEG`）。
 
 ### 程序开发
 
@@ -774,7 +774,7 @@ $ ls
 
 源码位于：`/app/multimedia_samples/sample_video_codec`
 
-```
+```text
 .
 ├── example_vdec_basic
 ├── example_vdec_two_channel
@@ -792,7 +792,7 @@ $ ls
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`sample_venc_basic`、`sample_vdec_basic`、`sample_vdec_two_channel`、`sample_venc_two_channel`程序
+进入源码目录，执行以下命令进行编译生成 `sample_venc_basic`、`sample_vdec_basic`、`sample_vdec_two_channel`、`sample_venc_two_channel` 程序
 
 ```shell
 $ cd /app/multimedia_samples/sample_video_codec
@@ -808,7 +808,7 @@ example_vdec_two_channel  example_venc_two_channel  README.md  sample_vdec_basic
 
 #### sample_vdec_basic
 
-按照上面的编译流程生成出`sample_vdec_basic`程序之后  
+按照上面的编译流程生成出 `sample_vdec_basic` 程序之后  
 
 执行 `./sample_vdec_basic -w width -h height -t ecode_type -f file`
 
@@ -822,7 +822,7 @@ file 为要解码的文件名
 
 #### sample_venc_basic
 
-按照上面的编译流程生成出`sample_venc_basic`程序之后  
+按照上面的编译流程生成出 `sample_venc_basic` 程序之后  
 
 执行 `./sample_venc_basic -w width -h height -t ecode_type -f file0 -g file1`
 
@@ -838,7 +838,7 @@ file1 为要编码的文件名需要为 NV12 格式，其 width 和 height 需�
 
 #### sample_vdec_two_channel
 
-按照上面的编译流程生成出`sample_vdec_two_channel`程序之后  
+按照上面的编译流程生成出 `sample_vdec_two_channel` 程序之后  
 
 
 执行  `./sample_vdec_two_channel -w width -h height -t ecode_type -f file`
@@ -853,7 +853,7 @@ file 为要解码的文件名
 
 #### sample_venc_two_channel
 
-按照上面的编译流程生成出`sample_venc_two_channel`程序之后  
+按照上面的编译流程生成出 `sample_venc_two_channel` 程序之后  
 
 执行   `./sample_venc_two_channel -w width -h height -t ecode_type -f file0 -g file1`
 
@@ -952,7 +952,7 @@ root@ubuntu:/app/multimedia_samples/sample_video_codec#
 程序结束之后，在当前运行目录下生成 sample_venc.h264/sample_venc.h265/sample_venc.jpg。H264/H265 文件内容为交替显示是 file1 和 file2
 #### sample_vdec_two_channel
 
-```
+```bash
 root@ubuntu:/app/multimedia_samples/sample_video_codec# ./sample_vdec_two_channel -w 1920 -h 1080 -t h264 -f 1920x1080.h264
 mmzAlloc paddr = 0x173a2000, vaddr = 0x7f935f5000 i = 0
 mmzAlloc paddr = 0x17895000, vaddr = 0x7f93102000 i = 0
@@ -1030,7 +1030,7 @@ root@ubuntu:/app/multimedia_samples/sample_video_codec#
 
 #### sample_venc_two_channel
 
-```
+```bash
 
 root@ubuntu:/app/multimedia_samples/sample_video_codec# ./sample_venc_two_channel -w 1920 -h 1080 -t h264 -f 1080P_file1.nv12 -g 1080P_file2.nv12
 feed encode data thread running
@@ -1066,7 +1066,7 @@ root@ubuntu:/app/multimedia_samples/sample_video_codec#
 
 ### 程序功能
 
-`sample_vot程序`完成`VOT`模块的初始化，实现从当前目录读取一帧 nv12 的图片数据送到`VOT`的 bt1120 输出显示功能
+`sample_vot程序` 完成 `VOT` 模块的初始化，实现从当前目录读取一帧 nv12 的图片数据送到 `VOT` 的 bt1120 输出显示功能
 
 ### 程序开发
 
@@ -1074,7 +1074,7 @@ root@ubuntu:/app/multimedia_samples/sample_video_codec#
 
 源码位于：`/app/multimedia_samples/sample_vot`
 
-```
+```text
 .
 ├── 1280_720yuv8.yuv			# 回灌使用720P的NV12格式文件
 ├── 1920_1080yuv8.yuv			# 回灌使用1080P的NV12格式文件
@@ -1087,7 +1087,7 @@ root@ubuntu:/app/multimedia_samples/sample_video_codec#
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`sample_vot`
+进入源码目录，执行以下命令进行编译生成 `sample_vot`
 
 ```shell
 cd /app/multimedia_samples/sample_vot
@@ -1103,7 +1103,7 @@ $ ls
 
 #### 程序部署
 
-按照上面的编译流程生成出`sample_vot`
+按照上面的编译流程生成出 `sample_vot`
 
 执行程序 `./sample_vot 1080P30`。
 
@@ -1150,7 +1150,7 @@ framesize:3110400
 
 #### 运行效果说明
 
-程序通过把`1920_1080yuv8.yuv`读到内存，并通过接口把数据送到`VOT`模块的`bt1120`接口,然后通过`hdmi`转换芯片输出`hdmi`效果到显示设备如下图
+程序通过把 `1920_1080yuv8.yuv` 读到内存，并通过接口把数据送到 `VOT` 模块的 `bt1120` 接口,然后通过 `hdmi` 转换芯片输出 `hdmi` 效果到显示设备如下图
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/20220520-163716.jpg)
 
@@ -1158,7 +1158,7 @@ framesize:3110400
 
 ### 程序功能
 
-`sample_lcd程序`完成`VOT`模块的初始化，实现从当前目录读取一帧 NV12 的图片数据送到`VOT`的`midi-dsi`输出到 lcd 屏幕显示
+`sample_lcd程序` 完成 `VOT` 模块的初始化，实现从当前目录读取一帧 NV12 的图片数据送到 `VOT` 的 `midi-dsi` 输出到 lcd 屏幕显示
 
 ### 程序开发
 
@@ -1166,7 +1166,7 @@ framesize:3110400
 
 源码位于：`/app/multimedia_samples/sample_lcd`
 
-```
+```text
 .
 ├── 720x1280.yuv	# 回灌使用NV12格式文件
 ├── Makefile		# 编译makefile
@@ -1178,7 +1178,7 @@ framesize:3110400
 
 当前代码通过一个 Makefile 文件配置编译
 
-进入源码目录，执行以下命令进行编译生成`sample_lcd`程序
+进入源码目录，执行以下命令进行编译生成 `sample_lcd` 程序
 
 ```shell
 $ cd /app/multimedia_samples/sample_lcd
@@ -1192,7 +1192,7 @@ $ ls
 
 #### 程序部署
 
-按照上面的编译流程生成出`sample_lcd`，确保当前目录下存在`720x1280.yuv`文件
+按照上面的编译流程生成出 `sample_lcd`，确保当前目录下存在 `720x1280.yuv` 文件
 
 执行程序 `./sample_lcd`。
 
@@ -1209,6 +1209,6 @@ framesize:1382400
 
 #### 运行效果说明
 
-程序通过把`720x1280.yuv`读到内存，并通过接口把数据送到`VOT`模块的`midi-dsi`接口,然后显示到`lcd`屏幕设备如下图
+程序通过把 `720x1280.yuv` 读到内存，并通过接口把数据送到 `VOT` 模块的 `midi-dsi` 接口,然后显示到 `lcd` 屏幕设备如下图
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/20220520-161120.jpg)

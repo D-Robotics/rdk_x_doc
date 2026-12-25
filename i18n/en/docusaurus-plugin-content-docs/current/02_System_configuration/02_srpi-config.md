@@ -13,7 +13,7 @@ The `srpi-config` configuration tool is only applicable to the `RDK X3`, `RDK X5
 
 `srpi-config` is a system configuration tool. To open the configuration tool, type the following command in the command line:
 
-```
+```bash
 sudo srpi-config
 ```
 

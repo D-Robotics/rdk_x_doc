@@ -31,7 +31,7 @@ RDK X3 Module 是 `hobot-x3-cm.dtb`
 
 3、使用以下命令把 dtb 文件转成方便阅读的 dts 文件：
 
-```
+```text
 dtc -I dtb -O dts -o hobot-x3-pi.dts /boot/hobot/hobot-x3-pi.dtb 
 ```
 
@@ -42,7 +42,7 @@ dtc -I dtb -O dts -o hobot-x3-pi.dts /boot/hobot/hobot-x3-pi.dtb
 
 打开 dts 文件后， 找到 ion_cma 节点，修改 alloc-ranges 和 size 属性中的 0x2a000000 为需要的内存大小值，在修改此值之前，请确保明确了解它的含义，包括允许的设置范围。
 
-```
+```dts
 ion_cma {
 		compatible = "shared-dma-pool";
 		alloc-ranges = <0x00 0x4000000 0x00 0x2a000000>;
@@ -54,7 +54,7 @@ ion_cma {
 
 例如，如果要将 ion_cma size 设置为 1.5GB，可以将其更改为下面的示例。
 
-```
+```dts
 ion_cma {
 		compatible = "shared-dma-pool";
 		alloc-ranges = <0x00 0x4000000 0x00 0x5dc00000>;
@@ -66,7 +66,7 @@ ion_cma {
 
 5、保存修改后，使用以下命令将 DTS 文件转换回 DTB 格式。在执行此操作之前，请备份原始文件。
 
-```
+```text
 dtc -I dts -O dtb -o /boot/hobot/hobot-x3-pi.dtb hobot-x3-pi.dts
 ```
 

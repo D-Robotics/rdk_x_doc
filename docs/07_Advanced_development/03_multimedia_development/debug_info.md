@@ -49,7 +49,7 @@ ISP 的功能相对来说是最复杂的，它需要和 sensor 交互/需要加�
 
 查看 SIF 调试信息：
 
-```
+```bash
 cat /sys/devices/platform/soc/a4001000.sif/cfg_info
 ```
 
@@ -59,7 +59,7 @@ cat /sys/devices/platform/soc/a4001000.sif/cfg_info
 
 查看 ISP 调试信息：
 
-```
+```bash
 cat /sys/devices/platform/soc/b3000000.isp/isp_status
 ```
 
@@ -94,7 +94,7 @@ us/ds0\~ds4。subdev 后面括号里的信息表示这个通道的 buffer 在各
 
 查看当前哪些 pipe 使能：
 
-```
+```bash
 cat /sys/devices/platform/soc/a4042000.pym/info/enabled_pipeline
 ```
 
@@ -112,7 +112,7 @@ cat /sys/devices/platform/soc/a4042000.pym/info/pipeline0_info
 
 查看 IAR 调试信息：
 
-```
+```bash
 cat /sys/kernel/debug/iar
 ```
 
@@ -124,7 +124,7 @@ cat /sys/kernel/debug/iar
 
 查看编码信息：
 
-```
+```bash
 cat /sys/kernel/debug/vpu/venc
 ```
 
@@ -136,7 +136,7 @@ cat /sys/kernel/debug/vpu/venc
 
 查看解码信息：
 
-```
+```bash
 cat /sys/kernel/debug/vpu/vdec
 ```
 
@@ -148,7 +148,7 @@ cat /sys/kernel/debug/vpu/vdec
 
 查看编码信息：
 
-```
+```bash
 cat /sys/kernel/debug/jpu/jenc
 ```
 
@@ -158,7 +158,7 @@ cat /sys/kernel/debug/jpu/jenc
 
 查看解码信息：
 
-```
+```bash
 cat /sys/kernel/debug/jpu/jdec
 ```
 

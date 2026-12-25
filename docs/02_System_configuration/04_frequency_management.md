@@ -13,7 +13,7 @@ import DocScope from '@site/src/components/DocScope';
 ## RDK X3
 
 :::info 注意
-以下内容适用于`RDK X3`和`RDK X3 Module`开发板。
+以下内容适用于 `RDK X3` 和 `RDK X3 Module` 开发板。
 :::
 
 ### Thermal 控制
@@ -22,11 +22,11 @@ import DocScope from '@site/src/components/DocScope';
 
 #### 主要的温度点
 
-- **启动温度：**系统启动时的最高温度，如果温度超过该温度，会使系统开机时就立即对 CPU 和 BPU 降频。可以通过命令 `cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_0_temp`获得当前配置值，默认是 80000（80 摄氏度）。
-- **降频温度：**系统 CPU、BPU 降频温度点，温度超过该温度点时，CPU 和 BPU 会降低运行频率来降低 SoC 功耗，CPU 最低降到 240MHz，BPU 最低降到 400MHz。可以通过命令 `cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp`获得当前配置值，默认是 95000（95 摄氏度）。
-- **宕机温度：**系统宕机温度点，如果温度超过该温度，为了保护芯片和硬件，系统会关机，建议对设备做好散热处理，避免设备宕机，因为宕机后设备不会自动重启，需要用户手动给开发板断电后再重启。可以通过命令 `cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_2_temp`获得当前配置值，默认是 105000（105 摄氏度）。
+- **启动温度：**系统启动时的最高温度，如果温度超过该温度，会使系统开机时就立即对 CPU 和 BPU 降频。可以通过命令 `cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_0_temp` 获得当前配置值，默认是 80000（80 摄氏度）。
+- **降频温度：**系统 CPU、BPU 降频温度点，温度超过该温度点时，CPU 和 BPU 会降低运行频率来降低 SoC 功耗，CPU 最低降到 240MHz，BPU 最低降到 400MHz。可以通过命令 `cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp` 获得当前配置值，默认是 95000（95 摄氏度）。
+- **宕机温度：**系统宕机温度点，如果温度超过该温度，为了保护芯片和硬件，系统会关机，建议对设备做好散热处理，避免设备宕机，因为宕机后设备不会自动重启，需要用户手动给开发板断电后再重启。可以通过命令 `cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_2_temp` 获得当前配置值，默认是 105000（105 摄氏度）。
 
-可通过`sudo hrut_somstatus`命令查看当前芯片工作频率、温度等状态：
+可通过 `sudo hrut_somstatus` 命令查看当前芯片工作频率、温度等状态：
 
 ![image-20220714113732289](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/cpu_frequency/image-20220714113732289.png)
 
@@ -53,7 +53,7 @@ echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_2_temp
 
 在 linux 内核中，自带了 cpufreq 子系统用来控制 cpu 的频率和频率控制策略。
 
-进入目录`/sys/devices/system/cpu/cpufreq/policy0`，`ls` 一下，会看到目录中有如下文件：
+进入目录 `/sys/devices/system/cpu/cpufreq/policy0`，`ls` 一下，会看到目录中有如下文件：
 
 ```shell
 affected_cpus						// 当前控制影响的CPU核(没有显示处于offline状态的cpu)
@@ -84,7 +84,7 @@ RDK 系统使用的 linux 内核支持以下种类的调频策略:
 - 调度信息（schedutil）：这是从 Linux-4.7 版本开始才引入的策略，其原理是根据调度器所提供的 CPU 利用率信息进行频率调节，效果上类似于 ondemand 策略，但是更加精确和自然（因为调度器掌握了最好的 CPU 使用情况）。
 
 
-用户可以通过控制目录`/sys/devices/system/cpu/cpufreq/policy0`下的对应设置来控制 CPU 的调频策略。
+用户可以通过控制目录 `/sys/devices/system/cpu/cpufreq/policy0` 下的对应设置来控制 CPU 的调频策略。
 
 例如让 CPU 运行在性能模式：
 
@@ -102,12 +102,12 @@ sudo bash -c "echo 1000000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_set
 #### CPU 超频
 
 :::info 注意
-以下内容适用于`RDK X3`和`RDK X3 Module`开发板。
+以下内容适用于 `RDK X3` 和 `RDK X3 Module` 开发板。
 :::
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=14
 
-开发板采用 CPU Freq 驱动对 CPU 工作状态进行管理，默认模式为`ondemand`模式，此时 CPU 工作频率会根据负载进行动态调节，以节省功耗。用户可修改到`performance`模式，使 CPU 始终运行在最高频率下，命令如下：
+开发板采用 CPU Freq 驱动对 CPU 工作状态进行管理，默认模式为 `ondemand` 模式，此时 CPU 工作频率会根据负载进行动态调节，以节省功耗。用户可修改到 `performance` 模式，使 CPU 始终运行在最高频率下，命令如下：
 
 ```bash
 sudo bash -c 'echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor'
@@ -130,7 +130,7 @@ sudo bash -c 'echo 0 > /sys/devices/system/cpu/cpufreq/boost'
 
 :::
 
-可通过`sudo hrut_somstatus`命令查看当前芯片工作频率、温度等状态：
+可通过 `sudo hrut_somstatus` 命令查看当前芯片工作频率、温度等状态：
 
 ![image-20220714113732289](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/cpu_frequency/image-20220714113732289.png)
 
@@ -141,7 +141,7 @@ sudo bash -c 'echo 0 > /sys/devices/system/cpu/cpufreq/boost'
 ## RDK X5
 
 :::info 注意
-以下内容适用于`RDK X5` 和 `RDK X5 Module`开发板
+以下内容适用于 `RDK X5` 和 `RDK X5 Module` 开发板
 :::
 
 ### Thermal 控制
@@ -224,7 +224,7 @@ echo 105000 > /sys/devices/virtual/thermal/thermal_zone1/trip_point_2_temp
 
 在 linux 内核中，自带了 cpufreq 子系统用来控制 cpu 的频率和频率控制策略。
 
-进入目录`/sys/devices/system/cpu/cpufreq/policy0`，`ls` 一下，会看到目录中有如下文件：
+进入目录 `/sys/devices/system/cpu/cpufreq/policy0`，`ls` 一下，会看到目录中有如下文件：
 
 ```shell
 affected_cpus						// 当前控制影响的CPU核(没有显示处于offline状态的cpu)
@@ -261,7 +261,7 @@ RDK X5 系统使用的 linux 内核支持以下种类的调频策略:
 - schedutil：按照负载调整频率，它是与 CPU 调度器结合来使用
 
 
-用户可以通过控制目录`/sys/devices/system/cpu/cpu0/cpufreq/`下的对应设置来控制 CPU 的调频策略。
+用户可以通过控制目录 `/sys/devices/system/cpu/cpu0/cpufreq/` 下的对应设置来控制 CPU 的调频策略。
 
 例如让 CPU 运行在性能模式：
 
@@ -278,7 +278,7 @@ echo 1200000 >/sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed
 
 #### CPU 超频
 
-开发板采用 CPU Freq 驱动对 CPU 工作状态进行管理，默认模式为`schedutil`模式，此时 CPU 工作频率会根据负载进行动态调节，以节省功耗。用户可修改到`performance`模式，使 CPU 始终运行在最高频率下，命令如下：
+开发板采用 CPU Freq 驱动对 CPU 工作状态进行管理，默认模式为 `schedutil` 模式，此时 CPU 工作频率会根据负载进行动态调节，以节省功耗。用户可修改到 `performance` 模式，使 CPU 始终运行在最高频率下，命令如下：
 
 ```bash
 echo performance >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
@@ -323,7 +323,7 @@ X5M
 
 :::
 
-可通过`sudo hrut_somstatus`命令查看当前芯片工作频率、温度等状态：
+可通过 `sudo hrut_somstatus` 命令查看当前芯片工作频率、温度等状态：
 
 ![image-20240829171934000](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/cpu_frequency/image-20240829171934000.png)
 

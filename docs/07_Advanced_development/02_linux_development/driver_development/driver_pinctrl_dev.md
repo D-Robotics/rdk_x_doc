@@ -243,7 +243,7 @@ int xxxx_pinmux_select(void)
 
 如果在内核配置中打开了 Linux Kernel 的 CONFIG_DEBUG_FS 选项，并且挂载了 debugfs 文件系统
 
-```
+```bash
 mount -t debugfs none /sys/kernel/debug
 ```
 

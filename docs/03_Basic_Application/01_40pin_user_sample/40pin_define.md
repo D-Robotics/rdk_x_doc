@@ -25,12 +25,12 @@ import DocScope from '@site/src/components/DocScope';
 
 注意，`srpi-config` 程序需要在**全屏命令行窗口**中运行，方法如下：
 
-```
+```bash
 sudo srpi-config
 ```
 
 
-![image-20220511173307239](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_40pin_user_sample/image/40pin_user_sample/image-20220511173307239.png)
+![image-20220511173307239](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_40pin_user_sample/image/40pin_user_sample/image-20220511173307239.png)
 
 选择 `3 Interface Options` -> `I3 Peripheral bus config` 进到如下总线配置界面
 
@@ -54,7 +54,7 @@ sudo srpi-config
   | spi2 | pwm1 |
   | i2c1 | pwm3 |
 
-`okay`配置对应管脚为专用功能，`disabled` 关闭该管脚的专用功能，可以用作 GPIO ，配置 **重启** 后生效。
+`okay` 配置对应管脚为专用功能，`disabled` 关闭该管脚的专用功能，可以用作 GPIO ，配置 **重启** 后生效。
 
 - 键盘上、下键选择功能项， 回车键开关功能
 - 键盘左、右键选择  Select 和 Exit ，回车键确认
@@ -94,10 +94,10 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=16
 
 开发板 `/app/40pin_samples/` 目录下，预置了多种 40PIN 管脚的功能测试代码，包括 gpio 的输入/输出测试、PWM、I2C、SPI、UART 等测试。所有测试程序均使用 python 语言编写，详细信息可以查阅本章节其他模块。
 
-以`/app/40pin_samples/button_led.py`为例，该程序配置`37`号管脚为输入，配置`31`号管脚配置为输出，并根据`37`号管脚的输入状态来控制`31`号管脚的输出状态。
+以 `/app/40pin_samples/button_led.py` 为例，该程序配置 `37` 号管脚为输入，配置 `31` 号管脚配置为输出，并根据 `37` 号管脚的输入状态来控制 `31` 号管脚的输出状态。
 
 ### 环境准备
-使用杜邦线连接 `37`号管脚到 3.3v or GND，以控制其高低电平。
+使用杜邦线连接 `37` 号管脚到 3.3v or GND，以控制其高低电平。
 
 ### 运行方式
 
@@ -112,7 +112,7 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=16
 
 ## 预期效果
 
-通过控制`37`号管脚的高低电平，可以改变 `31`号管脚的输出电平值。
+通过控制 `37` 号管脚的高低电平，可以改变 `31` 号管脚的输出电平值。
 
 
   ```bash

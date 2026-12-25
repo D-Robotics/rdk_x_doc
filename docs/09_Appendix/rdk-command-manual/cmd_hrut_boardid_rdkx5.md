@@ -9,7 +9,7 @@ sidebar_products: RDK-X5
 
 ## 语法说明
 
-```
+```bash
 hrut_boardid -h
 Usage:
         hrut_boardid: prints current boardid
