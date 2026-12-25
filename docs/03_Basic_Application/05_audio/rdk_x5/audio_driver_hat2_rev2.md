@@ -110,18 +110,43 @@ by-path  controlC0  controlC1  pcmC0D0p  pcmC0D1c  pcmC1D0c  pcmC1D0p  timer
 
 ### 播放操作
 
-- **双通道音频播放（不支持播放 4 通道）**  
-  使用 tinyplay 播放录制好的音频文件：
+- **双通道音频播放**
+  使用 tinyplay 播放录制好的 2 通道音频文件：
 
   ```shell
   tinyplay ./2chn_test.wav -D 0 -d 0
   ```
 
+  ES8156 只有 2 路模拟输出。直接使用 `tinyplay` 播放 4 通道或 8 通道 PCM 时，需要按通道数设置 `-p`（4 通道 16-bit 用 `-p 512`，8 通道 16-bit 用 `-p 256`），否则可能报 `failed to open for pcm 0,0`。8 通道回采流程见“音频回采测试”一节。
+
 ### 音频回采测试
 
-<DocScope versions=">= 3.5.0" products="RDK-X5">
-- **8 通道麦克风录音（含回采）**  
-  该音频板的回采信号映射在录音通道 7 和 8 。需使用 8 通道录音命令（如果使用同一个 I2S ，需要保持通道数、位深、采样率对齐，这款转接板根据拨码开关固定了一路 I2S）, 再进行回采的时候，要保持 palyback 和 capture 的格式对齐：
+<DocScope versions=">= 3.6.0" products="RDK-X5">
+
+3.6.0 及以后版本提供 `/app/cdev_demo/audio_echo_test` 回采示例。示例以 8 通道、16 kHz、16-bit 固定格式完成 5 秒录音、两轮回放和同步采集，并按各通道峰值自动输出 PASS 或 FAIL。ES8156 只有 2 路模拟输出，示例在应用层保持 8 通道数据，播放时通过 `plughw:0,0` 转为 2 通道。
+
+1. 进入示例目录，编译并运行：
+
+   ```shell
+   cd /app/cdev_demo/audio_echo_test
+   make
+   ./audio_echo_test
+   ```
+
+2. 终端输出 `phase 1: speak into mic (5s)` 时，对着 Audio Driver HAT REV2 的麦克风说话或播放测试音 5 秒。示例随后自动执行 Phase 2，无需切换终端。
+
+3. 按输出判定：
+   - 出现 `PASS: PCB loopback ch7/ch8` 或 `PASS: wired loopback ch1-ch4`，且命令退出码为 0，表示示例定义的验证通过。
+   - 需要专门验证板载回采通路时，以 `PASS: PCB loopback ch7/ch8` 为准；`PASS: wired loopback ch1-ch4` 表示扬声器声音被麦克风拾取，不代表 PCB 回采。
+   - 出现 `FAIL` 时，先确认 HAT 声卡为 card 0（用 `cat /proc/asound/cards` 查看）、3 个拨码开关为 OFF、没有其他进程占用声卡，再重新运行示例。
+
+示例说明与输出示例见 [audio_echo_test 示例介绍](../../02_cdev_demo_sample/audio_echo_test.md)。
+
+</DocScope>
+
+<DocScope versions="< 3.6.0" products="RDK-X5">
+- **8 通道麦克风录音（含回采）**
+  该音频板的回采信号映射在录音通道 7 和 8。需使用 8 通道录音命令（如果使用同一个 I2S，需要保持通道数、位深、采样率对齐，这款转接板根据拨码开关固定了一路 I2S），再进行回采的时候，要保持 playback 和 capture 的格式对齐：
 
   我们首先录制一段 16k、8ch、16bit 格式的音频数据，这一段用做回采时候的 playback 数据。
 
@@ -138,12 +163,12 @@ by-path  controlC0  controlC1  pcmC0D0p  pcmC0D1c  pcmC1D0c  pcmC1D0p  timer
 - **在刚才的终端同时启动格式对齐的 8 通道音频播放**
 
   ```shell
-  tinyplay ./8chn_echo_data.wav -D 0 -d 0
+  tinyplay ./8chn_echo_data.wav -D 0 -d 0 -p 256
   ```
-  这个 `8ch_test.wav` 可以是自己制作的格式对齐的正弦波音频文件，这样方便分析。
+  这个 `8chn_echo_data.wav` 可以是自己制作的格式对齐的正弦波音频文件，这样方便分析。
 
 - **分析回采信号**  
-  录制完成后，可使用如 Audacity 等音频分析软件，打开 `8chn_test.wav`，查看第 7 、 8 通道的波形或频谱，验证回采功能是否正常。
+  录制完成后，可使用如 Audacity 等音频分析软件，打开 `8chn_capture.wav`，查看第 7、8 通道的波形或频谱，验证回采功能是否正常。
 
 </DocScope>
 
@@ -151,6 +176,7 @@ by-path  controlC0  controlC1  pcmC0D0p  pcmC0D1c  pcmC1D0c  pcmC1D0p  timer
 
 - 若未检测到声卡，请检查硬件连接和拨码开关设置是否正确。
 - 若录音或播放无声，请确认音频文件格式、通道数与命令参数一致。
-- 若回采通道无信号，请确认已正确使用 8 通道录音命令，如果是使用了同一组 I2S ，请确认数据是否对齐。
+- 若回采通道无信号，请确认已正确使用 8 通道录音命令，如果是使用了同一组 I2S，请确认数据是否对齐。
+- 若 `tinyplay` 播放 8 通道文件时报 `failed to open for pcm 0,0`，3.6.0 及以后版本请使用“音频回采测试”一节的 `audio_echo_test` 示例；3.6.0 以前版本手工播放 8 通道 16-bit 文件需加 `-p 256`（默认 `period_size=1024` 帧为 16384B，超过该 PCM 的 4096B 上限）。
 
 如遇其他问题，可参考 [音频常见问题](../../../08_FAQ/04_multimedia.md#audio-常见问题) 获取更多帮助。
