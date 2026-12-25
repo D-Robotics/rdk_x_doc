@@ -15,8 +15,8 @@
 <script defer="defer" src="https://cloud.umami.is/script.js" data-website-id="b0c771b8-947e-4fa4-8880-606ecab89c36"></script>
 <script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_x_doc/js/umami-events.js" defer="defer"></script><link rel="stylesheet" href="/rdk_x_doc/assets/css/styles.e1cc0745.css">
-<script src="/rdk_x_doc/assets/js/runtime~main.34d39c5a.js" defer="defer"></script>
-<script src="/rdk_x_doc/assets/js/main.c020d977.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/runtime~main.dc9dfc4e.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/main.643ceb0f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -207,8 +207,16 @@ MIPI 摄像头通常通过 I2C 总线与主控芯片通信以进行配置。您�
 <li>
 <p><strong>检查当前源配置</strong></p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">cat /etc/apt/sources.list.d/sunrise.list</span><br></span></code></pre></div></div>
-<p>正确的配置应类似：</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">deb [signed-by=/usr/share/keyrings/sunrise.gpg] http://archive.d-robotics.cc/ubuntu-rdk-s100 jammy main #RDK S100</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># deb [signed-by=/usr/share/keyrings/sunrise.gpg] http://archive.d-robotics.cc/ubuntu-rdk-x5 jammy universe #RDK X5</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># deb [signed-by=/usr/share/keyrings/sunrise.gpg] http://archive.d-robotics.cc/ubuntu-rdk jammy universe #RDK X3</span><br></span></code></pre></div></div>
+<p>正确的配置由「源类型 + 签名选项 + 软件源地址 + Ubuntu 版本代号 + 组件 + 可选注释」组成，字段顺序如下（<code>&lt;...&gt;</code> 为占位符，仅说明格式，<strong>请勿直接复制</strong>）：</p>
+<p><code>deb [signed-by=/usr/share/keyrings/sunrise.gpg] &lt;软件源地址&gt; &lt;Ubuntu 版本代号&gt; &lt;组件&gt; # &lt;产品注释&gt;</code></p>
+<p>判断配置是否正确时，可对照以下规则：</p>
+<ul>
+<li>软件源域名应为 <code>archive.d-robotics.cc</code>（旧域名 <code>archive.sunrisepi.tech</code>、<code>sunrise.horizon.cc</code> 需替换）</li>
+<li>官方软件源目录 <code>http://archive.d-robotics.cc/</code> 中应能看到配置的仓库目录（如 <code>ubuntu-rdk-...</code>）；不在目录列表中的仓库路径当前无法使用</li>
+<li>对应仓库下应有 <code>dists/&lt;版本代号&gt;/</code> 目录及 <code>Release</code> 文件，且版本代号与板端系统版本一致，可用 <code>lsb_release -cs</code> 查看（如 <code>jammy</code>、<code>noble</code>、<code>focal</code>）</li>
+<li>组件应为该仓库 <code>dists/&lt;版本代号&gt;/</code> 下实际存在的组件目录（如 <code>main</code>）</li>
+<li>注释可选，用于标识对应产品，例如 <code># RDK S100</code></li>
+</ul>
 </li>
 <li>
 <p><strong>更新域名配置</strong></p>
@@ -217,9 +225,8 @@ MIPI 摄像头通常通过 I2C 总线与主控芯片通信以进行配置。您�
 </li>
 <li>
 <p><strong>切换测试版到正式版</strong>
-截至 25-7-14 ，RDK S100 的正式版源尚未发布。</p>
-<p>如果使用测试版源（包含 <code>-beta</code> 后缀），需要切换到正式版：</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">sudo sed -i &#x27;s/ubuntu-rdk-s100-beta/ubuntu-rdk-s100/g&#x27; /etc/apt/sources.list.d/sunrise.list</span><br></span></code></pre></div></div>
+正式版源的仓库名可在官方软件源目录（<code>http://archive.d-robotics.cc/</code>）中查看。</p>
+<p>如果当前使用测试 版源（仓库名包含 <code>-beta</code> 后缀），按官方软件源目录中实际存在的仓库名修改 <code>/etc/apt/sources.list.d/sunrise.list</code>；不要直接套用固定仓库名。</p>
 </li>
 <li>
 <p><strong>更新 GPG 密钥</strong></p>
@@ -266,7 +273,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 </li>
 </ol>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q11-如何查看-rdk-x3-的-cpubpu-等硬件单元的运行状态">Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?<a href="#q11-如何查看-rdk-x3-的-cpubpu-等硬件单元的运行状态" class="hash-link" aria-label="Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?的直接链接" title="Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?的直接链接">​</a></h3>
-<p><strong>A:</strong> 可以使用地瓜机器人提供的 <code>hrut_somstatus</code> 工具来查看实时的系统状态，包括 CPU 各个核心的占用率、BPU（AI 计算单元）的使用率、内存使用情况、芯片温度等。
+<p><strong>A:</strong> 可以使用地瓜机器人提 供的 <code>hrut_somstatus</code> 工具来查看实时的系统状态，包括 CPU 各个核心的占用率、BPU（AI 计算单元）的使用率、内存使用情况、芯片温度等。
 在板卡终端执行：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">sudo hrut_somstatus</span><br></span></code></pre></div></div>
 <p>该命令通常会以一定的时间间隔持续刷新显示状态信息。按 Ctrl+C 可以退出。</p>
@@ -277,7 +284,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <p><strong>通过 <code>/etc/rc.local</code> 文件 (传统方式)：</strong>
 编辑该文件 (如果不存在，可能需要手动创建或从模板配置并启用 <code>rc-local.service</code>)，在 <code>exit 0</code> 语句之前加入您要执行的命令。确保脚本具有可执行权限。</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">#!/bin/bash -e</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">#</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># rc.local</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">#</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># This script is executed at the end of each multiuser runlevel.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># Make sure that the script will &quot;exit 0&quot; on success or any other</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># value on error.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">#</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># In order to enable or disable this script just change the execution</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># bits.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">#</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># By default this script does nothing.</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># Example: Start your application in the background</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># /usr/bin/python3 /home/sunrise/my_app.py &amp;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># Insert what you need before this line</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">exit 0</span><br></span></code></pre></div></div>
-<p>参考 ：<a href="/rdk_x_doc/System_configuration/self_start">RDK 文档 - rc.local 自启动</a></p>
+<p>参考：<a href="/rdk_x_doc/System_configuration/self_start">RDK 文档 - rc.local 自启动</a></p>
 </li>
 <li>
 <p><strong>通过 <code>systemd</code> 服务（现代、推荐方式）：</strong>
@@ -294,7 +301,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <li>确保脚本或程序的路径正确，并且具有执行权限。</li>
 <li>处理好依赖项（如网络、特定硬件初始化完成）和环境变量。</li>
 <li>如果应用需要图形界面，确保 <code>DISPLAY</code> 环境变量已正确设置，并且 X Server 已运行。</li>
-<li>建议将应用的输出重定向到日志文件，以便排查自启动失 败的原因。</li>
+<li>建议将应用的输出重定向到日志文件，以便排查自启动失败的原因。</li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q13-开发板的默认登录账户和密码是什么">Q13: 开发板的默认登录账户和密码是什么？<a href="#q13-开发板的默认登录账户和密码是什么" class="hash-link" aria-label="Q13: 开发板的默认登录账户和密码是什么？的直接链接" title="Q13: 开发板的默认登录账户和密码是什么？的直接链接">​</a></h3>
 <p><strong>A:</strong> 开发板通常默认支持以下两种账户：</p>
@@ -346,7 +353,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <li><strong>验证：</strong> 在 PC 的命令行/终端中执行 <code>adb devices</code>。如果一切配置正确，您应该能看到列出的 RDK 设备。</li>
 <li><strong>使用：</strong> 一旦连接成功，您就可以使用 <code>adb shell</code> 访问板卡终端，<code>adb push &lt;本地文件&gt; &lt;板卡路径&gt;</code> 上传文件，<code>adb pull &lt;板卡文件&gt; &lt;本地路径&gt;</code> 下载文件等。</li>
 </ol>
-<p><strong>注意：</strong> 具体的启用步骤可能因 RDK 型号和系统版本而异。请务必查阅对应板卡和系统版本的官方文档中关于 ADB 功能配置的详细说明。有时，官方提 供的 <code>bootloader</code> 更新教程中也可能包含 ADB 的配置或使用前提。
+<p><strong>注意：</strong> 具体的启用步骤可能因 RDK 型号和系统版本而异。请务必查阅对应板卡和系统版本的官方文档中关于 ADB 功能配置的详细说明。有时，官方提供的 <code>bootloader</code> 更新教程中也可能包含 ADB 的配置或使用前提。
 参考 (来自原始文档，可能主要关于 bootloader 更新，但可间接涉及 ADB 环境)：<a href="https://developer.d-robotics.cc/forumDetail/88859074455714818" target="_blank" rel="noopener noreferrer">bootloader 镜像更新</a> (建议查找更专注于 ADB 配置的官方文档或社区帖子)。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q17-开发板和电脑之间的文件传输有哪些常用方式">Q17: 开发板和电脑之间的文件传输有哪些常用方式？<a href="#q17-开发板和电脑之间的文件传输有哪些常用方式" class="hash-link" aria-label="Q17: 开发板和电脑之间的文件传输有哪些常用方式？的直接链接" title="Q17: 开发板和电脑之间的文件传输有哪些常用方式？的直接链接">​</a></h3>
 <p><strong>A:</strong> 有多种方式可以在 RDK 开发板和电脑之间传输文件：</p>
@@ -357,7 +364,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <li><strong>从电脑拷贝文件到开发板：</strong>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"># 拷贝单个文件</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">scp /path/to/local_file sunrise@&lt;开发板IP地址&gt;:/path/on/rdk/</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 拷贝整个文件夹 (使用 -r 选项)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">scp -r /path/to/local_folder sunrise@&lt;开发板IP地址&gt;:/path/on/rdk/</span><br></span></code></pre></div></div>
 </li>
-<li><strong>从开发板拷贝文件到电脑：</strong>
+<li><strong>从开 发板拷贝文件到电脑：</strong>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">scp sunrise@&lt;开发板IP地址&gt;:/path/on/rdk/remote_file /path/to/local_destination/</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">scp -r sunrise@&lt;开发板IP地址&gt;:/path/on/rdk/remote_folder /path/to/local_destination/</span><br></span></code></pre></div></div>
 </li>
 </ul>
@@ -394,7 +401,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <p><strong>Python HTTP 服务器 (临时小文件共享)：</strong>
 如果在开发板的某个目录下有想让电脑下载的文件，可以在该目录下快速启动一个 HTTP 服务器：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"># 在开发板上，进入要共享的目录</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">cd /path/to/share</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">python3 -m http.server 8000</span><br></span></code></pre></div></div>
-<p>然 后在电脑的浏览器中访问 <code>http://&lt;开发板IP地址&gt;:8000</code> 即可看到文件列表并下载。</p>
+<p>然后在电脑的浏览器中访问 <code>http://&lt;开发板IP地址&gt;:8000</code> 即可看到文件列表并下载。</p>
 </li>
 </ol>
 <p>选择哪种方式取决于文件大小、传输频率、网络环境以及个人偏好。对于开发过程中的代码和配置文件同步，SCP/SFTP 或 VS Code 的 Remote-SSH 内置的文件同步功能通常最为便捷。</p>
@@ -410,7 +417,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <li>RDK X5 <strong>3.0.0</strong> 版本的 RDK OS 系统镜像，有线网口默认 IP：<code>192.168.127.10/24</code></li>
 <li>RDK X5 <strong>3.0.0</strong> 版本的 RDK OS 系统镜像，闪连口（USB Device 口），为虚拟 USB 网卡，默认 IP：<code>192.168.128.10/24</code></li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q20-系统执行-apt-upgrade-时桌 面环境黑屏怎么办">Q20: 系统执行 <code>apt upgrade</code> 时桌面环境黑屏怎么办？<a href="#q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办" class="hash-link" aria-label="q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办的直接链接" title="q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办的直接链接">​</a></h3>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办">Q20: 系统 执行 <code>apt upgrade</code> 时桌面环境黑屏怎么办？<a href="#q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办" class="hash-link" aria-label="q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办的直接链接" title="q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办的直接链接">​</a></h3>
 <p><strong>A:</strong> 建议通过串口终端或 SSH 远程登录后，在纯字符界面的终端中执行系统更新命令（如 <code>sudo apt update &amp;&amp; sudo apt upgrade</code>）。直接在图形桌面的终端中更新，有时在升级桌面自身相关的包时可能会导致显示中断或 X Server 重启，从而造成黑屏现象。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q21-我将-x3-板卡的-hdmi-输出接口和电脑的-hdmi-输入输出接口相连为什么电脑没有出现画面">Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？<a href="#q21-我将-x3-板卡的-hdmi-输出接口和电脑的-hdmi-输入输出接口相连为什么电脑没有出现画面" class="hash-link" aria-label="Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？的直接链接" title="Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？的直接链接">​</a></h3>
 <p><strong>A:</strong> RDK X3 板卡的 HDMI 接口是<strong>输出接口</strong>，用于将板卡的图形界面或视频信号输出到显示设备（如 HDMI 显示器、电视机）。
@@ -426,7 +433,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <p><strong>A:</strong> 这取决于您的 RDK 板卡型号和启动方式：</p>
 <ul>
 <li><strong>对于 RDK X3（标准版，通常从 SD 卡启动）和设置为 SD 卡启动模式的 RDK X3 Module：</strong> 在这种情况下，Micro SD 卡是作为操作系统和用户数据的<strong>唯一存储介质</strong>。系统运行时所有文件都存储在 SD 卡上。因此，SD 卡必须<strong>始终插入</strong>板卡才能正常启动和运行。如果拔下 SD 卡，系统自然无法找到引导文件和操作系统，下次将无法启动。</li>
-<li><strong>对于配置为从 eMMC 启动模式的 RDK X3 Module：</strong> 这种板卡板载了 eMMC 存储芯片，操作系统可以烧录并运行在 eMMC 中。在这种  模式下，启动时<strong>不需要</strong>插入 SD 卡（除非您希望从 SD 卡临时引导）。如果 eMMC 中的系统完好，板卡应该能从 eMMC 正常启动。此时插入的 SD 卡可以用作额外的外部存储设备，例如挂载到某个目录下存放数据。如果您拔下了作为外部存储的 SD 卡，并不会影响从 eMMC 启动的系统。</li>
+<li><strong>对于配置为从 eMMC 启动模式的 RDK X3 Module：</strong> 这种板卡板载了 eMMC 存储芯片，操作系统可以烧录并运行在 eMMC 中。在这种模式下，启动时<strong>不需要</strong>插入 SD 卡（除非您希望从 SD 卡临时引导）。如果 eMMC 中的系统完好，板卡应该能从 eMMC 正常启动。此时插入的 SD 卡可以用作额外的外部存储设备，例如挂载到某个目录下存放数据。如果您拔下了作为外部存储的 SD 卡，并不会影响从 eMMC 启动的系统。</li>
 </ul>
 <p>请确认您的板卡型号和当前的启动介质设置。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q23-rdk-os-的-server-版能直接升级为-desktop-版吗">Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？<a href="#q23-rdk-os-的-server-版能直接升级为-desktop-版吗" class="hash-link" aria-label="Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？的直接链接" title="Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？的直接链接">​</a></h3>
@@ -436,7 +443,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <li><strong>官方支持与稳定性：</strong> 官方通常<strong>不提供或不推荐</strong>这种手动升级路径，并且不对通过此方式构建的 Desktop 系统的稳定性和完整性进行保证或测试。手动安装过程复杂，容易遗漏依赖或产生配置冲突。</li>
 <li><strong>推荐做法：</strong> 如果您需要 Desktop 版的完整功能和最佳体验，强烈建议直接下载并烧录官方发布的<strong>Desktop 版本系统镜像</strong>。这是确保系统稳定性和功能完整的最佳途径。</li>
 </ul>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q24-为什么连接-hdmi-显示器后没有画面显示或者显示异常">Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？<a href="#q24-为什么连接-hdmi-显示器后没有画面显示或者显示异常" class="hash-link" aria-label="Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？的直接链接" title="Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？的直接链接">​</a></h3>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q24-  为什么连接-hdmi-显示器后没有画面显示或者显示异常">Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？<a href="#q24-为什么连接-hdmi-显示器后没有画面显示或者显示异常" class="hash-link" aria-label="Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？的直接链接" title="Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？的直接链接">​</a></h3>
 <p><strong>A:</strong> HDMI 显示问题可能由多种原因造成：</p>
 <ol>
 <li><strong>显示器兼容性：</strong>
@@ -475,7 +482,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 </ul>
 </li>
 </ol>
-<p>获取到 EDID 数据（通常是一个二进制文件或十六进制文本）后，可以将其提供给技术支持。
+<p>获取到 EDID 数据（通常是  一个二进制文件或十六进制文本）后，可以将其提供给技术支持。
 具体在地瓜机器人 RDK 平台抓取 EDID 的方法，请参考官方论坛的指导帖子：<a href="https://developer.d-robotics.cc/forumDetail/235046352323895808" target="_blank" rel="noopener noreferrer">如何提供不支持显示器的 EDID 信息</a></p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q26-sd-卡有时不识别或识别不稳定怎么办">Q26: SD 卡有时不识别或识别不稳定怎么办？<a href="#q26-sd-卡有时不识别或识别不稳定怎么办" class="hash-link" aria-label="Q26: SD 卡有时不识别或识别不稳定怎么办？的直接链接" title="Q26: SD 卡有时不识别或识别不稳定怎么办？的直接链接">​</a></h3>
 <p><strong>A:</strong> SD 卡不识别或识别不稳定的问题，可以从以下几个方面排查：</p>
@@ -499,7 +506,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 </li>
 <li><strong>系统镜像或烧录问题：</strong>
 <ul>
-<li>确保系统镜像文件本身没有损坏， 并且烧录过程正确无误。可以尝试重新下载镜像并使用推荐的烧录工具（如 balenaEtcher, Rufus）重新烧录。</li>
+<li>确保系统镜像文件本身没有损坏，并且烧录过程正确无误。可以尝试重新下载镜像并使用推荐的烧录工具（如 balenaEtcher, Rufus）重新烧录。</li>
 </ul>
 </li>
 <li><strong>供电问题：</strong>
@@ -519,7 +526,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <ol>
 <li><strong>串口干扰：</strong> 在板卡上电启动的最初几秒内，如果调试串口接收到了某些非预期的字符或电平信号（例如，键盘误触、串口终端软件自动发送的某些控制字符），可能会中断 U-Boot 的自动引导流程，使其停在命令行。</li>
 <li><strong>引导顺序配置：</strong> U-Boot 内部有引导顺序的配置（如先尝试 SD 卡，再尝试 eMMC 或网络引导）。如果配置被意外更改，或者首选的引导介质上没有有效的系统，也可能停在命令行。</li>
-<li><strong>引导脚本问题：</strong> U-Boot 执行  的引导脚本（boot script）如果存在错误或被中断。</li>
+<li><strong>引导脚本问题：</strong> U-Boot 执行的引导脚本（boot script）如果存在错误或被中断。</li>
 <li><strong>按键中断：</strong> 某些板卡设计中，如果在启动时按下了特定的按键，也可能进入 U-Boot 命令行。</li>
 </ol>
 <p><strong>解决方法：</strong></p>
@@ -533,7 +540,7 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 <p><strong>A:</strong></p>
 <ul>
 <li><strong>旭日 X3 派 (Sunrise X3 Pi)：</strong> 根据官方说明，旭日 X3 派<strong>不可以</strong>通过 40pin GPIO 进行供电。其电源设计可能未包含从 GPIO 获取主电源的路径或保护。</li>
-<li><strong>RDK X3 (标准版/核心板)：</strong> RDK X3（非特指旭日 X3 派）的某些版本<strong>可以</strong>通过 40pin GPIO 中的 5V 引脚进行供电。但即使可以，这通常也不是推荐的主要供电方式，其稳定性和电流承载能力可能不如专用的 Type-C 电源接口。</li>
+<li><strong>RDK X3 (标准版/核心板)：</strong> RDK X3（非特指旭日 X3 派）的某些版本<strong>可以</strong>通过 40pin GPIO 中的 5V 引脚进行供电。但即使可  以，这通常也不是推荐的主要供电方式，其稳定性和电流承载能力可能不如专用的 Type-C 电源接口。</li>
 </ul>
 <p><strong>通用强烈建议：</strong>
 官方始终<strong>只建议使用符合规格的电源适配器通过板卡的 Type-C（或其他专用电源）接口进行供电</strong>。任何通过非推荐方式（如直接从 GPIO 引脚、不适配的电源模块等）供电，都可能存在电流不足、电压不稳、缺乏保护电路等风险，由此造成的硬件损坏或系统不稳定，后果通常需要用户自行承担。</p>
@@ -601,8 +608,8 @@ ROS2 官方软件源 GPG 签名密钥更新，导致本地配置过期。</p>
 </ul>
 </li>
 <li><strong>SSH 连接验证：</strong>
-在排查 VNC 问题前，先确保您可以通过 SSH 正常连接到 RDK X3。如果 SSH 也无法连接，则应首先解决网络或 SSH 服务本  身的问题。</li>
-<li><strong>资源占用：</strong>
+在排查 VNC 问题前，先确保您可以通过 SSH 正常连接到 RDK X3。如果 SSH 也无法连接，则应首先解决网络或 SSH 服务本身的问题。</li>
+<li><strong>资  源占用：</strong>
 RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服务时，CPU 和内存资源消耗较大。如果板卡负载过高，VNC 服务可能会响应缓慢或连接失败。</li>
 </ol>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q31-使用-rdk-x5-的-apppydev_demo02_camera_hdmi_output-和-03_yolov5_camera_hdmi_output-示例时没有画面显示只有一个黑色窗口是什么原因">Q31: 使用 RDK X5 的 <code>/app/pydev_demo/02_camera_hdmi_output</code> 和 <code>03_yolov5_camera_hdmi_output</code> 示例时，没有画面显示，只有一个黑色窗口，是什么原因？<a href="#q31-使用-rdk-x5-的-apppydev_demo02_camera_hdmi_output-和-03_yolov5_camera_hdmi_output-示例时没有画面显示只有一个黑色窗口是什么原因" class="hash-link" aria-label="q31-使用-rdk-x5-的-apppydev_demo02_camera_hdmi_output-和-03_yolov5_camera_hdmi_output-示例时没有画面显示只有一个黑色窗口是什么原因的直接链接" title="q31-使用-rdk-x5-的-apppydev_demo02_camera_hdmi_output-和-03_yolov5_camera_hdmi_output-示例时没有画面显示只有一个黑色窗口是什么原因的直接链接">​</a></h3>
@@ -611,7 +618,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 <li><strong>更新软件包：</strong> 首先，请确保您的 RDK X5 系统上的所有<code>hobot*</code>开头的软件包都已更新到最新版本。在确保地瓜机器人官方 APT 源配置正确后，执行：<!-- -->
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">sudo apt update &amp;&amp; sudo apt upgrade</span><br></span></code></pre></div></div>
 <!-- -->然后重启板卡。</li>
-<li><strong>示例目 的理解：</strong> 这两个示例（尤其是 <code>02_camera_hdmi_output</code>）的核心目的是演示如何将摄像头获取的 NV12 格式图像数据，通过硬件 BT1120 接口直接从 HDMI 物理端口输出。这种方式是硬件直出，<strong>并不是在 XFCE 桌面环境中通过<code>cv2.imshow()</code>等方式渲染一个窗口来显示画面</strong>。因此，您在桌面上看到的那个黑色或灰色窗口，可能只是一个空的占位窗口或者根本不是图像显示窗口。真正的图像是直接输出到连接的 HDMI 显示器上的。</li>
+<li><strong>示例目的理解：</strong> 这两个示例（尤其是 <code>02_camera_hdmi_output</code>）的核心目的是演示如何将摄像头获取的 NV12 格式图像数据，通过硬件 BT1120 接口直接从 HDMI 物理端口输出。这种方式是硬件直出，<strong>并不是在 XFCE 桌面环境中通过<code>cv2.imshow()</code>等方式渲染一个窗口来显示画面</strong>。因此，您在桌面上看到的那个黑色或灰色窗口，可能只是一个空的占位窗口或者根本不是图像显示窗口。真正的图像是直接输出到连接的 HDMI 显示器上的。</li>
 <li><strong>关闭桌面环境 (针对 HDMI 硬件直出)：</strong> 如果您运行的是 Desktop 版本的 RDK X5 系统，并且希望通过这些示例实现 HDMI 硬件直出预览画面的效果，您<strong>必须先关闭 XFCE 图形桌面环境</strong>，否则可能会产生冲突或报错，HDMI 也不会显示预期的图像。执行以下命令关闭桌面：<!-- -->
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">sudo systemctl stop lightdm</span><br></span></code></pre></div></div>
 <!-- -->关闭桌面后，您需要通过 SSH 或串口登录来运行这些示例程序。</li>
@@ -629,7 +636,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 </ol>
 </li>
 </ul>
-<p>简而言之，这些特定示例的预期效果（包括正确的图像朝向和硬件 OSD）需要在关 闭桌面环境后，通过 HDMI 物理端口直接观察。</p>
+<p>简而言之，这些特定示例的预期效果（包括正确的图像朝向和硬件 OSD）需要在关闭桌面环境后，通过 HDMI 物  理端口直接观察。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q33-tf-卡micro-sd-卡接触不良或损坏时可能会在内核日志中看到哪些典型错误信息">Q33: TF 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？<a href="#q33-tf-卡micro-sd-卡接触不良或损坏时可能会在内核日志中看到哪些典型错误信息" class="hash-link" aria-label="Q33: TF 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？的直接链接" title="Q33: TF 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？的直接链接">​</a></h3>
 <p><strong>A:</strong> 如果 Micro SD 卡接触不良、损坏或不兼容，您可能会在系统启动的串口日志或通过<code>dmesg</code>命令查看到的内核日志中观察到类似以下的错误信息，这些信息通常与 MMC (MultiMediaCard) 控制器无法正确初始化或与 SD 卡通信有关：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">mmc0: card never left busy state</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">mmc0: error -110 whilst initialising SD card</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">mmc_rescan_try_freq: send_status error -110</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">Card did not respond to voltage select! : -110</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">mmc0: unrecognised CSD structure version x</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">mmc0: error -22 whilst initialising SD card</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">eMMC or SD Card not detected on mmchost 0  (mmchost X 可能指代不同的MMC控制器)</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">MMC Device X not found</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">no mmc device at slot X</span><br></span></code></pre></div></div>
@@ -663,7 +670,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 <ol>
 <li><strong>连接 HDMI 显示器或 HDMI 欺骗器 (Dummy Plug)：</strong>
 <ul>
-<li>有些嵌入式系统在未检测到物理显示器连接时，可能会限制图形渲染的性能或帧率。尝试连接一个真实的 HDMI 显示器，或者使用一个 HDMI 欺骗器（也叫 HDMI 虚拟显示器、假负载），让系统认为有显示器连接，有时可以改善 VNC 的性能。这与某些 Raspberry Pi 设备上的类似现象相似。</li>
+<li>有些嵌入式系统在未  检测到物理显示器连接时，可能会限制图形渲染的性能或帧率。尝试连接一个真实的 HDMI 显示器，或者使用一个 HDMI 欺骗器（也叫 HDMI 虚拟显示器、假负载），让系统认为有显示器连接，有时可以改善 VNC 的性能。这与某些 Raspberry Pi 设备上的类似现象相似。</li>
 </ul>
 </li>
 <li><strong>使用虚拟显示器软件方案：</strong>
@@ -680,7 +687,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 </li>
 <li><strong>降低桌面分辨率：</strong> 如果可能，在 RDK X5 的桌面环境中（或通过 VNC 连接后）降低屏幕分辨率，可以显著减少需要传输和渲染的数据量。</li>
 <li><strong>关闭不必要的图形应用：</strong> 在 VNC 会话中，关闭 RDK X5 桌面上不必要的、占用图形资源的应用程序。</li>
-<li><strong>检查系统负载：</strong> 使用 <code>top</code> 或 <code>htop</code> 命令检查 RDK X5 的 CPU 和内  存占用情况。如果系统本身负载过高，VNC 性能自然会受影响。</li>
+<li><strong>检查系统负载：</strong> 使用 <code>top</code> 或 <code>htop</code> 命令检查 RDK X5 的 CPU 和内存占用情况。如果系统本身负载过高，VNC 性能自然会受影响。</li>
 </ol>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q36-板卡在高负载运行时感觉温度过高应该如何处理">Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？<a href="#q36-板卡在高负载运行时感觉温度过高应该如何处理" class="hash-link" aria-label="Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？的直接链接" title="Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？的直接链接">​</a></h3>
 <p><strong>A:</strong> 板卡温度过高会影响性能稳定性，甚至可能损坏硬件。处理方法如下：</p>
@@ -704,7 +711,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 <li>考虑是否可以通过算法优化、模型轻量化等方式降低功耗和发热。</li>
 </ul>
 </li>
-<li><strong>检查供电：</strong> 虽然不直接导致发热，但不稳定的供电可能导致芯片工作异常，间接影响温度。</li>
+<li><strong>检查供电：</strong> 虽然不直接导致发热 ，但不稳定的供电可能导致芯片工作异常，间接影响温度。</li>
 </ol>
 <p><strong>重要提示：</strong> “发热量小不代表温度会低”。即使芯片本身设计功耗不高，如果散热不良，热量积聚仍然会导致表面温度快速升高。良好的散热设计是保证嵌入式系统稳定运行的关键。</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q37-如何在-conda-虚拟环境中获取和使用地瓜机器人-rdk-特定的-python-包如-hobotgpio-hobot_dnn-等">Q37: 如何在 Conda 虚拟环境中获取和使用地瓜机器人 RDK 特定的 Python 包（如 <code>hobot.GPIO</code>, <code>hobot_dnn</code> 等）？<a href="#q37-如何在-conda-虚拟环境中获取和使用地瓜机器人-rdk-特定的-python-包如-hobotgpio-hobot_dnn-等" class="hash-link" aria-label="q37-如何在-conda-虚拟环境中获取和使用地瓜机器人-rdk-特定的-python-包如-hobotgpio-hobot_dnn-等的直接链接" title="q37-如何在-conda-虚拟环境中获取和使用地瓜机器人-rdk-特定的-python-包如-hobotgpio-hobot_dnn-等的直接链接">​</a></h3>
@@ -716,7 +723,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 <li>首先，查阅最新的地瓜机器人官方文档、开发者社区或 GitHub 仓库，看官方是否提供了针对 Conda 环境的安装说明，或者是否直接发布了可以在 Conda 环境中通过 <code>pip</code> 安装的 <code>.whl</code> 格式的这些包。这是最理想的情况。</li>
 </ul>
 </li>
-<li><strong>尝试在 Conda 环境  中通过 <code>pip</code> 安装系统路径下的包（如果 <code>.whl</code> 不可用）：</strong>
+<li><strong>尝试在 Conda 环境中通过 <code>pip</code> 安装系 统路径下的包（如果 <code>.whl</code> 不可用）：</strong>
 <ul>
 <li>如果这些包已经安装在 RDK 的系统 Python 环境中（例如在 <code>/usr/lib/python3/dist-packages/</code> 或类似路径下），并且您的 Conda 环境使用的 Python 版本与系统 Python 及这些包编译时所用的 Python 版本兼容，<strong>有时</strong>可以直接在激活 Conda 环境后，尝试用 <code>pip</code> 指向这些包的路径进行安装，但这通常不被推荐，且成功率不高，因为 <code>pip</code> 主要用于从 PyPI 或本地<code>.whl</code>/源码包安装。</li>
 </ul>
@@ -739,7 +746,7 @@ RDK X3（尤其是不带独立 GPU 的型号）在运行图形桌面和 VNC 服�
 </li>
 <li><strong>从源码编译（如果官方提供源码且允许）：</strong>
 <ul>
-<li>如果这些特定包的源码是开放的，并且有针对 ARM 架  构的编译指南，理论上您可以尝试在您的 Conda 环境中从源码编译和安装这些包。但这通常需要较高的技术能力和时间投入。</li>
+<li>如果这些特定包的源码是开放的，并且有针对 ARM 架构的编译指南，理论上您可  以尝试在您的 Conda 环境中从源码编译和安装这些包。但这通常需要较高的技术能力和时间投入。</li>
 </ul>
 </li>
 </ol>
@@ -779,7 +786,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <ul>
 <li>上述步骤是一个通用流程，具体命令和细节可能因您的 Linux 发行版、内核版本以及 Secure Boot 的配置状态而有所不同。</li>
 <li><strong>请务必参考您所使用的 Linux 发行版和内核版本的官方文档中关于“内核模块签名 (Kernel Module Signing)”的详细指南。</strong></li>
-<li>地瓜机器人官方 RDK 文档中关于“Linux 开发”或“驱动开发”的章节，也可能包含针对 RDK 平台的具体模块签名指导：<a href="/rdk_x_doc/Advanced_development/linux_development/kernel_headers">内核头文件与模块编译</a> (请查找此文档中关于模块签名的具体章节)。</li>
+<li>地瓜机器人官方 RDK 文档中关于“Linux 开发”或“驱动开发”的章节，也可能包含针对 RDK 平台的具体模块签名指导：<a href="/rdk_x_doc/Advanced_development/linux_development/kernel_headers">内核头文 件与模块编译</a> (请查找此文档中关于模块签名的具体章节)。</li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="q39-如何升级-rdk-x5-的-miniboot">Q39: 如何升级 RDK X5 的 MiniBoot？<a href="#q39-如何升级-rdk-x5-的-miniboot" class="hash-link" aria-label="Q39: 如何升级 RDK X5 的 MiniBoot？的直接链接" title="Q39: 如何升级 RDK X5 的 MiniBoot？的直接链接">​</a></h3>
 <p><strong>A:</strong> 在 RDK X5 上，可以通过 <code>srpi-config</code> 工具来方便地升级 MiniBoot（U-Boot 的早期引导加载程序部分，负责更底层的硬件初始化和引导）。</p>
@@ -799,7 +806,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <li><strong>按照提示进行操作：</strong>
 工具会引导您完成升级过程。这通常需要 RDK X5 能够连接到互联网，以便下载最新的 MiniBoot 固件包。</li>
 <li><strong>完成并重启：</strong>
-升级完成后，按照提示退出 <code>srpi-config</code> 并重启 RDK X5 使 新的 MiniBoot 生效。</li>
+升级完成后，按照提示退出 <code>srpi-config</code> 并重启 RDK X5 使新的 MiniBoot 生效。</li>
 </ol>
 <p><strong>验证升级：</strong>
 您可以在 RDK X5 重启后的串口启动日志中，查看 U-Boot 的版本信息。更新后的 MiniBoot 通常会显示更新的编译日期和版本号。
@@ -811,7 +818,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <ol>
 <li>
 <p><strong>增加 Swap 交换空间：</strong>
-当物理内存(RAM)不足时，系统可以使用硬盘上的一部分空间作为虚拟内存（Swap）。这可以缓解 OOM 问题，但性能会比物理内存慢很多。</p>
+当物理内存(RAM)不足时，系统可以使用硬盘上的一部分空间作为虚拟内存（Swap）。这可以缓解 OOM 问题，但性能会比物理内 存慢很多。</p>
 <ul>
 <li><strong>创建并启用 Swap 文件（示例为创建 4GB Swap，大小可根据需求调整）：</strong>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"># 1. 创建一个指定大小的空文件</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">sudo fallocate -l 4G /swapfile</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 2. 设置文件权限</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">sudo chmod 600 /swapfile</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 3. 将该文件设置为Swap区域</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">sudo mkswap /swapfile</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 4. 启用Swap文件</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">sudo swapon /swapfile</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"># 5. (可选) 验证Swap是否已激活</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">swapon --show</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">free -h</span><br></span></code></pre></div></div>
@@ -830,7 +837,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <ul>
 <li><strong><code>make</code> 命令：</strong> 使用 <code>-j</code> 参数指定并行任务数。例如，单线程编译：<!-- -->
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">make -j1</span><br></span></code></pre></div></div>
-<!-- -->可以尝试 <code>-j2</code>, <code>-jN</code> (N 为 CPU 核心数的一半或更少)。</li>
+<!-- -->可以尝试 <code>-j2</code>, <code>-jN</code> (N 为 CPU 核心数的一半或 更少)。</li>
 <li><strong><code>colcon build</code> (ROS2)：</strong>
 <ul>
 <li>限制并行包编译数量：<!-- -->
@@ -870,14 +877,14 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 </li>
 </ol>
 <p>选择哪种方法或组合取决于具体的错误信息、可用资源以及对编译时间的要求。增加 Swap 通常是比较通用的缓解方法。</p>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q41-rdk-相关问题进行预排查的通用建议有哪些">Q41: RDK 相关问题进行预排查的通用建议有哪些？<a href="#q41-rdk-相关问题进行预排查的通用建议有哪些" class="hash-link" aria-label="Q41: RDK 相关问题进行预排查的通用建议有哪些？的直接链接" title="Q41: RDK 相关问题进行预排查的通用建议有哪些？的直接链接">​</a></h3>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="q41-rdk-相关问题进  行预排查的通用建议有哪些">Q41: RDK 相关问题进行预排查的通用建议有哪些？<a href="#q41-rdk-相关问题进行预排查的通用建议有哪些" class="hash-link" aria-label="Q41: RDK 相关问题进行预排查的通用建议有哪些？的直接链接" title="Q41: RDK 相关问题进行预排查的通用建议有哪些？的直接链接">​</a></h3>
 <p><strong>A:</strong> 在遇到 RDK 相关问题并寻求帮助前，建议进行以下预排查：</p>
 <ol>
 <li><strong>查阅最新官方手册：</strong> 确保您参考的是官方最新版本的用户手册、开发文档和发行说明。官方文档通常会包含最新的信息和已知问题的解决方案。您可以从地瓜机器人开发者社区获取最新文档：<a href="https://developer.d-robotics.cc/information" target="_blank" rel="noopener noreferrer">RDK 资料中心</a></li>
 <li><strong>更新系统及相关软件包：</strong> 许多问题可能在较新的软件版本中得到修复。请确保您的 RDK 板卡上的操作系统以及所有<code>hobot-*</code>、<code>tros-*</code>等关键软件包都已更新到最新稳定版本。通常可以通过以下命令进行更新：<!-- -->
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">sudo apt update &amp;&amp; sudo apt upgrade</span><br></span></code></pre></div></div>
 <!-- -->在提问时，请一并提供通过 <code>rdkos_info</code>、<code>apt list --installed | grep hobot</code> 等命令获取的当前系统和软件包版本信息。</li>
-<li><strong>仔细检查硬件连接：</strong> 确保所有硬件连接都牢固可靠，包括电源线、SD 卡、调试串口线、 摄像头排线、网络线以及其他外设连接。接触不良是许多问题的根源。</li>
+<li><strong>仔细检查硬件连接：</strong> 确保所有硬件连接都牢固可靠，包括电源线、SD 卡、调试串口线、摄像头排线、网络线以及其他外设连接。接触不良是许多问题的根源。</li>
 <li><strong>提供完整的问题复现信息：</strong> 当您向社区或技术支持提问时，请尽可能提供以下信息：<!-- -->
 <ul>
 <li><strong>清晰的问题描述：</strong> 遇到了什么问题？期望的结果是什么？实际观察到的现象是什么？</li>
@@ -896,7 +903,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <li><strong>Docker 镜像（例如用于算法工具链、交叉编译环境）：</strong>
 <ul>
 <li><strong>官方来源：</strong> Docker 镜像通常首发于 Docker Hub。地瓜机器人官方也可能在自己的服务器或特定的开发者社区资源帖中提供部分关键镜像的下载链接或拉取方式。</li>
-<li><strong>网络问题：</strong> 如果从 Docker Hub 拉取速度慢或失败，可能是由于网络限制或国际带宽问题。可以尝试配置 Docker 使用国内的镜像加速器服务（如阿里云、DaoCloud、网易蜂巢等都提供此类服务）。</li>
+<li><strong>网络问题：</strong> 如果从 Docker Hub 拉取速度慢或失败，可能是由于网络限制或国际带宽问题。可以尝试配置 Docker 使用国内的镜像加速 器服务（如阿里云、DaoCloud、网易蜂巢等都提供此类服务）。</li>
 <li><strong>社区资源：</strong> 关注地瓜机器人开发者社区的公告或资源下载区，有时会提供针对国内用户的镜像获取方案。例如，此帖曾提供过相关资源：<a href="https://developer.d-robotics.cc/forumDetail/136488103547258769" target="_blank" rel="noopener noreferrer">地瓜机器人开发者社区论坛相关帖子</a> (请确认链接及内容的最新有效性)。</li>
 </ul>
 </li>
@@ -918,7 +925,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <li><strong>使用下载工具：</strong> 对于较大的文件，建议使用支持断点续传的下载工具。</li>
 <li><strong>检查网络环境：</strong> 如果您在公司或机构网络下，确认是否有防火墙、代理服务器或网络策略限制了大文件的下载或访问特定域名。</li>
 <li><strong>错峰下载：</strong> 尝试在网络负载较低的时段进行下载。</li>
-<li><strong>官方渠道优先：</strong> 始终优先从地瓜机器人官方开发者社区、官方文档中提供的链接或官方 GitHub 仓库获取各类开发资源，以确保文件的正确性、完整性和安全性。</li>
+<li><strong>官方渠道优先：</strong> 始终优先从地瓜机器人官方开发者社区、官方文档中  提供的链接或官方 GitHub 仓库获取各类开发资源，以确保文件的正确性、完整性和安全性。</li>
 </ul>
 </li>
 </ol>
@@ -930,7 +937,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <ul>
 <li><strong>获取交叉编译工具链：</strong> 地瓜机器人官方会为每个 RDK 系列（如 X3、X5 等）提供相应的交叉编译工具链（例如，包含<code>aarch64-linux-gnu-gcc</code>, <code>aarch64-linux-gnu-g++</code>等工具）。这个工具链可能作为 SDK 的一部分提供，或者需要从开发者社区单独下载。</li>
 <li><strong>安装与配置工具链：</strong> 按照官方文档的指引，将下载的工具链压缩包解压到您开发主机上的一个合适路径（例如 <code>/opt/toolchains/</code>）。然后，需要将工具链的 <code>bin</code> 目录（包含编译器等可执行文件）添加到您开发主机的 <code>PATH</code> 环境变量中，这样系统才能找到这些交叉编译命令。</li>
-<li><strong>准备 Sysroot：</strong> 交叉编译不仅需要编译器，还需要目标板卡系统环  境中的库文件（如 glibc, libstdc++, 以及其他依赖库）和头文件。这部分内容集合称为 Sysroot。Sysroot 可以从官方提供的 RDK SDK 中提取，或者从一个已经烧录好系统的 RDK 板卡的根文件系统中复制得到。在编译时，需要通过编译器的 <code>--sysroot=&lt;path_to_sysroot&gt;</code> 参数来指定 Sysroot 的路径。</li>
+<li><strong>准备 Sysroot：</strong> 交叉编译不仅需要编译器，还需要目标板卡系统环境中的库文件（如 glibc, libstdc++, 以及其他依赖库）和头文件。这部分内容集合称为 Sysroot。Sysroot 可以从官方提供的 RDK SDK 中提取，或者从一个已经烧录好系统的 RDK 板卡的根文件系统中复制得到。在编译时，需要通过编译器的 <code>--sysroot=&lt;path_to_sysroot&gt;</code> 参数来指定 Sysroot 的路径。</li>
 <li><strong>使用 CMake 进行交叉编译：</strong> 如果您的项目使用 CMake 作为构建系统，推荐创建一个 CMake 工具链配置文件（toolchain file，例如 <code>aarch64-rdk.cmake</code>）。在这个文件中，您需要指定：<!-- -->
 <ul>
 <li>目标系统名称 (<code>CMAKE_SYSTEM_NAME</code> 通常设为 <code>Linux</code>)。</li>
@@ -949,7 +956,7 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <ul>
 <li><strong>使用官方提供的 Docker 交叉编译环境（强烈推荐）：</strong> 这是为 TROS 功能包进行交叉编译<strong>最推荐且最便捷</strong>的方式。地瓜机器人官方通常会提供预配置好的 Docker 镜像，这些镜像中已经集成了：<!-- -->
 <ul>
-<li>特定 TROS 版本（如 Foxy, Humble）所 需的交叉编译工具链。</li>
+<li>特定 TROS 版本（如 Foxy, Humble）所需的交叉编译工具链。</li>
 <li>Ament/Colcon 等 ROS 构建工具。</li>
 <li>目标板卡 TROS 环境对应的所有基础 ROS 库和依赖项的交叉编译版本。</li>
 <li><strong>操作流程：</strong>
@@ -969,8 +976,8 @@ Linux 内核源码树中通常包含一个签名脚本 <code>scripts/sign-file</
 <p><strong>通用交叉编译建议：</strong></p>
 <ul>
 <li><strong>仔细阅读官方文档：</strong> 针对您使用的 RDK 型号和目标系统版本，务必以官方最新发布的开发文档、SDK 说明和移植指南为准。</li>
-<li><strong>保持环境一致性：</strong> 交叉编译环境中所使用的库（尤其是系统库和核心依赖库）的版本，应尽可能  与目标 RDK 板卡上实际运行的库版本保持一致或兼容，以避免运行时出现链接错误或行为不一致的问题。</li>
+<li><strong>保持环境一致性：</strong> 交叉编译环境中所使用的库（尤其是系统库和核心依赖库）的版本，应尽可能与目标 RDK 板卡上实际运行的库版本保持一致或兼容，以避免运行时出现链接错误或行为不一致的问题。</li>
 <li><strong>Sysroot 的正确配置至关重要：</strong> 无论是编译普通 Linux 程序还是 ROS 包，正确配置和使用 Sysroot 是交叉编译成功的关键环节。</li>
-</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-24T05:05:33.000Z" itemprop="dateModified">2026年12月24日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/FAQ"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">8 常见问题</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/FAQ/interface"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">8.2 接口、外设与驱动</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#q1-什么是-d-robotics-rdk-套件" class="table-of-contents__link toc-highlight">Q1: 什么是 D-Robotics RDK 套件？</a></li><li><a href="#q2-如何查看-rdk-板卡的系统版本号" class="table-of-contents__link toc-highlight">Q2: 如何查看 RDK 板卡的系统版本号？</a></li><li><a href="#q3-不同-rdk-os-系统版本和硬件平台之间有什么对应关系" class="table-of-contents__link toc-highlight">Q3: 不同 RDK OS 系统版本和硬件平台之间有什么对应关系？</a></li><li><a href="#q4-摄像头插拔有什么注意事项" class="table-of-contents__link toc-highlight">Q4: 摄像头插拔有什么注意事项？</a></li><li><a href="#q5-rdk-x3-的调试串口线如何正确连接" class="table-of-contents__link toc-highlight">Q5: RDK X3 的调试串口线如何正确连接?</a></li><li><a href="#q6-f37-和-gc4663-mipi-摄像头如何连接到-rdk-x3-连接后如何验证" class="table-of-contents__link toc-highlight">Q6: F37 和 GC4663 MIPI 摄像头如何连接到 RDK X3? 连接后如何验证？</a></li><li><a href="#q7-开发板启动异常上电后无任何显示或反复重启可能是什么原因如何排查" class="table-of-contents__link toc-highlight">Q7: 开发板启动异常、上电后无任何显示或反复重启，可能是什么原因？如何排查？</a></li><li><a href="#q8-rdk-x3-对供电有什么具体要求" class="table-of-contents__link toc-highlight">Q8: RDK X3 对供电有什么具体要求？</a></li><li><a href="#q9-rdk-x3-是否有推荐的-sd-卡品牌或规格" class="table-of-contents__link toc-highlight">Q9: RDK X3 是否有推荐的 SD 卡品牌或规格？</a></li><li><a href="#q10-apt-update-命令执行失败或报错如何处理" class="table-of-contents__link toc-highlight">Q10: <code>apt update</code> 命令执行失败或报错如何处理？</a><ul><li><a href="#常见报错类型" class="table-of-contents__link toc-highlight">常见报错类型</a></li><li><a href="#问题排查与解决" class="table-of-contents__link toc-highlight">问题排查与解决</a><ul><li><a href="#1-软件源域名变更或-gpg-密钥问题" class="table-of-contents__link toc-highlight">1. 软件源域名变更或 GPG 密钥问题</a></li><li><a href="#2-apt-锁文件被占用" class="table-of-contents__link toc-highlight">2. APT 锁文件被占用</a></li><li><a href="#3-ros2-gpg-密钥问题" class="table-of-contents__link toc-highlight">3. ROS2 GPG 密钥问题</a></li></ul></li></ul></li><li><a href="#q11-如何查看-rdk-x3-的-cpubpu-等硬件单元的运行状态" class="table-of-contents__link toc-highlight">Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?</a></li><li><a href="#q12-如何为-rdk- 应用设置开机自启动" class="table-of-contents__link toc-highlight">Q12: 如何为 RDK 应用设置开机自启动?</a></li><li><a href="#q13-开发板的默认登录账户和密码是什么" class="table-of-contents__link toc-highlight">Q13: 开发板的默认登录账户和密码是什么？</a></li><li><a href="#q14-如何在-rdk-板卡上挂载-ntfs-文件系统的-u-盘或硬盘并支持读写" class="table-of-contents__link toc-highlight">Q14: 如何在 RDK 板卡上挂载 NTFS 文件系统的 U 盘或硬盘并支持读写？</a></li><li><a href="#q15-rdk-开发板是否支持本地安装-vs-code如何在-pc-上使用-vs-code-远程连接开发板" class="table-of-contents__link toc-highlight">Q15: RDK 开发板是否支持本地安装 VS Code？如何在 PC 上使用 VS Code 远程连接开发板？</a></li><li><a href="#q16-rdk-开发板如何启用和使用-adb-android-debug-bridge-调试功能" class="table-of-contents__link toc-highlight">Q16: RDK 开发板如何启用和使用 ADB (Android Debug Bridge) 调试功能？</a></li><li><a href="#q17-开发板和电脑之间的文件传输有哪些常用方式" class="table-of-contents__link toc-highlight">Q17: 开发板和电脑之间的文件传输有哪些常用方式？</a></li><li><a href="#q18-rdk-x3-不同系统版本的有线网口的-ip-是什么" class="table-of-contents__link toc-highlight">Q18: RDK X3 不同系统版本的有线网口的 IP 是什么？</a></li><li><a href="#q19-rdk-x5-不同系统版本的网口的-ip-是什么" class="table-of-contents__link toc-highlight">Q19: RDK X5 不同系统版本的网口的 IP 是什么？</a></li><li><a href="#q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办" class="table-of-contents__link toc-highlight">Q20: 系统执行 <code>apt upgrade</code> 时桌面环境黑屏怎么办？</a></li><li><a href="#q21-我将-x3-板卡的-hdmi-输出接口和电脑的-hdmi-输入输出接口相连为什么电脑没有出现画面" class="table-of-contents__link toc-highlight">Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？</a></li><li><a href="#q22-为什么-sd-卡插上去能启动但是拔下来后下次就启动不了了" class="table-of-contents__link toc-highlight">Q22: 为什么 SD 卡插上去能启动，但是拔下来后下次就启动不了了？</a></li><li><a href="#q23-rdk-os-的-server-版能直接升级为-desktop-版吗" class="table-of-contents__link toc-highlight">Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？</a></li><li><a href="#q24-为什么连接-hdmi-显示器后没有画面显示或者显示异常" class="table-of-contents__link toc-highlight">Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？</a></li><li><a href="#q25-连接的-hdmi-显示器不被支持如何抓取-edid-信息以供技术支持分析" class="table-of-contents__link toc-highlight">Q25: 连接的 HDMI 显示器不被支持，如何抓取 EDID 信息以供技术支持分析？</a></li><li><a href="#q26-sd-卡有时不识别或识别不稳定怎么办" class="table-of-contents__link toc-highlight">Q26: SD 卡有时不识别或识别不稳定怎么办？</a></li><li><a href="#q27-系统启动的时候卡在-hobot-u-boot-命令行界面怎么办" class="table-of-contents__link toc-highlight">Q27: 系统启动的时候卡在 <code>hobot&gt;</code> U-Boot 命令行界面怎么办？</a></li><li><a href="#q28-旭日-x3-派如何从-40pin-gpio-给板卡供电rdk-x3-呢" class="table-of-contents__link toc-highlight">Q28: 旭日 X3 派如何从 40pin GPIO 给板卡供电？RDK X3 呢？</a></li><li><a href="#q29-镜像烧录失败的常见原因有哪些" class="table-of-contents__link toc-highlight">Q29: 镜像烧录失败的常见原因有哪些？</a></li><li><a href="#q30-连接不上-rdk-x3-的-vnc-远程桌面怎么办" class="table-of-contents__link toc-highlight">Q30: 连接不上 RDK X3 的 VNC 远程桌面怎么办？</a></li><li><a href="#q31-使用-rdk-x5-的-apppydev_demo02_camera_hdmi_output-和-03_yolov5_camera_hdmi_output-示例时没有画面显示只有一个黑色窗口是什么原因" class="table-of-contents__link toc-highlight">Q31: 使用 RDK X5 的 <code>/app/pydev_demo/02_camera_hdmi_output</code> 和 <code>03_yolov5_camera_hdmi_output</code> 示例时，没有画面显示，只有一个黑色窗口，是什么原因？</a></li><li><a href="#q32-运行-rdk-x5-的-apppydev_demo02_camera_hdmi_output-或-03_yolov5_camera_hdmi_output-示例时hdmi-输出的图像是倒向的或者不显示-yolov5-的检测框是什么情况" class="table-of-contents__link toc-highlight">Q32: 运行 RDK X5 的 <code>/app/pydev_demo/02_camera_hdmi_output</code> 或 <code>03_yolov5_camera_hdmi_output</code> 示例时，HDMI 输出的图像是倒向的，或者不显示 YOLOv5 的检测框，是什么情况？</a></li><li><a href="#q33-tf-卡micro-sd-卡接触不良或损坏时可能会在内核日志中看到哪些典型错误信息" class="table-of-contents__link toc-highlight">Q33: TF 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？</a></li><li><a href="#q34-rdk-x5-是否支持实时-linux-内核rt-linux如何获取和使用" class="table-of-contents__link toc-highlight">Q34: RDK X5 是否支持实时 Linux 内核（RT-Linux）？如何获取和使用？</a></li><li><a href="#q35-rdk-x5-使用-vnc-远程桌面时感觉显示卡顿有什么优化或解决方法" class="table-of-contents__link toc-highlight">Q35: RDK X5 使用 VNC 远程桌面时感觉显示卡顿，有什么优化或解决方法？</a></li><li><a href="#q36-板卡在高负载运行时感觉温度过高应该如何处理" class="table-of-contents__link toc-highlight">Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？</a></li><li><a href="#q37-如何在-conda-虚拟环境中获取和使用地瓜机器人-rdk-特定的-python-包如-hobotgpio-hobot_dnn-等" class="table-of-contents__link toc-highlight">Q37: 如何在 Conda 虚拟环境中获取和使用地瓜机 器人 RDK 特定的 Python 包（如 <code>hobot.GPIO</code>, <code>hobot_dnn</code> 等）？</a></li><li><a href="#q38-编译自己开发的-linux-内核模块ko文件后加载时遇到驱动签名报错或required-key-not-available等问题怎么办" class="table-of-contents__link toc-highlight">Q38: 编译自己开发的 Linux 内核模块（<code>.ko</code>文件）后，加载时遇到“驱动签名报错”或“Required key not available”等问题怎么办？</a></li><li><a href="#q39-如何升级-rdk-x5-的-miniboot" class="table-of-contents__link toc-highlight">Q39: 如何升级 RDK X5 的 MiniBoot？</a></li><li><a href="#q40-在编译大型项目如使用-gccmakecmakecolcon-构建-ros2-工作空间或运行内存消耗较大的工具如hb_mapper模型转换时遇到内存不足的错误怎么办" class="table-of-contents__link toc-highlight">Q40: 在编译大型项目（如使用 gcc/make/cmake/colcon 构建 ROS2 工作空间）或运行内存消耗较大的工具（如<code>hb_mapper</code>模型转换）时，遇到内存不足的错误怎么办？</a></li><li><a href="#q41-rdk-相关问题进行预排查的通用建议有哪些" class="table-of-contents__link toc-highlight">Q41: RDK 相关问题进行预排查的通用建议有哪些？</a></li><li><a href="#q42-docker-镜像oe-包或嵌入式开发-samples-包下载失败或速度慢怎么办" class="table-of-contents__link toc-highlight">Q42: Docker 镜像、OE 包或嵌入式开发 Samples 包下载失败或速度慢怎么办？</a></li><li><a href="#q43-为-rdk-进行交叉编译的环境应该如何配置" class="table-of-contents__link toc-highlight">Q43: 为 RDK 进行交叉编译的环境应该如何配置？</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
+</ul></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-24T10:03:27.000Z" itemprop="dateModified">2026年12月24日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/FAQ"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">8 常见问题</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/FAQ/interface"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">8.2 接口、外设与驱动</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#q1-什么是-d-robotics-rdk-套件" class="table-of-contents__link toc-highlight">Q1: 什么是 D-Robotics RDK 套件？</a></li><li><a href="#q2-如何查看-rdk-板卡的系统版本号" class="table-of-contents__link toc-highlight">Q2: 如何查看 RDK 板卡的系统版本号？</a></li><li><a href="#q3-不同-rdk-os-系统版本和硬件平台之间有什么对应关系" class="table-of-contents__link toc-highlight">Q3: 不同 RDK OS 系统版本和硬件平台之间有什么对应关系？</a></li><li><a href="#q4-摄像头插拔有什么注意事项" class="table-of-contents__link toc-highlight">Q4: 摄像头插拔有什么注意事项？</a></li><li><a href="#q5-rdk-x3-的调试串口线如何正确 连接" class="table-of-contents__link toc-highlight">Q5: RDK X3 的调试串口线如何正确连接?</a></li><li><a href="#q6-f37-和-gc4663-mipi-摄像头如何连接到-rdk-x3-连接后如何验证" class="table-of-contents__link toc-highlight">Q6: F37 和 GC4663 MIPI 摄像头如何连接到 RDK X3? 连接后如何验证？</a></li><li><a href="#q7-开发板启动异常上电后无任何显示或反复重启可能是什么原因如何排查" class="table-of-contents__link toc-highlight">Q7: 开发板启动异常、上电后无任何显示或反复重启，可能是什么原因？如何排查？</a></li><li><a href="#q8-rdk-x3-对供电有什么具体要求" class="table-of-contents__link toc-highlight">Q8: RDK X3 对供电有什么具体要求？</a></li><li><a href="#q9-rdk-x3-是否有推荐的-sd-卡品牌或规格" class="table-of-contents__link toc-highlight">Q9: RDK X3 是否有推荐的 SD 卡品牌或规格？</a></li><li><a href="#q10-apt-update-命令执行失败或报错如何处理" class="table-of-contents__link toc-highlight">Q10: <code>apt update</code> 命令执行失败或报错如何处理？</a><ul><li><a href="#常见报错类型" class="table-of-contents__link toc-highlight">常见报错类型</a></li><li><a href="#问题排查与解决" class="table-of-contents__link toc-highlight">问题排查与解决</a><ul><li><a href="#1-软件源域名变更或-gpg-密钥问题" class="table-of-contents__link toc-highlight">1. 软件源域名变更或 GPG 密钥问题</a></li><li><a href="#2-apt-锁文件被占用" class="table-of-contents__link toc-highlight">2. APT 锁文件被占用</a></li><li><a href="#3-ros2-gpg-密钥问题" class="table-of-contents__link toc-highlight">3. ROS2 GPG 密钥问题</a></li></ul></li></ul></li><li><a href="#q11-如何查看-rdk-x3-的-cpubpu-等硬件单元的运行状态" class="table-of-contents__link toc-highlight">Q11: 如何查看 RDK X3 的 CPU、BPU 等硬件单元的运行状态?</a></li><li><a href="#q12-如何为-rdk-应用设置开机自启动" class="table-of-contents__link toc-highlight">Q12: 如何为 RDK 应用设置开机自启动?</a></li><li><a href="#q13-开发板的默认登录账户和密码是什么" class="table-of-contents__link toc-highlight">Q13: 开发板的默认登录账户和密码是什么？</a></li><li><a href="#q14-如何在-rdk-板卡上挂载-ntfs-文件系统的-u-盘或硬盘并支持读写" class="table-of-contents__link toc-highlight">Q14: 如何在 RDK 板卡上挂载 NTFS 文件系统的 U 盘或硬盘并支持读写？</a></li><li><a href="#q15-rdk-开发板是否支持本地安装-vs-code如何在-pc-上使用-vs-code-远程连接开发板" class="table-of-contents__link toc-highlight">Q15: RDK 开发板是否支持本地安装 VS Code？如何在 PC 上使用 VS Code 远程连接开发板？</a></li><li><a href="#q16-rdk-开发板如何启用和使用-adb-android-debug-bridge-调试功能" class="table-of-contents__link toc-highlight">Q16: RDK 开发板如何启用和使用 ADB (Android Debug Bridge) 调试功能？</a></li><li><a href="#q17-开发板和电脑之间的文件传输有哪些常用方式" class="table-of-contents__link toc-highlight">Q17: 开发板和电脑之间的文件传输有哪些常用方式？</a></li><li><a href="#q18-rdk-x3-不同系统版本的有线网口的-ip-是什么" class="table-of-contents__link toc-highlight">Q18: RDK X3 不同系统版本的有线网口的 IP 是什么？</a></li><li><a href="#q19-rdk-x5-不同系统版本的网口的-ip-是什么" class="table-of-contents__link toc-highlight">Q19: RDK X5 不同系统版本的网口的 IP 是什么？</a></li><li><a href="#q20-系统执行-apt-upgrade-时桌面环境黑屏怎么办" class="table-of-contents__link toc-highlight">Q20: 系统执行 <code>apt upgrade</code> 时桌面环境黑屏怎么办？</a></li><li><a href="#q21-我将-x3-板卡的-hdmi-输出接口和电脑的-hdmi-输入输出接口相连为什么电脑没有出现画面" class="table-of-contents__link toc-highlight">Q21: 我将 X3 板卡的 HDMI 输出接口和电脑的 HDMI 输入/输出接口相连，为什么电脑没有出现画面？</a></li><li><a href="#q22-为什么-sd-卡插上去能启动但是拔下来后下次就启动不了了" class="table-of-contents__link toc-highlight">Q22: 为什么 SD 卡插上去能启动，但是拔下来后下次就启动不了了？</a></li><li><a href="#q23-rdk-os-的-server-版能直接升级为-desktop-版吗" class="table-of-contents__link toc-highlight">Q23: RDK OS 的 Server 版能直接升级为 Desktop 版吗？</a></li><li><a href="#q24-为什么连接-hdmi-显示器后没有画面显示或者显示异常" class="table-of-contents__link toc-highlight">Q24: 为什么连接 HDMI 显示器后没有画面显示，或者显示异常？</a></li><li><a href="#q25-连接的-hdmi-显示器不被支持如何抓取-edid-信息以供技术支持分析" class="table-of-contents__link toc-highlight">Q25: 连接的 HDMI 显示器不被支持，如何抓取 EDID 信息以供技术支持分析？</a></li><li><a href="#q26-sd-卡有时不识别或识别不稳定怎么办" class="table-of-contents__link toc-highlight">Q26: SD 卡有时不识别或识别不稳定怎么办？</a></li><li><a href="#q27-系统启动的时候卡在-hobot-u-boot-命令行界面怎么办" class="table-of-contents__link toc-highlight">Q27: 系统启动的时候卡在 <code>hobot&gt;</code> U-Boot 命令行界面怎么办？</a></li><li><a href="#q28-旭日-x3-派如何从-40pin-gpio-给板卡供电rdk-x3-呢" class="table-of-contents__link toc-highlight">Q28: 旭日 X3 派如何从 40pin GPIO 给板卡供电？RDK X3 呢？</a></li><li><a href="#q29-镜像烧录失败的常见原因有哪些" class="table-of-contents__link toc-highlight">Q29: 镜像烧录失败的常见原因有哪些？</a></li><li><a href="#q30-连接不上-rdk-x3-的-vnc-远程桌面怎么办" class="table-of-contents__link toc-highlight">Q30: 连接不上 RDK X3 的 VNC 远程桌面怎么办？</a></li><li><a href="#q31-使用-rdk-x5-的-apppydev_demo02_camera_hdmi_output-和-03_yolov5_camera_hdmi_output-示例时没有画面显示只有一个黑色窗口是什么原因" class="table-of-contents__link toc-highlight">Q31: 使用 RDK X5 的 <code>/app/pydev_demo/02_camera_hdmi_output</code> 和 <code>03_yolov5_camera_hdmi_output</code> 示例时，没有画面显示，只有一个黑色窗口，是什么原因？</a></li><li><a href="#q32-运行-rdk-x5-的-apppydev_demo02_camera_hdmi_output-或-03_yolov5_camera_hdmi_output-示例时hdmi-输出的图像是倒向的或者不显示-yolov5-的检测框是什么情况" class="table-of-contents__link toc-highlight">Q32: 运行 RDK X5 的 <code>/app/pydev_demo/02_camera_hdmi_output</code> 或 <code>03_yolov5_camera_hdmi_output</code> 示例时，HDMI 输出的图像是倒向的，或者不显示 YOLOv5 的检测框，是什么情况？</a></li><li><a href="#q33-tf-卡micro-sd-卡接触不良或损坏时可能会在内核日志中看到哪些典型错误信息" class="table-of-contents__link toc-highlight">Q33: TF 卡（Micro SD 卡）接触不良或损坏时，可能会在内核日志中看到哪些典型错误信息？</a></li><li><a href="#q34-rdk-x5-是否支持实时-linux-内核rt-linux如何获取和使用" class="table-of-contents__link toc-highlight">Q34: RDK X5 是否支持实时 Linux 内核（RT-Linux）？如何获取和使用？</a></li><li><a href="#q35-rdk-x5-使用-vnc-远程桌面时感觉显示卡顿有什么优化或解决方法" class="table-of-contents__link toc-highlight">Q35: RDK X5 使用 VNC 远程桌面时感觉显示卡顿，有什么优化或解决方法？</a></li><li><a href="#q36-板卡在高负载运行时感觉温度过高应该如何处理" class="table-of-contents__link toc-highlight">Q36: 板卡在高负载运行时感觉温度过高，应该如何处理？</a></li><li><a href="#q37-如何在-conda-虚拟环境中获取和使用地瓜机器人-rdk-特定的-python-包如-hobotgpio-hobot_dnn-等" class="table-of-contents__link toc-highlight">Q37: 如何在 Conda 虚拟环境中获取和使用地瓜机器人 RDK 特定的 Python 包（  如 <code>hobot.GPIO</code>, <code>hobot_dnn</code> 等）？</a></li><li><a href="#q38-编译自己开发的-linux-内核模块ko文件后加载时遇到驱动签名报错或required-key-not-available等问题怎么办" class="table-of-contents__link toc-highlight">Q38: 编译自己开发的 Linux 内核模块（<code>.ko</code>文件）后，加载时遇到“驱动签名报错”或“Required key not available”等问题怎么办？</a></li><li><a href="#q39-如何升级-rdk-x5-的-miniboot" class="table-of-contents__link toc-highlight">Q39: 如何升级 RDK X5 的 MiniBoot？</a></li><li><a href="#q40-在编译大型项目如使用-gccmakecmakecolcon-构建-ros2-工作空间或运行内存消耗较大的工具如hb_mapper模型转换时遇到内存不足的错误怎么办" class="table-of-contents__link toc-highlight">Q40: 在编译大型项目（如使用 gcc/make/cmake/colcon 构建 ROS2 工作空间）或运行内存消耗较大的工具（如<code>hb_mapper</code>模型转换）时，遇到内存不足的错误怎么办？</a></li><li><a href="#q41-rdk-相关问题进行预排查的通用建议有哪些" class="table-of-contents__link toc-highlight">Q41: RDK 相关问题进行预排查的通用建议有哪些？</a></li><li><a href="#q42-docker-镜像oe-包或嵌入式开发-samples-包下载失败或速度慢怎么办" class="table-of-contents__link toc-highlight">Q42: Docker 镜像、OE 包或嵌入式开发 Samples 包下载失败或速度慢怎么办？</a></li><li><a href="#q43-为-rdk-进行交叉编译的环境应该如何配置" class="table-of-contents__link toc-highlight">Q43: 为 RDK 进行交叉编译的环境应该如何配置？</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>
