@@ -240,7 +240,7 @@ This way, compute-intensive visualization and simulation run on the PC, while th
         ```
 * **General reference:**
     * D-Robotics' official docs on TROS communication optimization or specific demos (e.g., image transfer) usually include zero-copy configuration guides.
-        For example: [RDK Docs - ROS Communication - Zero-Copy Configuration](https://developer.d-robotics.cc/rdk_doc/Robot_development/quick_demo/demo_communication) (verify link validity).
+        For example: [RDK Docs - ROS Communication - Zero-Copy Configuration](https://developer.d-robotics.cc/rdk_doc/Robot_development/quick_demo/demo_communication).
 
 ### Q14: Besides the official D-Robotics APT source, are there other public ROS2 sources available?
 **A:** Yes. Standard ROS2 distributions (Foxy, Humble, Iron, etc.) have official APT sources maintained by Open Robotics (now Intrinsic).
