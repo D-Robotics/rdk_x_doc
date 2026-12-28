@@ -289,6 +289,8 @@ const config = {
           { from: "/Advanced_development/toolchain_development/rdk_x3/oe_toolchain_v2.6.6", to: "/Advanced_development/toolchain_development/rdk_x3/oe_toolchain_v2_6_6" },
           // 2026-10-22：源文件名拼写错误 blueteeth → bluetooth，旧 URL 301 到新 URL
           { from: "/System_configuration/network_blueteeth", to: "/System_configuration/network_bluetooth" },
+          // 2026-12-28：X5「显示屏使用」占位页删除，旧 URL 直接跳现行页面（MANUAL-677）
+          { from: "/Advanced_development/hardware_development/rdk_x5/display", to: "/Quick_start/display_use/display_rdkx5" },
         ],
       },
     ],
