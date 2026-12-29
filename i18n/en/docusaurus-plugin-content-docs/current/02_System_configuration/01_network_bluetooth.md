@@ -4,11 +4,19 @@ sidebar_position: 1
 
 # 2.1 Network and Bluetooth Configuration
 
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
 This section mainly introduces the methods for modifying the wired and wireless network configurations of the development board.
 
 ## Wired Network: RDK X5 (>= 3.3.0) RDK X3 (>= 3.0.2)
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.youtube.com/watch?v=omaAU6sab2A&list=PLSxjn4YS2IuFUWcLGj2_uuCfLYnNYw6Ld&index=8
+
+</DocScope>
 
 The development board's wired network uses a static IP configuration by default, with an initial IP address of `192.168.127.10`. Users can switch between static and DHCP modes using the following methods.
 
@@ -94,7 +102,11 @@ Select `netplan-eth0` to apply the configuration.
 
 ## Wired Network: RDK X5 (< 3.3.0) RDK X3 (< 3.0.2) {#config_ethnet}
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=11
+
+</DocScope>
 
 The development board's wired network uses a static IP configuration by default, with an initial IP address of `192.168.127.10`. Users can switch between static and DHCP modes using the following methods.
 
@@ -168,7 +180,11 @@ After making the changes, reboot to apply the configuration.
 
 ## Wireless Network
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=12
+
+</DocScope>
 
 The development board integrates a 2.4GHz wireless Wi-Fi module, supporting both Soft AP and Station modes. It runs in Station mode by default. The following sections describe how to use both modes.
 
@@ -398,7 +414,11 @@ Reboot the board or run `restart_network` to apply the configuration.
 
 ## DNS Service
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=13
+
+</DocScope>
 
 DNS (Domain Name Server) is a server that translates domain names into their corresponding IP addresses.
 
@@ -455,13 +475,17 @@ Starting from version 3.0.0, Bluetooth starts by default with the system, and no
 
 ### Initialization
 
-If the Bluetooth function on the development board is not enabled by default and the device is not visible with `hciconfig`, you can run the `/usr/bin/startbt.sh` script to initialize it. This script performs the following tasks:
+If the Bluetooth function on the development board is not enabled by default and the device is not visible with `hciconfig`, you can run the `/usr/bin/startbt6212.sh` script to initialize it. This script performs the following tasks:
 
 - Initializes Bluetooth
 - Runs `hciconfig hci0 up` to bring the Bluetooth link up
 - Runs `hciconfig hci0 piscan` to perform Bluetooth scanning
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=9
+
+</DocScope>
 
 The log after a successful script execution is as follows:
 

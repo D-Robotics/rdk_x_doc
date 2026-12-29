@@ -8,7 +8,7 @@ RDK X5 supports two display output methods: HDMI and MIPI DSI. They cannot be us
 
 ## HDMI
 
-RDK X5 provides one HDMI interface, supporting a maximum resolution of 1080P60.
+RDK X5 provides one HDMI interface, supporting a maximum resolution of 1080P@60fps.
 
 ### HDMI Switching
 
@@ -213,6 +213,30 @@ Use the `srpi-config` tool to select `10.1inch DSI LCD (C)`. The changes take ef
 
 ![screenshot-20250916-192612](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/01_hardware_development/rdk_x5/display/screenshot-20250916-192612.png)
 
+### 11.9inch DSI LCD
+
+#### Hardware Connection
+
+Use the `DSI-Cable-12cm` cable to connect the display's DSI interface to the 22-pin DSI interface on the X5 RDK board. Use the interface latch to secure the non-contact side.
+
+Use a 5V/3A Type-C power supply to power the screen.
+
+Installation result:
+
+![screenshot-20260115-172118](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/01_hardware_development/rdk_x5/display/screenshot-20260115-172118.png)
+
+#### Software Configuration
+
+Use the `srpi-config` tool to select `11.9inch DSI LCD`. The changes take effect after rebooting.
+
+`2 Display Options` > `D3 MIPI LCD Choice` > `11.9inch DSI LCD`
+
+![image-20260115-161937](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/01_hardware_development/rdk_x5/display/image-20260115-161937.png)
+
+#### Demo
+
+![screenshot-20260115-171911](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/01_hardware_development/rdk_x5/display/screenshot-20260115-171911.png)
+
 ### Legacy Method
 
 If the srpi-config tool version on your system is outdated and does not have the `D3 MIPI LCD Choice` option, you can use the following method to upgrade the tool.
@@ -244,3 +268,4 @@ The configuration method is the same for all display models. Simply modify the `
 | 7.9inch DSI LCD | dsi-waveshare-panel-overlay-7_9_inch |
 | 8inch DSI LCD | dsi-waveshare-panel-overlay-8_0_inch |
 | 10.1inch DSI LCD | dsi-waveshare-panel-overlay-10_1_inch |
+| 11.9inch DSI LCD | dsi-waveshare-panel-overlay-11_9_inch |

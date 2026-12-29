@@ -149,14 +149,14 @@ MIPI DSI 屏幕在使用前需要驱动适配，已支持的 MIPI DSI 屏幕型�
 
 | 类型 | 供应商 | 型号 | 描述 | 分辨率 | 购买链接 | 使用指南 |
 | --- | --------- | -------- | --------------- | --------- | --------- | --------- |
-| MIPI | 微雪 | 2.8 英寸 MIPI LCD | IPS 全贴合电容触控屏 | 480×640 | [购买链接](https://www.waveshare.net/shop/2.8inch-DSI-LCD.htm)  | [2.8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 3.4 英寸 MIPI LCD | 圆形电容触控屏 IPS 显示面板 十点触控 | 800×800 | [购买链接](https://www.waveshare.net/shop/3.4inch-DSI-LCD-C.htm)  | [3.4inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 4.3 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 800×480 | [购买链接](https://www.waveshare.net/shop/4.3inch-DSI-LCD.htm)  | [4.3inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 7 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1024×600 | [购买链接](https://www.waveshare.net/shop/7inch-DSI-LCD-C.htm)  | [7inchC DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 7.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 400×1280 | [购买链接](https://www.waveshare.net/shop/7.9inch-DSI-LCD.htm)  | [7.9inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 8 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/8inch-DSI-LCD-C.htm)  | [8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 10.1 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/10.1inch-DSI-LCD-C.htm)  | [10.1inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 11.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 320×1480 | [购买链接](https://www.waveshare.net/shop/11.9inch-DSI-LCD.htm)  | [11.9inch DSI LCD](./display_use/display_rdkx5.md) |
+| MIPI | 微雪 | 2.8 英寸 MIPI LCD | IPS 全贴合电容触控屏 | 480×640 | [购买链接](https://www.waveshare.net/shop/2.8inch-DSI-LCD.htm)  | [2.8inch DSI LCD](./display_use/display_rdkx5.md#28inch-dsi-lcd) |
+| MIPI | 微雪 | 3.4 英寸 MIPI LCD | 圆形电容触控屏 IPS 显示面板 十点触控 | 800×800 | [购买链接](https://www.waveshare.net/shop/3.4inch-DSI-LCD-C.htm)  | [3.4inch DSI LCD](./display_use/display_rdkx5.md#34inch-dsi-lcd) |
+| MIPI | 微雪 | 4.3 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 800×480 | [购买链接](https://www.waveshare.net/shop/4.3inch-DSI-LCD.htm)  | [4.3inch DSI LCD](./display_use/display_rdkx5.md#43inch-dsi-lcd) |
+| MIPI | 微雪 | 7 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1024×600 | [购买链接](https://www.waveshare.net/shop/7inch-DSI-LCD-C.htm)  | [7inchC DSI LCD](./display_use/display_rdkx5.md#7inchc-dsi-lcd) |
+| MIPI | 微雪 | 7.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 400×1280 | [购买链接](https://www.waveshare.net/shop/7.9inch-DSI-LCD.htm)  | [7.9inch DSI LCD](./display_use/display_rdkx5.md#79inch-dsi-lcd) |
+| MIPI | 微雪 | 8 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/8inch-DSI-LCD-C.htm)  | [8inch DSI LCD](./display_use/display_rdkx5.md#8inch-dsi-lcd) |
+| MIPI | 微雪 | 10.1 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/10.1inch-DSI-LCD-C.htm)  | [10.1inch DSI LCD](./display_use/display_rdkx5.md#101inch-dsi-lcd) |
+| MIPI | 微雪 | 11.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 320×1480 | [购买链接](https://www.waveshare.net/shop/11.9inch-DSI-LCD.htm)  | [11.9inch DSI LCD](./display_use/display_rdkx5.md#119inch-dsi-lcd) |
 
 ### 转接板
 

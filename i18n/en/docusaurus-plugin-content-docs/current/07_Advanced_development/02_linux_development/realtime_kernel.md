@@ -1,7 +1,7 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 ---
-# 7.2.6 Applying Real-Time Kernel 
+# 7.2.7 Applying the Real-Time Kernel 
 
 ```mdx-code-block
 import DocScope from '@site/src/components/DocScope';

@@ -363,7 +363,7 @@ If everything is successful, the connected screen will light up and display the 
 
 ## 5. Remarks
 
-Currently, the RDK X5 supports 7 models of Waveshare LCD screens. For usage instructions, refer to the [Display Screen Usage](../../hardware_development/rdk_x5/display) section.
+Currently, the RDK X5 supports 7 models of Waveshare LCD screens. For usage instructions, refer to the [Display Screen Usage](../../../01_Quick_start/display_use/display_rdkx5.md#mipi-dsi) section.
 
 The drivers have been integrated into the kernel:
 

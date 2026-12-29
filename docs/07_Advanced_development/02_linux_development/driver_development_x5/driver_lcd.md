@@ -344,7 +344,7 @@ id      encoder status          name            size (mm)       modes   encoders
 ![image-20220518111319607](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/screenshot-20241125-162524.png)
 
 ## 5.备注
-目前，RDK X5 已经支持 7 款微雪 LCD 屏幕，使用方法可以参考 [显示屏使用](../../hardware_development/rdk_x5/display) 章节
+目前，RDK X5 已经支持 7 款微雪 LCD 屏幕，使用方法可以参考 [显示屏使用](../../../01_Quick_start/display_use/display_rdkx5.md#mipi-dsi) 章节
 
 驱动已经集成到内核中
 ```text

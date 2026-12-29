@@ -131,14 +131,14 @@ MIPI DSI screens require driver adaptation before use. The supported MIPI DSI sc
 
 | Type | Supplier | Model | Description | Resolution | Purchase Link | User Guide |
 | --- | --------- | -------- | --------------- | --------- | --------- | --------- |
-| MIPI | Waveshare | 2.8-inch MIPI LCD | IPS fully laminated capacitive touch screen | 480×640 | [Purchase Link](https://www.waveshare.com/2.8inch-dsi-lcd.htm) | [2.8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 3.4-inch MIPI LCD | Round capacitive touch screen, IPS display panel, 10-point touch | 800×800 | [Purchase Link](https://www.waveshare.com/3.4inch-dsi-lcd-c.htm) | [3.4inch DSI LCD](./display_use/display_rdkx5.md) | 
-| MIPI | Waveshare | 4.3-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 800×480 | [Purchase Link](https://www.waveshare.com/4.3inch-dsi-lcd.htm) | [4.3inch DSI LCD](./display_use/display_rdkx5.md) | 
-| MIPI | Waveshare | 7-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1024×600 | [Purchase Link](https://www.waveshare.com/7inch-dsi-lcd-c.htm) | [7inchC DSI LCD](./display_use/display_rdkx5.md) | 
-| MIPI | Waveshare | 7.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 400×1280 | [Purchase Link](https://www.waveshare.com/7.9inch-dsi-lcd.htm) | [7.9inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 8-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/8inch-dsi-lcd-c.htm) | [8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 10.1-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/10.1inch-dsi-lcd-c.htm) | [10.1inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 11.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 320×1480 | [Purchase Link](https://www.waveshare.com/11.9inch-dsi-lcd.htm) | [11.9inch DSI LCD](./display_use/display_rdkx5.md) |
+| MIPI | Waveshare | 2.8-inch MIPI LCD | IPS fully laminated capacitive touch screen | 480×640 | [Purchase Link](https://www.waveshare.com/2.8inch-dsi-lcd.htm) | [2.8inch DSI LCD](./display_use/display_rdkx5.md#28inch-dsi-lcd) |
+| MIPI | Waveshare | 3.4-inch MIPI LCD | Round capacitive touch screen, IPS display panel, 10-point touch | 800×800 | [Purchase Link](https://www.waveshare.com/3.4inch-dsi-lcd-c.htm) | [3.4inch DSI LCD](./display_use/display_rdkx5.md#34inch-dsi-lcd) |
+| MIPI | Waveshare | 4.3-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 800×480 | [Purchase Link](https://www.waveshare.com/4.3inch-dsi-lcd.htm) | [4.3inch DSI LCD](./display_use/display_rdkx5.md#43inch-dsi-lcd) |
+| MIPI | Waveshare | 7-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1024×600 | [Purchase Link](https://www.waveshare.com/7inch-dsi-lcd-c.htm) | [7inchC DSI LCD](./display_use/display_rdkx5.md#7inchc-dsi-lcd) |
+| MIPI | Waveshare | 7.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 400×1280 | [Purchase Link](https://www.waveshare.com/7.9inch-dsi-lcd.htm) | [7.9inch DSI LCD](./display_use/display_rdkx5.md#79inch-dsi-lcd) |
+| MIPI | Waveshare | 8-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/8inch-dsi-lcd-c.htm) | [8inch DSI LCD](./display_use/display_rdkx5.md#8inch-dsi-lcd) |
+| MIPI | Waveshare | 10.1-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/10.1inch-dsi-lcd-c.htm) | [10.1inch DSI LCD](./display_use/display_rdkx5.md#101inch-dsi-lcd) |
+| MIPI | Waveshare | 11.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 320×1480 | [Purchase Link](https://www.waveshare.com/11.9inch-dsi-lcd.htm) | [11.9inch DSI LCD](./display_use/display_rdkx5.md#119inch-dsi-lcd) |
 
 ### Adapter Boards
 

@@ -139,7 +139,7 @@ X5 系列板卡暂时不支持字符终端登录模式。
 
 通过菜单栏找到 `RDK Configuration` 项，点击打开。选择 Localisation Options -> Locale 项进入如下配置。
 
-第一步：选择选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 两项即可。回车确认进入下一步。
+第一步：选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 两项即可。回车确认进入下一步。
 
 ![image-20231127113356503](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image-20231127113356503.png)
 
@@ -160,7 +160,7 @@ X5 系列板卡暂时不支持字符终端登录模式。
 
 执行 `sudo srpi-config` 命令进入配置菜单。选择 Localisation Options -> Locale 项进入如下配置。
 
-第一步：选择选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 两项即可。回车确认进入下一步。
+第一步：选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 两项即可。回车确认进入下一步。
 
 ![image-20231127113356503](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image-20231127113356503.png)
 

@@ -4,13 +4,17 @@ sidebar_position: 4
 
 # 1.4 远程登录
 
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
 本章节旨在向需要通过个人电脑(PC)远程访问开发板的用户介绍如何通过串口、RDK Studio、网络(VNC、SSH)方式进行远程登录。
 
 :::tip
 
 通过网络方式远程登录前，开发板需要通过有线以太网或者无线 Wi-Fi 方式接入网络，配置好开发板 IP 地址。对于两种连接方式下的 IP 地址信息可参考如下描述：
 
-- 有线以太网：开发板默认采用静态 IP 模式，IP 地址为 `192.168.127.10`，掩码 `255.255.255.0`，网关 `192.168.127.1`
+- 有线以太网：开发板默认采用静态 IP 模式，IP 地址为 `192.168.127.10`，掩码 `255.255.255.0`，网关 `192.168.127.1`，详细信息可参考 [网络状态确认](#network_config) 章节
 - 无线 Wi-Fi：开发板 IP 地址一般由路由器分配，可在设备命令行中通过 `ifconfig` 命令查看 wlan0 网络的 IP 地址
 
 :::
@@ -22,8 +26,17 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=2
 在使用串口登录前，需要确认开发板串口线跟电脑正确连接，连接方法可参考对应开发板的调试串口章节：
 
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 - [rdk_x3 调试串口章节](../01_Quick_start/hardware_introduction/rdk_x3.md#debug_uart)
+
+</DocScope>
+
+<DocScope versions=">= 3.5.0" products="RDK-X5">
+
 - [rdk_x5 调试串口章节](../01_Quick_start/hardware_introduction/rdk_x5.md#debug_uart)
+
+</DocScope>
 
 串口登录需要借助 PC 终端工具，目前常用的工具有 `Putty`、`MobaXterm` 等，用户可根据自身使用习惯来选择。不同工具的端口配置流程基本类似，下面以 `MobaXterm` 为例，介绍新建串口连接过程：
 
@@ -168,7 +181,7 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=4
 
 ![image-Cmdline-Linux](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/linux_login_01.gif)
 
-## LAN access
+## 设置局域网
 
 对于上述各步骤登录，始终需要保持串口线连接，使用下面命令实现局域网访问
 
@@ -180,4 +193,4 @@ sudo wifi_connect "SSID" "PASSWD" # 连接指定wifi
 
 上述命令成功后，会出现 `successfully xxx`
 
-最后板卡端使用 `ifconfig` 便可获得板卡 IP 地址，便可拔掉串口线，使用前文 SSH 登录进行远程连接。
+最后板卡端使用 `ifconfig` 便可获得板卡 IP 地址，便可拔掉串口线，使用前文 [SSH 登录](#ssh) 进行远程连接。

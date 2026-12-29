@@ -68,12 +68,22 @@ The RDK X5 Module has onboard eMMC and supports both microSD cards and eMMC as s
 
     :::info Image types
 
-    RDK X5 currently provides Ubuntu 22.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
+    <DocScope versions="&lt;= 3.5.0" products="RDK-X5">
+
+    RDK X5 provides Ubuntu 22.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
+
+    </DocScope>
+
+    <DocScope versions="&gt;= 3.6.0" products="RDK-X5">
+
+    RDK X5 provides Ubuntu 24.04 system images, supporting both a headless Server version and a Desktop version with a GUI:
+
+    </DocScope>
 
     - **desktop version**: Ubuntu system with a desktop, supports external display and mouse operation.
     - **server version**: Headless Ubuntu system, accessible via serial console or remote network connection.
 
-    <DocScope versions=">=3.5.0" products="RDK X5 Module">
+    <DocScope versions="&gt;=3.5.0" products="RDK X5 Module">
 
     The RDK X5 Module ships with a test system image pre-installed. To ensure you are using the latest version, it is recommended to flash the latest system image. The RDK X5 Module can only use version 3.2.0 and later.
 
@@ -203,3 +213,4 @@ The system performs its default environment configuration on first boot, which t
 :::
 
 If the development board shows no output for an extended period after power-on (more than 2 minutes), the board has failed to boot normally. Use a serial cable for debugging to check whether the board is functioning correctly.
+

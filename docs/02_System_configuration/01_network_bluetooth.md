@@ -5,6 +5,10 @@ sidebar_position: 1
 
 # 2.1 网络与蓝牙配置
 
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
 本章节主要介绍开发板有线、无线网络配置的修改方法。
 
 ## 有线网络：RDK X5（>= 3.3.0）RDK X3（>= 3.0.2）
@@ -92,7 +96,11 @@ wake-on-lan=0
 
 ## 有线网络：RDK X5（< 3.3.0）RDK X3（< 3.0.2）{#config_ethnet}
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=11
+
+</DocScope>
 
 开发板有线网络默认采用静态 IP 配置，初始 IP 地址为 `192.168.127.10`。用户可通过如下方法实现静态、DHCP 模式的切换。
 
@@ -163,7 +171,11 @@ iface eth0 inet static
 
 ## 无线网络
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=12
+
+</DocScope>
 
 开发板集成了 2.4GHz 无线 Wi-Fi 模块，支持 Soft AP 和 Station 两种模式，默认运行在 Station 模式下。下面介绍两种模式的使用方法。
 
@@ -394,7 +406,11 @@ Band 可以选择 `Automatic`,`A(5 GHz)` 或 `B/G（2.4 GHz)`
 
 ## DNS 服务
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=13
+
+</DocScope>
 
 DNS(Domain Name Server)是进行域名(domain name)和与之相对应的 IP 地址转换的服务器。
 
@@ -448,13 +464,17 @@ sudo reboot
 
 ### 初始化
 
-如果开发板蓝牙功能默认没有开启，`hciconfig` 查看不到设备，可以执行 `/usr/bin/startbt.sh` 脚本进行初始化，该脚本完成以下工作：
+如果开发板蓝牙功能默认没有开启，`hciconfig` 查看不到设备，可以执行 `/usr/bin/startbt6212.sh` 脚本进行初始化，该脚本完成以下工作：
 
 - 完成蓝牙初始化
 - 执行 `hciconfig hci0 up`  完成蓝牙的 Link Up
 - 执行 `hciconfig hci0 piscan` 进行蓝牙扫描
 
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=9
+
+</DocScope>
 
 脚本执行成功后的 log 如下：
 

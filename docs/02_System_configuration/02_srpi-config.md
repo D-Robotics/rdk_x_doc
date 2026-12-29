@@ -1,19 +1,20 @@
 ---
 sidebar_position: 2
+title: srpi-config 工具配置
+description: 介绍 srpi-config 系统配置工具的功能与各菜单项的配置方法。
 ---
 
-# 2.2 srpi-config 工具配置
+# srpi-config 工具配置
 
-
-:::info 注意
-`srpi-config` 配置工具仅适用于 `RDK X3`、`RDK X5` 和 `RDK X3 Module` 开发板。
-:::
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
 
 ## 简介
 
 `srpi-config` 是一个系统配置工具，要打开配置工具，请在命令行中键入以下命令：
 
-```bash
+```shell
 sudo srpi-config
 ```
 
@@ -97,8 +98,8 @@ sudo srpi-config
   
   启用/禁用 40pin 接口上的 SPI、I2C、Serial Port、I2S 等接口。本配置方式会直接修改使用的设备树文件的对应总线的 `status`，重启后生效。
   [RDK X5] 
-  X5 增加了 PWM 接口；
-  下表中，每行的接口使用相同的引脚，同时只能生效一种功能，当一行的所有接口都为 dsiable 时，引脚为 gpio 功能脚
+  RDK X5 增加了 PWM 接口；
+  下表中，每行的接口使用相同的引脚，同时只能生效一种功能，当一行的所有接口都为 disabled 时，引脚为 GPIO 功能脚
 
   | 功能 1 | 功能 2 | 
   | ---- | ---- |
@@ -127,6 +128,18 @@ sudo srpi-config
 - **Audio**
  安装和卸载音频转接板
  可能支持的音频转接板包括 Audio Driver HAT V1 Audio Driver HAT V2 、WM8960 Audio HAT，不同的硬件能支持的音频转接板也有差别 ![image-20231123103758686](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/image-20240819164716000.png)
+
+  <DocScope versions=">= 3.6.0" products="RDK-X5">
+
+  RDK X5 系列（RDK X5、RDK X5 Module）从 3.6.0 起菜单新增两个 `RDK Audio Kit` 选项：`RDK Audio Kit 4-Mic`（4 麦克风方案，4 通道输入、2 通道输出）与 `RDK Audio Kit 6-Mic`（6 麦克风环形方案，6 通道输入、2 通道输出）。两者均采用 ES8156 DAC 加双 ES7210 ADC 的方案，驱动加载流程与 [微雪 Audio Driver HAT REV2](../03_Basic_Application/05_audio/rdk_x5/audio_driver_hat2_rev2.md) 相同。菜单中其余选项为 `Audio Driver HAT V1`、`Hiwonder Audio Driver HAT`、`Waveshare Audio Driver HAT V2`、`WM8960 Audio Driver HAT` 与 `UNSET`。重启后执行 `cat /proc/asound/cards`，其中 `duplexaudio` 为板载声卡，出现 `duplexaudioi2s1` 说明 Audio Kit 已加载生效。
+
+  ![srpi-audio-menu-rdk-audio-kit-4mic.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-menu-rdk-audio-kit-4mic.png)
+
+  完整操作流程（以选择 `RDK Audio Kit 4-Mic` 为例）：
+
+  ![srpi-audio-flow.gif](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/srpi-audio-flow.gif)
+
+  </DocScope>
 
 ## Performance Options
 
@@ -180,7 +193,7 @@ sudo srpi-config
   
   此选项将扩展安装以填满整个 Micro SD 卡，提供更多空间用于文件系统。
 
-> 如果系统是通过从另一张已经完成初始化配置的系统中复制而来的，那么系统的 `TF` 卡容量可能不会被自动调整为当前 Micro SD 卡的容量。使用此功能可以方便地完成扩展。
+> 如果系统是通过从另一张已经完成初始化配置的系统中复制而来的，那么系统的 Micro SD 卡容量可能不会被自动调整为当前 Micro SD 卡的容量。使用此功能可以方便地完成扩展。
 
 - **Network Proxy Settings**
   
@@ -216,4 +229,4 @@ sudo srpi-config
 
 ![image-20231123110246286](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/image-20231123110246286.png)
 
-完成更改后，请点击 `Finish` 按钮。如果您所做的修改需要重启才能生效，系统将提示您是否立即重新启动。
+完成更改后，请点击 **Finish** 按钮。如果您所做的修改需要重启才能生效，系统将提示您是否立即重新启动。
