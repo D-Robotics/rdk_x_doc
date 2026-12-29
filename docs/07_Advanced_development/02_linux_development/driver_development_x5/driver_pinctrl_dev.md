@@ -30,7 +30,7 @@ CONFIG_PINCTRL_SINGLE
 
 ### Pinctrl 的 DTS 配置
 
-X5 Pinctrl 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的`arch/arm64/boot/dts/hobot/x5.dtsi`文件内。
+X5 Pinctrl 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的 `arch/arm64/boot/dts/hobot/x5.dtsi` 文件内。
 
 <font color="red">备注：</font> x5.dtsi 中的节点主要声明 SoC 共有特性，和具体电路板无关，一般情况下不用修改。
 
@@ -95,7 +95,7 @@ X5 每个芯片的 Pin 脚支持最多 4 种功能，在配置某个功能时，
 
 ### 驱动强度配置
 
-X5 每个 Pin 脚支持配置最大的输出电流，在 arch/arm64/boot/dts/hobot/pinmux-func.dtsi 可以设置默认配置，然后 Pin 脚配置时再去引用。X5 Pin 脚有两种类型 GPIO 型和 SDIO 型，同样的 bit 配置在不同类型 Pin 上表示的驱动电流不一致。具体的类型和驱动 bit 对应的驱动电流，请咨询地瓜官方。
+X5 每个 Pin 脚支持配置最大的输出电流，在 arch/arm64/boot/dts/hobot/pinmux-func.dtsi 可以设置默认配置，然后 Pin 脚配置时再去引用。X5 Pin 脚有两种类型 GPIO 型和 SDIO 型，同样的 bit 配置在不同类型 Pin 上表示的驱动电流不一致。具体的类型和驱动 bit 对应的驱动电流，请咨询 D-Robotics 官方。
 
 ```c
 pconf_drv_pu_mid_3v3: pconf-dev-pu-mid-3v3 {

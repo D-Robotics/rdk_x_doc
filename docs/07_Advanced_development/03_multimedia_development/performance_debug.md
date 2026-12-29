@@ -208,7 +208,7 @@ line_delay 默认值是 16，wr_fifo_thred0 默认值是 0x30323020，wr_fifo_th
 
 提供 sysfs 接口设置如下:
 
-```
+```bash
 echo 0x0 > /sys/devices/platform/soc/a4040000.ipu/wr_fifo_thred0
 echo 0x0 > /sys/devices/platform/soc/a4040000.ipu/wr_fifo_thred1
 echo 255 > /sys/devices/platform/soc/a4040000.ipu/line_delay
@@ -220,7 +220,7 @@ echo 255 > /sys/devices/platform/soc/a4040000.ipu/line_delay
 
 IPU 的 clock 由 SIF mclk 提供，可以通过 sysfs 配置 SIF clock 来改变 IPU 的频率，IPU 频率默认为 544MHz，可以配置的频率有 544M、408M、326M、272M。
 
-```
+```bash
 echo 544000000 > /sys/module/hobot_dev_ips/parameters/sif_mclk_freq
 ```
 
@@ -247,7 +247,7 @@ Scaler0\~4 对应 IPU 的 ds0\~5，Scaler5 对应 IPU 的 us。如果输出尺�
 
 SIF hblank 和 QoS 建议配置如下：
 
-```
+```bash
 echo 120 > /sys/devices/platform/soc/a4001000.sif/hblank
 echo 0x10100000 > /sys/bus/platform/drivers/ddr_monitor/axibus_ctrl/all
 echo 0x03120000 > /sys/bus/platform/drivers/ddr_monitor/read_qos_ctrl/all
@@ -262,7 +262,7 @@ echo 0x03120000 > /sys/bus/platform/drivers/ddr_monitor/write_qos_ctrl/all
 
 SIF hblank 和 QoS 建议配置如下：
 
-```
+```bash
 echo 120 > /sys/devices/platform/soc/a4001000.sif/hblank  
 echo 0x40000000 > /sys/bus/platform/drivers/ddr_monitor/axibus_ctrl/all
 ```
@@ -289,7 +289,7 @@ echo 64 \> /sys/devices/platform/soc/a4001000.sif/hblank
 1.正常跑 vio 应用，ls /tmp，可以看到如下在/tmp 目录下有 vio_group_info_pidxxx，其中 xxx 是进
 程号。
 
-2.在板子命令行输入 echo "frame_state" > /tmp/vio_group_info_pidxxx 命令，其中 xxx 对应步骤 1
+2.在开发板命令行输入 echo "frame_state" > /tmp/vio_group_info_pidxxx 命令，其中 xxx 对应步骤 1
 的进程号。
 
 3.步骤 2 之后，会在/userdata/log/usr/目录下面生成 dump 的信息

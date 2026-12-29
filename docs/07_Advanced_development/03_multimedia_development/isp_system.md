@@ -149,7 +149,7 @@ Profile LUT 来保证。参考数据通过 DMA 存储在 DDR 中，有 2 个读 
 
 ### Color Space Conversion
 
-此模块将输入的 `{R，G，B}` 像素值转换为 `{Y，U，V}`值，并使用标准 3x3 矩阵乘法和向量偏移。如果转换未激活，则 ISP 输出 RGB 格式的像素。![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/isp_system/349a1fb120a6478e02d6ae647f8b43b5.png)
+此模块将输入的 `{R，G，B}` 像素值转换为 `{Y，U，V}` 值，并使用标准 3x3 矩阵乘法和向量偏移。如果转换未激活，则 ISP 输出 RGB 格式的像素。![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/isp_system/349a1fb120a6478e02d6ae647f8b43b5.png)
 
 如果需要，可以对参数进行修改，以提供不同的转换。以 BT.709 为例进行说明，公式如下所示：![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/isp_system/31ead51a2003c093e39a8660d535adde.png)
 
@@ -333,7 +333,7 @@ AE 向 ISP Firmware 注册回调函数：
 | 回调函数    | 说明                                                                                                                                                         |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | init_func   | 算法初始化函数                                                                                                                                               |
-| proc_func   | 实际算法实现，如 target、exposure 计算。ISP Firmware 在每帧 AE 统计数据 Ready 时会调用该函数。proc_func 传入参数和需要传出的参数见[结构体描述](#hb_isp_ae_func_s) |
+| proc_func   | 实际算法实现，如 target、exposure 计算。ISP Firmware 在每帧 AE 统计数据 Ready 时会调用该函数。proc_func 传入参数和需要传出的参数见 [结构体描述](#hb_isp_ae_func_s) |
 | deinit_func | 算法去初始化函数                                                                                                                                             |
 
 #### AWB 算法注册
@@ -351,7 +351,7 @@ AWB 向 ISP Firmware 注册回调函数：
 | 回调函数    | 说明                                                                                                                                    |
 |-------------|-----------------------------------------------------------------------------------------------------------------------------------------|
 | init_func   | 算法初始化函数                                                                                                                          |
-| proc_func   | 实际算法实现， ISP Firmware 在每帧 AWB 统计数据 Ready 时会调用该函数。proc_func 传入参数和需要传出的参数见[结构体描述](#hb_isp_ae_func_s) |
+| proc_func   | 实际算法实现， ISP Firmware 在每帧 AWB 统计数据 Ready 时会调用该函数。proc_func 传入参数和需要传出的参数见 [结构体描述](#hb_isp_ae_func_s) |
 | deinit_func | 算法去初始化函数                                                                                                                        |
 
 #### AF 算法注册
@@ -369,7 +369,7 @@ AF 向 ISP Firmware 注册回调函数：
 | 回调函数    | 说明                                                                                                                                  |
 |-------------|---------------------------------------------------------------------------------------------------------------------------------------|
 | init_func   | 算法初始化函数                                                                                                                        |
-| proc_func   | 实际算法实现， ISP Firmware 在每帧 AF 统计数据 Ready 时会调用该函数。proc_func 传入参数和需要传出的参数见[结构体描述](#hb_isp_ae_func_s) |
+| proc_func   | 实际算法实现， ISP Firmware 在每帧 AF 统计数据 Ready 时会调用该函数。proc_func 传入参数和需要传出的参数见 [结构体描述](#hb_isp_ae_func_s) |
 | deinit_func | 算法去初始化函数                                                                                                                      |
 
 #### 算法注册举例
@@ -658,7 +658,7 @@ ISP_AE_FUNC_S *pstAeFunc);
 
 HB_VIN_StartPipe 会启动 ISP 算法，需要在调用 HB_VIN_StartPipe 函数前进行算法注册。
 
-【参考代码】见[算法注册举例](#算法注册举例)
+【参考代码】见 [算法注册举例](#算法注册举例)
 
 ### HB_ISP_AWBLibRegCallback
 
@@ -690,7 +690,7 @@ ISP_AWB_FUNC_S *pstAWBFunc);
 
 HB_VIN_StartPipe 会启动 ISP 算法，需要在调用 HB_VIN_StartPipe 函数前进行算法注册。
 
-【参考代码】见[算法注册举例](#算法注册举例)
+【参考代码】见 [算法注册举例](#算法注册举例)
 
 ### HB_ISP_AFLibRegCallback
 
@@ -722,7 +722,7 @@ ISP_AF_FUNC_S *pstAFFunc);
 
 HB_VIN_StartPipe 会启动 ISP 算法，需要在调用 HB_VIN_StartPipe 函数前进行算法注册。
 
-【参考代码】见[算法注册举例](#算法注册举例)
+【参考代码】见 [算法注册举例](#算法注册举例)
 
 ### HB_ISP_AELibUnRegCallback
 
@@ -3315,7 +3315,7 @@ typedef struct _ae_stats_data_ {
 ```
 【功能描述】
 
-定义 AE 统计数据结构体。有关 AE 统计数据详细描述可见[统计信息](#ae-统计信息)章节。
+定义 AE 统计数据结构体。有关 AE 统计数据详细描述可见 [统计信息](#ae-统计信息) 章节。
 
 【成员说明】
 
@@ -3631,7 +3631,7 @@ typedef struct _awb_stats_data_ {
 ```
 【功能描述】
 
-定义 AWB 统计数据结构体。有关 AWB 统计数据详细描述可见[统计信息](#awb-统计信息)章节。
+定义 AWB 统计数据结构体。有关 AWB 统计数据详细描述可见 [统计信息](#awb-统计信息) 章节。
 
 【成员说明】
 
@@ -3898,7 +3898,7 @@ typedef struct _af_stats_data_ {
 ```
 【功能描述】
 
-定义 AF 统计数据结构体。有关 AF 统计数据详细描述可见[统计信息](#af-统计信息)章节。
+定义 AF 统计数据结构体。有关 AF 统计数据详细描述可见 [统计信息](#af-统计信息) 章节。
 
 【成员说明】
 
@@ -4157,7 +4157,7 @@ index 与实际倍数换算关系：y=2\^(x/32)；例如设置 gain 值为 96，
 | u32MaxSensorAnalogGain  | Control the max sensor analog gain parameter Values: [0-255]                                                                                                                                                      |
 | u32MaxSensorDigitalGain | Control the max sensor digital gain parameter Values: [0-255]                                                                                                                                                     |
 | u32MaxIspDigitalGain    | Control the max isp digital gain parameter Values: [0-255]                                                                                                                                                        |
-| enOpType                | 值见[ISP_OP_TYPE_E](#hb_isp_op_type_e)结构体定义。 因为无 Auto 参数，对于 Set 接口，设置 Auto 会把模式改为 Auto，设置 Manual 会把模式改为 Manual 并设置 Manual 参数； 对于 Get 接口，设置 Auto or Manual 获取不同模式下的参数值； |
+| enOpType                | 值见 [ISP_OP_TYPE_E](#hb_isp_op_type_e) 结构体定义。 因为无 Auto 参数，对于 Set 接口，设置 Auto 会把模式改为 Auto，设置 Manual 会把模式改为 Manual 并设置 Manual 参数； 对于 Get 接口，设置 Auto or Manual 获取不同模式下的参数值； |
 
 ### HB_ISP_AF_ATTR_S
 
@@ -4205,7 +4205,7 @@ typedef struct HB_ISP_AWB_ATTR_S {
 |----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | u32RGain | Control the awb_red_gain parameter Values: [0-4096] format: unsigned 4.8 bit fixed-point                                                                                                                          |
 | u32BGain | Control the awb_blue_gain parameter Values: [0-4096] format: unsigned 4.8 bit fixed-point                                                                                                                         |
-| enOpType | 值见[ISP_OP_TYPE_E](#hb_isp_op_type_e)结构体定义。 因为无 Auto 参数，对于 Set 接口，设置 Auto 会把模式改为 Auto，设置 Manual 会把模式改为 Manual 并设置 Manual 参数； 对于 Get 接口，设置 Auto or Manual 获取不同模式下的参数值； |
+| enOpType | 值见 [ISP_OP_TYPE_E](#hb_isp_op_type_e) 结构体定义。 因为无 Auto 参数，对于 Set 接口，设置 Auto 会把模式改为 Auto，设置 Manual 会把模式改为 Manual 并设置 Manual 参数； 对于 Get 接口，设置 Auto or Manual 获取不同模式下的参数值； |
 
 ### HB_ISP_BLACK_LEVEL_ATTR_S
 
@@ -4237,7 +4237,7 @@ black_level 参数。
 | u32OffsetGr | Black offset subtraction for each channel in linear domain: Channel 01 (Gr). Values: [0-1048575]                                                                                                                  |
 | u32OffsetGb | Black offset subtraction for each channel in linear domain: Channel 10 (Gb). Values: [0-1048575]                                                                                                                  |
 | u32OffsetB  | Black offset subtraction for each channel in linear domain: Channel 11 (B). Values: [0-1048575]                                                                                                                   |
-| enOpType    | 值见[ISP_OP_TYPE_E](#hb_isp_op_type_e)结构体定义。 因为无 Auto 参数，对于 Set 接口，设置 Auto 会把模式改为 Auto，设置 Manual 会把模式改为 Manual 并设置 Manual 参数； 对于 Get 接口，设置 Auto or Manual 获取不同模式下的参数值； |
+| enOpType    | 值见 [ISP_OP_TYPE_E](#hb_isp_op_type_e) 结构体定义。 因为无 Auto 参数，对于 Set 接口，设置 Auto 会把模式改为 Auto，设置 Manual 会把模式改为 Manual 并设置 Manual 参数； 对于 Get 接口，设置 Auto or Manual 获取不同模式下的参数值； |
 
 ### HB_ISP_DEMOSAIC_ATTR_S
 
@@ -4517,7 +4517,7 @@ typedef struct HB_ISP_IRIDIX_MANUAL_ATTR_S {
 
 | 成员                                | 含义                                                         |
 | ----------------------------------- | ------------------------------------------------------------ |
-| enOpType                            | 值见[ISP_OP_TYPE_E](#hb_isp_op_type_e)结构体定义。          |
+| enOpType                            | 值见 [ISP_OP_TYPE_E](#hb_isp_op_type_e) 结构体定义。          |
 | u8AvgCoef                           | The average coefficient value for Iridix                     |
 | au32EvLimNoStr                      | The Expose Value maximum value, in terms of EV_log2 without Strength |
 | u32EvLimFullStr                     | The Expose Value maximum value, in terms of EV_log2 with Strength |
@@ -5087,7 +5087,7 @@ typedef struct HB_ISP_AWB_STAT_AREA_ATTR_S {
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | u32WhiteLevel                                                | Upper limit  of valid data for AWB  取值：[0,1023]           |
 | u32BlackLevel                                                | Lower limit  of valid data for AWB  取值：[0,1023]           |
-| 其他成员 | 统计数据的范围，见[1.14.1](#awb-统计信息)节描述  取值：[0,4095] |
+| 其他成员 | 统计数据的范围，见 [1.14.1](#awb-统计信息) 节描述  取值：[0,4095] |
 
 ### HB_ISP_AE_CONTROL
 
@@ -5333,7 +5333,7 @@ typedef struct HB_ISP_GAMMA_THRESHOLD {
 
 | 成员              | 含义                                                         |
 | ----------------- | ------------------------------------------------------------ |
-| u32GammaThreshold | log2 exposure value threshold，exposure_log2 为现在曝光时间=sensor_again\*sensor_dgain\*line\*isp_dgain，u32GammaThreshold数组第三个值0 是关自动，1是开自动，如果老版本的接口数组下标只有2，那就是默认关自动 |
+| u32GammaThreshold | log2 exposure value threshold，exposure_log2 为现在曝光时间=sensor_again\*sensor_dgain\*line\*isp_dgain，u32GammaThreshold 数组第三个值 0 是关自动，1 是开自动，如果老版本的接口数组下标只有 2，那就是默认关自动 |
 
 ### HB_ISP_AWB_CCT_CTRL_S
 
@@ -5425,7 +5425,7 @@ NOISE_PROFILE--LUT
 
 | 成员  | 含义                                                         |
 | ----- | ------------------------------------------------------------ |
-| au8Np | The lookup table for noise profile calibrations，对应Control Tool工具Dynamic calibrations下的AE_ZONE_WGHT_HOR，AE_ZONE_WGHT_VER，这个区域的权重值 = (int(ae_zone_wght_ver * ae_zone_wght_hor) / 16) - (int(ae_zone_wght_ver * ae_zone_wght_hor/16 > 1 ? 1 : 0)) （int(ae_zone_wght_ver * ae_zone_wght_hor/16 > 1 大于 1 取 1，否则取 0） |
+| au8Np | The lookup table for noise profile calibrations，对应 Control Tool 工具 Dynamic calibrations 下的 AE_ZONE_WGHT_HOR，AE_ZONE_WGHT_VER，这个区域的权重值 = (int(ae_zone_wght_ver * ae_zone_wght_hor) / 16) - (int(ae_zone_wght_ver * ae_zone_wght_hor/16 > 1 ? 1 : 0)) （int(ae_zone_wght_ver * ae_zone_wght_hor/16 > 1 大于 1 取 1，否则取 0） |
 
 ### HB_ISP_MESH_RGBG_WEIGHT_S
 
@@ -5710,4 +5710,4 @@ AE_ZONE_WGHT_VER 表示横轴的列的权重系数，lut 表下标控制行数�
 
 ## 参考代码
 
-ISP 图像系统部分示例代码可以参考，[sample_isp](./multimedia_samples#sample_isp)。
+ISP 图像系统部分示例代码可以参考，[sample_isp](./multimedia_samples.md#sample_isp)。

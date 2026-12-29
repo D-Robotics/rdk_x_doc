@@ -694,7 +694,7 @@ source /opt/tros/humble/setup.bash
 ros2 launch <path_of_launch_file>
 ```
 
-####  3. 同一局域网下的 PC 打开浏览器，在网址处输入：板子 ip:8000，即可查看识别效果
+####  3. 同一局域网下的 PC 打开浏览器，在网址处输入：开发板 ip:8000，即可查看识别效果 {#3-同一局域网下的-pc-打开浏览器在网址处输入板子-ip8000即可查看识别效果}
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/06_Application_case/amr/yolov8seg_web.jpg)
 
 ## 5. 代码介绍
@@ -780,7 +780,7 @@ https://github.com/D-Robotics/hobot_dnn
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/06_Application_case/amr/detection_framework.jpg)
 
 #### 5.3.3 详细说明：
-  1. 使用模型为官版 yolov8-seg，源码仓库链接https://github.com/ultralytics/ultralytics
+  1. 使用模型为官版 yolov8-seg，源码仓库链接 https://github.com/ultralytics/ultralytics
   2. 编解码功能使用 RDK X5 上的硬件单元加速，大幅降低 CPU 占用的同时提升格式转换效率
   3. 工程使用代码为 tros 的 hobot_dnn_example，除 yolov8-seg 外，同时支持多种模型的推理使用
 

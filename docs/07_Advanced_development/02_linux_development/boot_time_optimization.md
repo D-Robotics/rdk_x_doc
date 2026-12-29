@@ -151,7 +151,7 @@ systemctl is-enabled dnsmasq.service 2>&1
 systemctl disable --now dnsmasq.service
 ```
 
-风险点：板子作 WiFi 热点（AP 模式）时 DHCP 失效；作为客户端连接 WiFi 不受影响。
+风险点：开发板作 Wi-Fi 热点（AP 模式）时 DHCP 失效；作为客户端连接 Wi-Fi 不受影响。
 
 回退方法：
 
@@ -171,7 +171,7 @@ systemctl enable --now dnsmasq.service
 | networking.service | 无（已由 NetworkManager 接管） |
 | ua-reboot-cmds.service | 无（不使用 Ubuntu Pro） |
 | ubuntu-advantage.service | 无（同上） |
-| tftpd-hpa.service | 板子不能再作 TFTP 服务端 |
+| tftpd-hpa.service | 开发板不能再作 TFTP 服务端 |
 
 操作步骤：
 
@@ -436,7 +436,7 @@ ssh root@<板卡IP> "rdk-miniboot-update -f /lib/firmware/rdk/miniboot/default/d
 
 验证：串口不再出现 Hit SPACE key to stop autoboot 等待窗口；U-Boot 阶段串口输出静默（内核启动后串口恢复）。
 
-回退方法：还原 6.1~6.3 修改前备份的源码文件，重新构建刷写；或刷入板子 /lib/firmware/rdk/miniboot/default/ 目录下日期较早的官方出厂包。
+回退方法：还原 6.1~6.3 修改前备份的源码文件，重新构建刷写；或刷入开发板 /lib/firmware/rdk/miniboot/default/ 目录下日期较早的官方出厂包。
 
 ## 内核配置精简（需 SDK 编译环境）
 
@@ -592,7 +592,7 @@ systemctl is-enabled fstrim.timer 2>&1
 systemctl disable --now fstrim.timer fstrim.service
 ```
 
-风险点：eMMC 介质上 fstrim 有效，eMMC 启动的板子保留本项。
+风险点：eMMC 介质上 fstrim 有效，eMMC 启动的开发板保留本项。
 
 回退方法：
 

@@ -455,7 +455,7 @@ This example relies on an RTSP stream. If it is inconvenient for users to set up
 
 Users can start the streaming service with the following command:
 
-```
+```bash
 cd /app/pydev_demo/08_decode_rtsp_stream/
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# sudo ./live555MediaServer &
 ```
@@ -501,23 +501,23 @@ The example program `decode_rtsp_stream.py` can modify startup parameters to set
 **Several Common Startup Methods**
 
 Decode the default stream and enable HDMI display:
-```
+```bash
 sudo ./decode_rtsp_stream.py
 ```
 Decode the default stream and disable HDMI display:
-```
+```bash
 sudo ./decode_rtsp_stream.py -d 0
 ```
 Decode a single RTSP stream:
-```
+```bash
 sudo ./decode_rtsp_stream.py -u "rtsp://x.x.x.x/xxx"
 ```
 Decode multiple RTSP streams:
-```
+```bash
 sudo ./decode_rtsp_stream.py -u "rtsp://x.x.x.x/xxx;rtsp://x.x.x.x/xxx"
 ```
 Decode the default stream and enable inference:
-```
+```bash
 sudo ./decode_rtsp_stream.py -a
 ```
 
@@ -528,7 +528,7 @@ sudo ./decode_rtsp_stream.py -a
 
 - When using `ffmpeg` to open video files in formats like `.mp4` or `.avi` for streaming, add the `-vbsf h264_mp4toannexb` option to include `PPS` and `SPS` information in the stream. For example:
 
-    ```
+    ```text
     ffmpeg -re -stream_loop -1 -i xxx.mp4 -vcodec copy -vbsf h264_mp4toannexb -f rtsp rtsp://192.168.1.195:8554/h264_stream
     ```
 

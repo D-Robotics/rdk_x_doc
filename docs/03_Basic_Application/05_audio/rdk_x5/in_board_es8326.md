@@ -58,13 +58,13 @@ by-path/   controlC0  pcmC0D0c   pcmC0D0p   timer
 
 运行以下命令：
 
-```
+```text
 arecord -Dhw:0,0 -c 2 -r 48000 -f S24_LE -t wav -d 10 /userdata/record1.wav
 ```
 
 输出如下，此时应正常录制音频文件：
 
-```
+```text
 Recording WAVE '/userdata/record1.wav' : Signed 24 bit Little Endian, Rate 48000 Hz, Stereo
 ```
 
@@ -74,13 +74,13 @@ Recording WAVE '/userdata/record1.wav' : Signed 24 bit Little Endian, Rate 48000
 
 运行以下命令：
 
-```
+```text
 aplay -D hw:0,0 /userdata/record1.wav
 ```
 
 输出如下，此时应正常播放音频文件：
 
-```
+```text
 Playing WAVE '/userdata/record1.wav' : Signed 24 bit Little Endian, Rate 48000 Hz, Stereo
 ```
 正常情况下，可以在耳机中听到刚刚录制的声音。

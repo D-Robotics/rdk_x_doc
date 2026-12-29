@@ -12,40 +12,40 @@ IO 管脚的复用和配置，以及上电默认状态、复用、驱动能力�
 
 ### 示例
 
-以查询`LSIO_UART3_RXD`号管脚的复用、方向控制、数据寄存器地址为例进行说明：
+以查询 `LSIO_UART3_RXD` 号管脚的复用、方向控制、数据寄存器地址为例进行说明：
 
 **功能复用寄存器说明：**
 
 - 打开表格，选择  `PIN Mux List` 的数据表。
-- 第 B 列是 PinName，找到`LSIO_UART3_RXD`所在的行，第 F 列表示默认 function，为`LSIO_GPIO0_PIN10`，即功能为 GPIO，GPIO 名为`LSIO_GPIO0_PIN10`。第 I, K, M, O 列表示每种 function 对应的功能，如下图所示：
+- 第 B 列是 PinName，找到 `LSIO_UART3_RXD` 所在的行，第 F 列表示默认 function，为 `LSIO_GPIO0_PIN10`，即功能为 GPIO，GPIO 名为 `LSIO_GPIO0_PIN10`。第 I, K, M, O 列表示每种 function 对应的功能，如下图所示：
 ![image-LSIO_UART3_RXD_func](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/LSIO_UART3_RXD_func.png)
 
-- 配置 PIN 功能：选择`LSIO PIN Control Register`数据表，如下图所示：
+- 配置 PIN 功能：选择 `LSIO PIN Control Register` 数据表，如下图所示：
 ![image-LSIO_UART3_RXD_mux](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/LSIO_UART3_RXD_mux.png)
-    - 数据表的第一行记录了寄存器的基地址，也就是`0x34180000`；
+    - 数据表的第一行记录了寄存器的基地址，也就是 `0x34180000`；
     - 数据表的第 A 列记录了各个寄存器的偏移；
     - 数据表的第 G 列描述了寄存器的功能；
-    - 在数据表 G 列找到“`lsio_uart3_rxd PIN mux selector`”所在的行，可以看到`LSIO_UART3_RXD`的`PIN mux`寄存器偏移为`0x84`，完整地址可由`基地址 + 偏移`得到：`0x34180000 + 0x84 = 0x34180084`；
-    - 找到以上配置项后，就可以设置对应 PIN 的 function，Function[x]代表了如果想要配置为该功能，需要在寄存器内的对应偏移写入对应的[x]。例如在寄存器`0x34180084`的`bit20-21`置为`0x0`，表示`LSIO_UART3_RXD`引脚被配置为`uart3 rx`功能，也就是`Function 0`；配置为`0x1`，表示`LSIO_UART3_RXD`引脚被配置为`i2c5 scl`功能，也就是`Function 1`；配置为`0x2`，表示`LSIO_UART3_RXD`引脚被配置为`GPIO`功能，也就是`Function 2`；
+    - 在数据表 G 列找到“`lsio_uart3_rxd PIN mux selector`”所在的行，可以看到 `LSIO_UART3_RXD` 的 `PIN mux` 寄存器偏移为 `0x84`，完整地址可由 `基地址 + 偏移` 得到：`0x34180000 + 0x84 = 0x34180084`；
+    - 找到以上配置项后，就可以设置对应 PIN 的 function，Function[x]代表了如果想要配置为该功能，需要在寄存器内的对应偏移写入对应的[x]。例如在寄存器 `0x34180084` 的 `bit20-21` 置为 `0x0`，表示 `LSIO_UART3_RXD` 引脚被配置为 `uart3 rx` 功能，也就是 `Function 0`；配置为 `0x1`，表示 `LSIO_UART3_RXD` 引脚被配置为 `i2c5 scl` 功能，也就是 `Function 1`；配置为 `0x2`，表示 `LSIO_UART3_RXD` 引脚被配置为 `GPIO` 功能，也就是 `Function 2`；
 
-- 配置 PIN 属性：选择`LSIO PIN Control Register`数据表，如下图所示：
+- 配置 PIN 属性：选择 `LSIO PIN Control Register` 数据表，如下图所示：
 ![image-LSIO_UART3_RXD_IO_ctr_no_ms](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/LSIO_UART3_RXD_IO_ctr_no_ms.png)
-    - 数据表的第一行记录了寄存器的基地址，也就是`0x34180000`；
+    - 数据表的第一行记录了寄存器的基地址，也就是 `0x34180000`；
     - 数据表的第 A 列记录了各个寄存器的偏移；
     - 数据表的第 G 列描述了寄存器的功能；
-    - 在数据表 G 列找到“`lsio_uart3_rxd pull up enable`”所在的行，可以看到`LSIO_UART3_RXD`的 PU/PD/施密特开关/PIN 驱动力的寄存器偏移为`0x3C`，完整地址可由基地址 + 偏移得到：`0x34180000 + 0x3C = 0x3418003C`;
-    - PIN 的驱动力具体数值请参考`Description for GPlO App`.数据表的驱动力表格;
-    - PIN 的电源域请搜索`mode select`并在 G 列确认当前寄存器控制的 PIN 包含了`LSIO_UART3_RXD`，可以看到控制 PIN 电源域的寄存器偏移为`0x38`，完整地址可由`基地址 + 偏移`得到：`0x34180000 + 0x38 = 0x34180038`如下图所示：
+    - 在数据表 G 列找到“`lsio_uart3_rxd pull up enable`”所在的行，可以看到 `LSIO_UART3_RXD` 的 PU/PD/施密特开关/PIN 驱动力的寄存器偏移为 `0x3C`，完整地址可由基地址 + 偏移得到：`0x34180000 + 0x3C = 0x3418003C`;
+    - PIN 的驱动力具体数值请参考 `Description for GPlO App`.数据表的驱动力表格;
+    - PIN 的电源域请搜索 `mode select` 并在 G 列确认当前寄存器控制的 PIN 包含了 `LSIO_UART3_RXD`，可以看到控制 PIN 电源域的寄存器偏移为 `0x38`，完整地址可由 `基地址 + 偏移` 得到：`0x34180000 + 0x38 = 0x34180038` 如下图所示：
     ![image-LSIO_UART3_RXD_IO_ctr_ms](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/LSIO_UART3_RXD_IO_ctr_ms.png)
 
 - 配置寄存器时，建议先把该值先读出来，然后只修改所需寄存器比特后再写回。
 
 **GPIO 控制和数据寄存器：**
 
-- 在表格的`DW_apb_gpio8_mem_map_v1.0`和`DW_apb_gpio32_mem_map_v1.0`数据表，描述了引脚对应的 GPIO 方向寄存器和数值寄存器，如下图（`DW_apb_gpio32_mem_map_v1.0`）所示：
+- 在表格的 `DW_apb_gpio8_mem_map_v1.0` 和 `DW_apb_gpio32_mem_map_v1.0` 数据表，描述了引脚对应的 GPIO 方向寄存器和数值寄存器，如下图（`DW_apb_gpio32_mem_map_v1.0`）所示：
 ![image-LSIO_UART3_RXD_gpio_reg](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/LSIO_UART3_RXD_gpio_reg.png)
 
-- 例如引脚`LSIO_UART3_RXD`对应的 GPIO 为`LSIO_GPIO0_PIN10`，如上图所示，`LSIO_GPIO0`的控制器的基地址为`0x34120000`，那么数值寄存器地址就是`0x34120000`，方向寄存器地址就是`0x34120004`。`LSIO_UART3_RXD`引脚在这两个寄存器中对应的 bit 偏移为 GPIO 的序号。引脚`LSIO_UART3_RXD`所对应的 GPIO 为`LSIO_GPIO0_PIN10`，那么 bit 偏移就是 10。
+- 例如引脚 `LSIO_UART3_RXD` 对应的 GPIO 为 `LSIO_GPIO0_PIN10`，如上图所示，`LSIO_GPIO0` 的控制器的基地址为 `0x34120000`，那么数值寄存器地址就是 `0x34120000`，方向寄存器地址就是 `0x34120004`。`LSIO_UART3_RXD` 引脚在这两个寄存器中对应的 bit 偏移为 GPIO 的序号。引脚 `LSIO_UART3_RXD` 所对应的 GPIO 为 `LSIO_GPIO0_PIN10`，那么 bit 偏移就是 10。
 
 ## 驱动代码
 
@@ -73,7 +73,7 @@ x5.dtsi 中的节点主要声明 SoC 共有特性，和具体电路板无关，�
 
 #### DTS 配置
 
-X5 所有引脚的 GPIO 配置位于 SDK 包的 kernel 文件夹下路径为`arch/arm64/boot/dts/hobot/pinmux-gpio.dtsi`的文件内。
+X5 所有引脚的 GPIO 配置位于 SDK 包的 kernel 文件夹下路径为 `arch/arm64/boot/dts/hobot/pinmux-gpio.dtsi` 的文件内。
 用户需要配置特定引脚为 GPIO 功能时，可以直接引用预定义 GPIO 配置：
 
 ```c
@@ -133,7 +133,7 @@ X5 GPIO 在 Kernel Space 的接口都是 Linux 的标准接口，更多使用方
 
 #### 调用接口
 
-使用 export 导出 gpio 的控制权以后会有路径`/sys/class/gpio/gpio356/`，路径下有如下属性：
+使用 export 导出 gpio 的控制权以后会有路径 `/sys/class/gpio/gpio356/`，路径下有如下属性：
 
 -   direction：表示 GPIO 端口方向，读取为"in"或"out"，写入"in"或者"out"可以设置输入或输出
 -   value：表示 GPIO 的电平，0 为低电平，1 为高电平，如果 GPIO 配置为输出，则 value 值可写
@@ -157,13 +157,13 @@ echo 356 > /sys/class/gpio/unexport
 
 首先，检查内核是否已经挂载了 debugfs，如果下列命令输出不为空，则代表当前已挂载 debugfs：
 
-```
+```bash
 mount | grep debugfs
 ```
 
 如果输出为空，则执行以下命令挂载 debugfs：
 
-```
+```bash
 mount -t debugfs none /sys/kernel/debug
 ```
 

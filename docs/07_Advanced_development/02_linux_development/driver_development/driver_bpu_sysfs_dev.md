@@ -31,25 +31,25 @@ sidebar_position: 9
 
   - 以 BPU0 为例，将调频策略设为 userspace
 
-    ```
+    ```bash
     echo userspace > /sys/devices/system/bpu/bpu0/devfreq/devfreq*/governor
     ```
 
   - 查看 BPU 支持频率：
 
-    ```
+    ```bash
     cat /sys/devices/system/bpu/bpu0/devfreq/devfreq*/available_frequencies
     ```
 
   - 设置 BPU 为目标频率，目标频率需要被 BPU 支持：
 
-    ```
+    ```bash
     echo 600000000 > /sys/devices/system/bpu/bpu0/devfreq/devfreq*/userspace/set_freq
     ```
 
   - 确认被设置的频率：
 
-    ```
+    ```bash
     cat /sys/devices/system/bpu/bpu0/devfreq/devfreq*/cur_freq
     ```
 

@@ -307,7 +307,7 @@ int main() {
   ```
 
 编译和运行
-保存代码到`can_loopback.c`文件中。
+保存代码到 `can_loopback.c` 文件中。
 
 编译程序：
 

@@ -16,13 +16,13 @@ sidebar_position: 11
 
 通过以下路径可以控制对 bpu 的调频
 
-```
+```text
 /sys/class/devfreq/3a000000.bpu
 ```
 
 目前 BPU 支持两个频点
 
-```
+```bash
 root@buildroot:/$ cat /sys/class/devfreq/3a000000.bpu/available_frequencies
 500000000 1000000000
 ```
@@ -35,7 +35,7 @@ BPU 支持的 governor 包括
 
 若要调整 BPU 的 governor，可以通过以下命令
 
-```
+```bash
 echo userspace >/sys/class/devfreq/3a000000.bpu/governor
 echo performance >/sys/class/devfreq/3a000000.bpu/governor
 echo powersave >/sys/class/devfreq/3a000000.bpu/governor
@@ -43,14 +43,14 @@ echo powersave >/sys/class/devfreq/3a000000.bpu/governor
 
 若想手动调整频率
 
-```
+```bash
 echo userspace >/sys/class/devfreq/3a000000.bpu/governor
 echo 500000000 >/sys/class/devfreq/3a000000.bpu/userspace/set_freq
 ```
 
 查看当前频率
 
-```
+```bash
 cat /sys/class/devfreq/3a000000.bpu/cur_freq
 ```
 
@@ -58,13 +58,13 @@ cat /sys/class/devfreq/3a000000.bpu/cur_freq
 
 通过以下路径可以控制对 GPU 3D 的调频
 
-```
+```text
 /sys/class/devfreq/3c000000.gc8000
 ```
 
 目前 GPU 3D 支持 4 个频点
 
-```
+```bash
 cat /sys/class/devfreq/3c000000.gc8000/available_frequencies
 200000000 400000000 750000000 1000000000
 ```
@@ -78,7 +78,7 @@ GPU 3D 支持的 governor 包括
 
 若要调整 GPU 3D 的 governor，可以通过以下命令
 
-```
+```bash
 echo userspace >/sys/class/devfreq/3c000000.gc8000/governor
 echo performance >/sys/class/devfreq/3c000000.gc8000/governor
 echo powersave >/sys/class/devfreq/3c000000.gc8000/governor
@@ -86,13 +86,13 @@ echo simple_ondemand >/sys/class/devfreq/3c000000.gc8000/governor
 ```
 
 若想手动调整频率
-```
+```bash
 echo userspace >/sys/class/devfreq/3c000000.gc8000/governor
 echo 750000000 >/sys/class/devfreq/3c000000.gc8000/userspace/set_freq
 ```
 
 查看当前频率
-```
+```bash
 cat /sys/class/devfreq/3c000000.gc8000/cur_freq
 ```
 
@@ -100,13 +100,13 @@ cat /sys/class/devfreq/3c000000.gc8000/cur_freq
 
 通过以下路径可以控制对 DDR 的调频
 
-```
+```text
 /sys/class/devfreq/soc\:ddrc-freq
 ```
 
 不同的 DDR 颗粒支持的频点可能不一致，通过以下命令可获取当前支持的频点
 
-```
+```bash
 root@buildroot:/$ cat /sys/class/devfreq/soc\:ddrc-freq/available_frequencies
 266000000 1066000000 2133000000 3200000000
 ```
@@ -120,7 +120,7 @@ DDR 支持的 governor 包括
 
 若要调整 ddr 的 governor，可以通过以下命令
 
-```
+```bash
 echo userspace >/sys/class/devfreq/soc\:ddrc-freq/governor
 echo performance >/sys/class/devfreq/soc\:ddrc-freq/governor
 echo simple_ondemand >/sys/class/devfreq/soc\:ddrc-freq/governor
@@ -129,14 +129,14 @@ echo powersave >/sys/class/devfreq/soc\:ddrc-freq/governor
 
 若想手动调整频率
 
-```
+```bash
 echo userspace >/sys/class/devfreq/soc\:ddrc-freq/governor
 echo 266000000 >/sys/class/devfreq/soc\:ddrc-freq/userspace/set_freq
 ```
 
 查看当前频率
 
-```
+```bash
 cat /sys/class/devfreq/soc\:ddrc-freq/cur_freq
 ```
 
@@ -144,13 +144,13 @@ cat /sys/class/devfreq/soc\:ddrc-freq/cur_freq
 
 通过以下路径可以控制对 cpu 的调频
 
-```
+```text
 /sys/devices/system/cpu/cpufreq/policy0/
 ```
 
 目前支持的频率包括
 
-```
+```bash
 cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies
 300000 600000 1200000 1500000
 ```
@@ -159,7 +159,7 @@ cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies
 
 通过以下命令可以打开超频功能
 
-```
+```bash
 echo 1 >/sys/devices/system/cpu/cpufreq/boost
 echo performance >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 ```
@@ -174,7 +174,7 @@ echo performance >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 
 若要调整 CPU 的 governor，可以通过以下命令
 
-```
+```bash
 echo performance >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 echo ondemand >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 echo userspace >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
@@ -184,14 +184,14 @@ echo schedutil >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 
 若想手动调整频率
 
-```
+```bash
 echo userspace >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 echo 1200000 >/sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed
 ```
 
 查看当前频率
 
-```
+```bash
 cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_cur_freq
 ```
 
@@ -199,7 +199,7 @@ cat /sys/devices/system/cpu/cpufreq/policy0/cpuinfo_cur_freq
 
 CPU core 在不使用时，可以将其拔出，也可以进一步降低功耗，除了 core0 不支持 hotpulg，core1~core7 均支持 hotplug。
 
-```
+```bash
 echo 0 >/sys/devices/system/cpu/cpu1/online  #disable cpu1
 echo 1 >/sys/devices/system/cpu/cpu1/online  #enable cpu1
 ```
@@ -210,4 +210,4 @@ echo 1 >/sys/devices/system/cpu/cpu1/online  #enable cpu1
 
 ## 休眠唤醒
 
-休眠可以通过长按按键，也可以通过输入`hobot-suspend`指令；短按按键，设备唤醒；
+休眠可以通过长按按键，也可以通过输入 `hobot-suspend` 指令；短按按键，设备唤醒；

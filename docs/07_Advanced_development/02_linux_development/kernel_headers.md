@@ -13,7 +13,7 @@ sidebar_position: 5
 ```bash
 sudo apt install hobot-kernel-headers
 ```
-命令运行成功后，内核头文件会被安装到`/usr/src`目录下
+命令运行成功后，内核头文件会被安装到 `/usr/src` 目录下
 ```bash
 root@ubuntu:~# ls /usr/src/linux-headers-*
 arch   certs   Documentation  firmware  include  ipc      kernel  Makefile  Module.symvers  samples  security  System.map  usr
@@ -54,7 +54,7 @@ static void __exit hello_exit(void)
 module_init(hello_init);
 module_exit(hello_exit);
 ```
-模块加载时打印`Hello, World!`, 模块卸载时打印`Goodbye, World!`。
+模块加载时打印 `Hello, World!`, 模块卸载时打印 `Goodbye, World!`。
 
 ### 编写 Makefile
 打开你熟悉的编辑器（比如 VIM），创建文件 `Makefile`，输入下面的内容：
@@ -71,11 +71,11 @@ clean:
 	rm -rf *.ko *.o *.mod.o *.mod.c *.symvers  modul* .*.ko.cmd .*.o.cmd .tmp_versions
 endif
 ```
-- `PWD`指定源码路径，即 hello.c 的路径。
-- `KDIR`指定内核源码路径。
-- `KERNELRELEASE`是在内核源码的顶层 Makefile 里定义的变量。
+- `PWD` 指定源码路径，即 hello.c 的路径。
+- `KDIR` 指定内核源码路径。
+- `KERNELRELEASE` 是在内核源码的顶层 Makefile 里定义的变量。
 
-保存`Makefile`后，执行`make`命令完成模块的编译，生成`hello.ko`文件。
+保存 `Makefile` 后，执行 `make` 命令完成模块的编译，生成 `hello.ko` 文件。
 ```bash
 root@ubuntu:~# make
 make  -C /usr/src/linux-headers-6.1.83 M=/root modules
@@ -93,7 +93,7 @@ make[1]: Leaving directory '/usr/src/linux-headers-6.1.83'
 :::info 注意
 - **RDK X5**: 没有启用内核模块签名机制,驱动模块可以直接加载
 - **RDK X3**: 自系统版本 3.0.1 开始已取消内核模块签名机制,驱动模块可以直接加载
-- **RDK X3 旧版本** (3.0.1 之前): 需要使用`hobot-sign-file`命令对驱动模块进行签名后才能加载
+- **RDK X3 旧版本** (3.0.1 之前): 需要使用 `hobot-sign-file` 命令对驱动模块进行签名后才能加载
 :::
 
 对于当前版本的 RDK X5 和 RDK X3,编译好的驱动模块可以直接加载使用,无需额外的签名步骤。
@@ -104,7 +104,7 @@ root@ubuntu:~# hobot-sign-file hello.ko
 Sign Kernel Module File Done.
 ```
 未签名的模块在旧版本系统上加载时会报错:
-```
+```text
 insmod: ERROR: could not insert module hello.ko: Required key not available
 ```
 
@@ -127,7 +127,7 @@ root@ubuntu:~# lsmod | grep hello
 hello                  16384  0
 ```
 
-执行命令`dmesg`查看内核打印信息如下：
+执行命令 `dmesg` 查看内核打印信息如下：
 ```bash
 [ 3104.480361] hello: loading out-of-tree module taints kernel.
 [ 3104.480703] Hello, World!
@@ -138,15 +138,15 @@ hello                  16384  0
 
 如果想要自定义的驱动模块在开机时自动加载，请按照以下步骤进行配置：
 
-拷贝`hello.ko`到 `/lib/modules/{Kernel Version}` 目录，命令如下：
+拷贝 `hello.ko` 到 `/lib/modules/{Kernel Version}` 目录，命令如下：
 ```bash
 sudo cp -f hello.ko /lib/modules/`uname -r`
 ```
-执行`depmod`命令更新模块的依赖关系：
+执行 `depmod` 命令更新模块的依赖关系：
 ```bash
 sudo depmod
 ```
-最后在 `/lib/modules-load.d` 目录下新建一个`conf`扩展名的配置文件，例如 `hello.conf`,在配置文件里添加需要自动加载的模块名（模块名不需要`.ko` 扩展名），例如需要自动加载`hello.ko`,就写一行`hello`，如果有多个模块需要加载，一个配置文件可以添加多个自加载模块，一行一个模块名，可以通过以下命令简便的完成配置文件的新建和配置：
+最后在 `/lib/modules-load.d` 目录下新建一个 `conf` 扩展名的配置文件，例如 `hello.conf`,在配置文件里添加需要自动加载的模块名（模块名不需要 `.ko` 扩展名），例如需要自动加载 `hello.ko`,就写一行 `hello`，如果有多个模块需要加载，一个配置文件可以添加多个自加载模块，一行一个模块名，可以通过以下命令简便的完成配置文件的新建和配置：
 ```bash
 sudo echo hello > /lib/modules-load.d/hello.conf
 ```

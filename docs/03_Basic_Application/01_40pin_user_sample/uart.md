@@ -20,7 +20,7 @@ RDK X5 在 40PIN 上默认使能 UART1，物理管脚号 8 和 10，IO 电压 3.
 
 </DocScope>
 
-请参阅 `/app/40pin_samples/test_serial.py`了解如何使用串口的详细信息。
+请参阅 `/app/40pin_samples/test_serial.py` 了解如何使用串口的详细信息。
 
 ## 回环测试
 把 TXD 和 RXD 在硬件上进行连接，然后运行测试程序，进行写和读操作，预期结果是读出的数据要完全等于写入的数据
@@ -34,9 +34,9 @@ RDK X5 在 40PIN 上默认使能 UART1，物理管脚号 8 和 10，IO 电压 3.
 ### 测试过程
 
 - 运行 `python3 /app/40pin_samples/test_serial.py`
-- 从打印的串口设备（其中 /dev/ttyS0 是系统调试口，不建议对它进行测试，除非你完全明白它的作用）中选择总线号和片选号作为输入选项，例如 RDK X3 选择测试 `/dev/ttyS3`，RDK X5 选择测试 `/dev/ttyS1`按回车键确认，并输入波特率参数：
+- 从打印的串口设备（其中 /dev/ttyS0 是系统调试口，不建议对它进行测试，除非你完全明白它的作用）中选择总线号和片选号作为输入选项，例如 RDK X3 选择测试 `/dev/ttyS3`，RDK X5 选择测试 `/dev/ttyS1` 按回车键确认，并输入波特率参数：
 
-```
+```text
 List of enabled UART:
 /dev/ttyS0  /dev/ttyS1  /dev/ttyS3  /dev/ttyUSB0
 
@@ -47,7 +47,7 @@ Serial<id=0x7f819dcac0, open=True>(port='/dev/ttyS3', baudrate=921600, bytesize=
 
 - 程序正确运行起来后会持续打印 `Send: AA55` 和 `Recv:  AA55`：
 
-```
+```text
 Starting demo now! Press CTRL+C to exit
 Send:  AA55
 Recv:  AA55

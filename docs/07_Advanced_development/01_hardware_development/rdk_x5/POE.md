@@ -30,4 +30,4 @@ PoE Hat 的主要功能是将输入的 AC 电源，转换为 DC 电源。对 RDK
 
 ## PoE Hat
 
-用户在设计或选购 PoE Hat 时，应当注意其支持的协议标准。地瓜推荐使用 IEEE 802.3at 标准的 PoE 方案，以保证 RDK X5 及相关外设的可靠使用。
+用户在设计或选购 PoE Hat 时，应当注意其支持的协议标准。D-Robotics 推荐使用 IEEE 802.3at 标准的 PoE 方案，以保证 RDK X5 及相关外设的可靠使用。

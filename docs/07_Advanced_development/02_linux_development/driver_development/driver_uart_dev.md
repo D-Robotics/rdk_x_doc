@@ -14,7 +14,7 @@ X3 芯片共有 4 路串口：UART0、UART1，UART2，UART3
 
 ### 代码路径
 
-```
+```text
 drivers/tty/serial/hobot_serial.c
 drivers/tty/serial/hobot_serial.h
 ```
@@ -29,7 +29,7 @@ SERIAL_HOBOT_UART_CONSOLE
 
 ### DTS 设备节点配置
 
-在 hobot-xj3.dtsi 文件中有 uart0-3 的通用配置，此文件内配置一般不做修改，当需要使能对应的串口时，可以到具体的板子配置设备树中修改、添加自定义配置，例如在 hobot-x3-sdb.dts 文件内使能 uart0、1、3
+在 hobot-xj3.dtsi 文件中有 uart0-3 的通用配置，此文件内配置一般不做修改，当需要使能对应的串口时，可以到具体的开发板配置设备树中修改、添加自定义配置，例如在 hobot-x3-sdb.dts 文件内使能 uart0、1、3
 
 ```c
 /* arch/arm64/boot/dts/hobot/hobot-xj3.dtsi */
@@ -71,13 +71,13 @@ uart0: serial@0xA5000000 {
 
 编译 uart_duplex.c 代码，具体代码如附录 A
 
-```
+```text
 /opt/gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu/bin/aarch64-linux-gnu-gcc -o uart_duplex uart_duplex.c  -lpthread
 ```
 
 回环测试命令：打开/dev/ttyS3，默认波特率 4Mbps，默认每轮测试 1MB 数据，测试 100 轮，读写同时进行，每发、收 512 字节做一轮数据校验，完整一轮测试结束后，如果没有出错则打印校验正确。
 
-```
+```bash
 # ./uart_duplex -c 100 -d /dev/ttyS3
 test size:1024 Kbytes, baud:4000000
 Start receive thread

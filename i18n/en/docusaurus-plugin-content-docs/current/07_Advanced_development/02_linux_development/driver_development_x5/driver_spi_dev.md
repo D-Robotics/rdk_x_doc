@@ -12,9 +12,9 @@ On the RDK X5, the pins brought out are mainly on the 40-pin header, specificall
 
 ## Linux SPI Driver Framework Overview
 
-- **spi driver layer**: This layer mainly implements operations for the SPI hardware IP, and also implements the interfaces defined by the SPI framework.
-- **spi framework layer**: This layer can be considered as an adaptation layer for the SPI driver. It defines a set of interfaces that the lower layer (driver) needs to implement, while providing a common interface that abstracts hardware details to the upper layers.
-- **spi char device layer**: Provides nodes for the user space, making it easier for data exchange between user space and kernel space.
+- **SPI driver layer**: This layer mainly implements operations for the SPI hardware IP, and also implements the interfaces defined by the SPI framework.
+- **SPI framework layer**: This layer can be considered as an adaptation layer for the SPI driver. It defines a set of interfaces that the lower layer (driver) needs to implement, while providing a common interface that abstracts hardware details to the upper layers.
+- **SPI char device layer**: Provides nodes for the user space, making it easier for data exchange between user space and kernel space.
 
 ### Code Path
 

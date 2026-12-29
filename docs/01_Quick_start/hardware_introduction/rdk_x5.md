@@ -32,11 +32,11 @@ RDK X5 提供了网口、USB、摄像头、LCD、HDMI、CANFD、40PIN 等功能�
 
 | 序号 | 功能 | 序号 | 功能 | 序号 | 功能 |
 | -------- | ---------------------------- | -------- | ----------------------- | ----------------------- | ----------------------- |
-| 1 | 供电接口 （USB Type C） | 2 | RTC 电池接口 <br/>(靠近 PWR 的引脚为 B+，另一引脚为 GND)| 3 | 闪连接口 （USB Type C） |
-| 4 | 调试串口（Micro USB） | 5 | 2 路 MIPI Camera 接口 | 6 | 千兆以太网口，支持 POE |
-| 7 | 4 路 USB 3.0 Type A 接口 | 8 | CAN FD 高速接口 | 9 | 40PIN 接口 |
+| 1 | 供电接口 （USB Type-C） | 2 | RTC 电池接口 <br/>(靠近 PWR 的引脚为 B+，另一引脚为 GND)| 3 | 闪连接口 （USB Type-C） |
+| 4 | 调试串口（Micro USB） | 5 | 2 路 MIPI Camera 接口 | 6 | 千兆以太网口，支持 PoE |
+| 7 | 4 路 USB 3.0 Type-A 接口 | 8 | CAN FD 高速接口 | 9 | 40PIN 接口 |
 | 10 | HDMI 显示接口 | 11 | 多标准兼容耳机接口 | 12 | 板载 Wi-Fi 天线 |
-| 13 | TF 卡接口（底面） | 14 | LCD 显示接口（MIPI DSI） |  |  |
+| 13 | Micro SD 卡接口（底面） | 14 | LCD 显示接口（MIPI DSI） |  |  |
 
 </DocScope>
 <DocScope versions=">=3.5.0" products="RDK X5 Module">
@@ -58,20 +58,20 @@ RDK X5 Module Carrier Board 是 RDK X5 Module 的配套 IO 载板，提供了丰
 
 - CAN 总线接口（采用 TCAN4550 芯片，SPI 转 CAN）
 - 耳机音频接口（基于 ES8326B，支持 I²S 转音频 DAC&ADC）
-- 四路 USB 3.0 接口（通过 GL3510 USB Hub 扩展）
+- 四路 USB 3.0 接口（通过 GL3510 USB hub 扩展）
 
 ![img-20250416-161040](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/img-20250416-161040.png)
 
 | 序号 | 功能 | 序号 | 功能 | 序号 | 功能 |
 | -------- | ---------------------------- | -------- | ----------------------- | ----------------------- | ----------------------- |
-| 1	| USB Type C 5V/5A 供电接口 | 9	| CAM2 接口，4lane | 17 | Audio 接口 |
+| 1	| USB Type-C 5V/5A 供电接口 | 9	| CAM2 接口，4lane | 17 | Audio 接口 |
 | 2	| USB2.0 配置 header | 10	| CAM1 接口，4lane | 18 | IO 电平选择 header |
 | 3	| USB2.0 接口 | 11	| 40pin header | 19 | MIPI DSI 接口 |
 | 4	| USB3.0 HOST 接口 x2 | 12	| 核心模组接口 | 20 | Micro SD 卡接口（背面） |
 | 5	| USB3.0 HOST 接口 x2 | 13	| RTC 电池接口 | 21 | HDMI 接口 |
 | 6	| 千兆以太网口 | 14	| CAN 终端电阻接入开关 | 22 | Debug 口，USB 转串口（背面） |
 | 7	| 风扇接口 | 15	| CAN 总线接口 | 23 | Sleep 按键 |
-| 8	| POE 接口 | 16	| 功能控制 IO header | 24 | 电源开关 |
+| 8	| PoE 接口 | 16	| 功能控制 IO header | 24 | 电源开关 |
 
 </DocScope>
 
@@ -97,7 +97,7 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 安装时需要首先确认正确的方向和定位，避免对核心模组、载板的连接器造成损伤。
 
-![img-20250418-111059](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/img-20250418-111059-en.png)
+![img-20250418-111059](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/img-20250418-111059-en.png)
 
 模组安装方法如下：
 
@@ -111,11 +111,11 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 <DocScope versions=">=3.5.0" products="RDK X5">
 
-开发板提供一路 USB Type C 接口(接口 1)，作为供电接口，需要使用支持**5V/5A**的电源适配器为开发板供电。将电源适配器接入开发板后，**<font color='Green'>绿色</font> 电源指示灯 亮起**，说明开发板供电正常，3.1.0 版本后，**<font color='Orange'>橙色</font> 状态指示灯 闪烁**，说明系统运行正常。
+开发板提供一路 USB Type-C 接口(接口 1)，作为供电接口，需要使用支持**5V/5A**的电源适配器为开发板供电。将电源适配器接入开发板后，**<font color='Green'>绿色</font> 电源指示灯 亮起**，说明开发板供电正常，3.1.0 版本后，**<font color='Orange'>橙色</font> 状态指示灯 闪烁**，说明系统运行正常。
 </DocScope>
 <DocScope versions=">=3.5.0" products="RDK X5 Module">
 
-开发板提供一路 USB Type C 接口(接口 1)，作为供电接口，需要使用支持**5V/5A**的电源适配器为开发板供电。将电源适配器接入开发板后，**<font color='Green'>绿色</font> 5V 指示灯 PWR 指示灯 亮起**，说明开发板供电正常，**<font color='Green'>绿色</font> ACT 指示灯 闪烁**，说明系统运行正常。
+开发板提供一路 USB Type-C 接口(接口 1)，作为供电接口，需要使用支持**5V/5A**的电源适配器为开发板供电。将电源适配器接入开发板后，**<font color='Green'>绿色</font> 5V 指示灯 PWR 指示灯 亮起**，说明开发板供电正常，**<font color='Green'>绿色</font> ACT 指示灯 闪烁**，说明系统运行正常。
 
 </DocScope>
 
@@ -163,12 +163,12 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 </DocScope>
 
-通常情况下，用户第一次使用该接口时需要在电脑上安装 CH340 驱动，用户可搜索`CH340串口驱动`关键字进行下载、安装。
+通常情况下，用户第一次使用该接口时需要在电脑上安装 CH340 驱动，用户可搜索 `CH340串口驱动` 关键字进行下载、安装。
 
 
 ## 有线网口
 
-开发板提供一路千兆以太网接口(接口 6)，支持 1000BASE-T、100BASE-T 标准，默认采用静态 IP 模式，IP 地址为`192.168.127.10` 。如需确认开发板 IP 地址，可通过串口登录设备，并用`ifconfig`命令进行查看 `eth0`网口的配置.
+开发板提供一路千兆以太网接口(接口 6)，支持 1000BASE-T、100BASE-T 标准，默认采用静态 IP 模式，IP 地址为 `192.168.127.10` 。如需确认开发板 IP 地址，可通过串口登录设备，并用 `ifconfig` 命令进行查看 `eth0` 网口的配置.
 
 此外，该接口支持 PoE（Power over Ethernet，以太网供电）功能，无需额外的电源线即可通过网线同时传输数据和电力，使设备的安装更加简便灵活。
 
@@ -194,8 +194,8 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 | 接口类型       | 接口序号 | 接口数量 | 接口描述                                                 |
 | -------------- | -------- | -------- | -------------------------------------------------------- |
-| USB 2.0 Type C | 接口 3    | 1 路      | USB Device 模式，用于连接主机实现 ADB、Fastboot、系统烧录等功能 |
-| USB 3.0 Type A | 接口 7    | 4 路      | USB Host 模式，通过 HUB 扩展出 4 个 USB 端口，用于接入 USB 3.0 外设 |
+| USB 2.0 Type-C | 接口 3    | 1 路      | USB Device 模式，用于连接主机实现 ADB、Fastboot、系统烧录等功能 |
+| USB 3.0 Type-A | 接口 7    | 4 路      | USB Host 模式，通过 HUB 扩展出 4 个 USB 端口，用于接入 USB 3.0 外设 |
 
 </DocScope>
 <DocScope versions=">=3.5.0" products="RDK X5 Module">
@@ -204,8 +204,8 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 | 接口类型       | 接口序号 | 接口数量 | 接口描述                                                 |
 | -------------- | -------- | -------- | -------------------------------------------------------- |
-| USB 2.0 Type C | 接口 3    | 1 路      | USB Device 模式，用于连接主机实现 ADB、Fastboot、系统烧录等功能 |
-| USB 3.0 Type A | 接口 4 & 接口 5 | 4 路      | USB Host 模式，通过 HUB 扩展出 4 个 USB 端口，用于接入 USB 3.0 外设 |
+| USB 2.0 Type-C | 接口 3    | 1 路      | USB Device 模式，用于连接主机实现 ADB、Fastboot、系统烧录等功能 |
+| USB 3.0 Type-A | 接口 4 & 接口 5 | 4 路      | USB Host 模式，通过 HUB 扩展出 4 个 USB 端口，用于接入 USB 3.0 外设 |
 
 ### USB 2.0 切换 HOST
 
@@ -215,15 +215,15 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 ### 接入 U 盘
 
-开发板 USB Type A 接口，支持 U 盘功能，可自动检测 U 盘接入并挂载，默认挂载目录为`/media/sda1`。
+开发板 USB Type-A 接口，支持 U 盘功能，可自动检测 U 盘接入并挂载，默认挂载目录为 `/media/sda1`。
 
 ### 接入 USB 串口转接板
 
-开发板 USB Type A 接口，支持 USB 串口转接板功能，可自动检测 USB 串口转接板接入并创建设备节点`/dev/ttyUSB*` 或者 `/dev/ttyACM*`（星号代表 0 开始的数字）。用户可参考 [使用串口](../../03_Basic_Application/01_40pin_user_sample/uart.md) 章节对串口进行使用。
+开发板 USB Type-A 接口，支持 USB 串口转接板功能，可自动检测 USB 串口转接板接入并创建设备节点 `/dev/ttyUSB*` 或者 `/dev/ttyACM*`（星号代表 0 开始的数字）。用户可参考 [使用串口](../../03_Basic_Application/01_40pin_user_sample/uart.md) 章节对串口进行使用。
 
 ### USB 摄像头
 
-开发板 USB Type A 接口，支持 USB 摄像头功能，可自动检测 USB 摄像头接入并创建设备节点`/dev/video0`。
+开发板 USB Type-A 接口，支持 USB 摄像头功能，可自动检测 USB 摄像头接入并创建设备节点 `/dev/video0`。
 
 ##  IO 电平选择
 
@@ -367,12 +367,12 @@ RDK X5 Module 提供一路 MIPI DSI 的 LCD 显示接口（接口 19），可以
 
 <DocScope versions=">=3.5.0" products="RDK X5">
 
-开发板提供 1 路 Micro SD 存储卡接口(接口 13)。推荐使用至少 16GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
+开发板提供 1 路 Micro SD 卡接口(接口 13)。推荐使用至少 16GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
 
 </DocScope>
 <DocScope versions=">=3.5.0" products="RDK X5 Module">
 
-开发板提供 1 路 Micro SD 存储卡接口(<font color='Red'>背面</font>接口 22)。推荐使用至少 16GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
+开发板提供 1 路 Micro SD 卡接口(<font color='Red'>背面</font>接口 22)。推荐使用至少 16GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
 
 </DocScope>
 
@@ -424,7 +424,7 @@ RDK X5 Module 开发板提供 CANFD 接口（接口 15）和 CAN 终端电阻接
 
 <DocScope versions=">=3.5.0" products="RDK X5">
 
-RDK X5 开发板提供 40PIN 接口，IO 信号采用 3.3V 电平设计。管脚定义兼容树莓派等产品，详细管脚定义、复用关系参考[基础应用开发](../../03_Basic_Application/01_40pin_user_sample/40pin_define.md)章节。
+RDK X5 开发板提供 40PIN 接口，IO 信号采用 3.3V 电平设计。管脚定义兼容树莓派等产品，详细管脚定义、复用关系参考 [基础应用开发](../../03_Basic_Application/01_40pin_user_sample/40pin_define.md) 章节。
 
 </DocScope>
 <DocScope versions=">=3.5.0" products="RDK X5 Module">
@@ -458,7 +458,7 @@ RDK X5 Module 开发板提供 1 路 40PIN 接口，方便用户扩展外围接�
 | J7/J8/J10 | FPC-05F-22PH20 | 讯普 | CAM 接口，MIPI DSI 接口 |
 | J15 | WAFER-SH1.0-4PLB | 讯普 | 风扇接口 |
 | J18 | WAFER-SH1.0-3PLB | 讯普 | CAN 总线接口 |
-| J20 | PH2.54-01-02PZS | 讯普 | POE 接口 |
+| J20 | PH2.54-01-02PZS | 讯普 | PoE 接口 |
 
 </DocScope>
 

@@ -86,7 +86,7 @@ import DocScope from '@site/src/components/DocScope';
 
 **（1）系统与启动稳定性**
 
-- **EMMC/SD 启动可靠性增强**：适配多品牌 SD/TF 卡，显著提高冷启动与热重启的成功率与兼容性。
+- **eMMC/SD 启动可靠性增强**：适配多品牌 SD/Micro SD 卡，显著提高冷启动与热重启的成功率与兼容性。
 - **系统配置一致性优化**：srpi-config 音频配置流程改进，与 Ubuntu PulseAudio 通道切换保持同步，减少用户额外配置成本。
 
 **（2）媒体链路与显示适配**
@@ -173,7 +173,7 @@ RDK X5 V3.3.3 版本已同步至：
 
 - **20250610**  
   - 更新 ROS 仓库 GPG 签名密钥  
-  - 支持[实时内核切换](../Advanced_development/linux_development/realtime_kernel#x5-系列板卡)  
+  - 支持 [实时内核切换](../Advanced_development/linux_development/realtime_kernel#x5-系列板卡)  
   - 集成最新版 miniboot 固件，使用 `rdk-miniboot-update` 命令烧录 NAND 后，会释放更多内存给系统
 - **20250604**  
   - 修复配置幻尔载板系统启动失败的问题
@@ -206,7 +206,7 @@ RDK X5 V3.3.3 版本已同步至：
 - **设备树覆盖支持**：增加 1_wire 设备树覆盖（dtoverlay）示例，为定制硬件连接提供更多选择
 - **双目算法升级**：StereoNet 深度算法升级，显著提升深度效果；新增 ZED 相机支持，实现双目图像采集，搭配 StereoNet 轻松构建智能视觉系统
 - **全新应用方案：智能视频盒子**：`hobot_rtsp_client` 支持 RTSP 拉流、解码、智能推理，并通过 Web 界面展示推理结果，快速集成边缘 AI 解决方案
-- **开放词汇检测方案：DOSOD**：`hobot_dosod` 基于地瓜自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活
+- **开放词汇检测方案：DOSOD**：`hobot_dosod` 基于 D-Robotics 自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活
 
 #### 问题修复与优化
 
@@ -340,7 +340,7 @@ RDK X5 V3.3.3 版本已同步至：
 1. `cat /etc/version` 显示 1.x.x
 2. 不能使用 `rdkos_info` 命令
 3. 老系统，无开源源代码，使用老手册，细小 bug 在新版本镜像中修复
-4. 地瓜源域名和密钥有修改
+4. D-Robotics 源域名和密钥有修改
 
 ## TogetheROS.Bot
 
@@ -407,7 +407,7 @@ RDK X5 V3.3.3 版本已同步至：
 #### V1.1.0
 
 - 开放内核驱动编译环境。
-- 优化 TF 卡兼容性。
+- 优化 Micro SD 卡兼容性。
 - 新增小车巡线、自动泊车场景应用示例。
 - 新增多款摄像头适配。
 - 新增舜宇 RGBD 模组适配。
@@ -434,7 +434,7 @@ RDK X5 V3.3.3 版本已同步至：
 - hobot_cv 支持 pyramid 输出。
 - 系统软件新增 rtsp 视频流硬解码、Python API。
 - 修复 AI 模型加载 I2C 报错、python pwm 设置周期问题、spi 只写/只读问题。
-- 修复以太网和 wifi 同时启动报错。
+- 修复以太网和 Wi-Fi 同时启动报错。
 - 新增 4 路麦克风音频子板说明。
 
 #### V1.0.3

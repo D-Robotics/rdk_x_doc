@@ -113,9 +113,9 @@ static int hobot_xxx_probe(struct platform_device *pdev)
 }
 ```
 
-## uboot 下修改电压域
+## U-Boot 下修改电压域 {#uboot-下修改电压域}
 
-在 uboot 源码 board/hobot/xj3/xj3.c 文件中，根据硬件实际电压情况，调用 init_io_vol 接口配置电压域，如果硬件上面管脚的电源域是 1.8v 那么改管脚对应的位是 1，如果是 3.3v 则该管脚对应的 bit 是 0，最后面把拼成的 16 进制值 value 写入 base+0x170 和 base+0x174 中（base： 0xA6003000），寄存器详细说明可以查阅《RM-2500-5-X3 Register Reference Manual-GPIO&PIN-V1.1.pdf》
+在 U-Boot 源码 board/hobot/xj3/xj3.c 文件中，根据硬件实际电压情况，调用 init_io_vol 接口配置电压域，如果硬件上面管脚的电源域是 1.8v 那么改管脚对应的位是 1，如果是 3.3v 则该管脚对应的 bit 是 0，最后面把拼成的 16 进制值 value 写入 base+0x170 和 base+0x174 中（base： 0xA6003000），寄存器详细说明可以查阅《RM-2500-5-X3 Register Reference Manual-GPIO&PIN-V1.1.pdf》
 
 ```c
 int init_io_vol(void)

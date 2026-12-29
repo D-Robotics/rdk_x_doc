@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## 语法说明
 
-```
+```bash
 ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
            [-b bind_address] [-c cipher_spec] [-D [bind_address:]port]
            [-E log_file] [-e escape_char] [-F configfile] [-I pkcs11]
@@ -29,7 +29,7 @@ ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
 - `-6`：强制使用 IPv6 地址。
 - `-A`：开启认证代理连接转发功能。
 - `-a`：关闭认证代理连接转发功能。
-- `-B`：在尝试连接到目标主机之前，绑定到`bind_interface`的地址。这在具有多个地址的系统上非常有用。
+- `-B`：在尝试连接到目标主机之前，绑定到 `bind_interface` 的地址。这在具有多个地址的系统上非常有用。
 - `-b`：使用本地指定地址作为对应连接的源 IP 地址。
 - `-C`：请求压缩所有数据。
 - `-F`：指定 SSH 指令的配置文件。

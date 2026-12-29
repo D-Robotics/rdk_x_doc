@@ -326,7 +326,7 @@ sidebar_position: 1
  - **预期效果：**
     程序正确运行后，视频画面会通过开发板的 `HDMI` 接口输出，用户可以通过显示器预览视频画面。运行 log 如下：
 
-    ```
+    ```bash
     sunrise@ubuntu:/app/cdev_demo/rtsp2display$ sudo ./rtsp2display -i rtsp://127.0.0.1/1080P_test.h264 -t tcp
     avformat_open_input ok!
     avformat_find_stream_info ok!
