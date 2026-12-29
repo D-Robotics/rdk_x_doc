@@ -15,8 +15,8 @@
 <script defer="defer" src="https://cloud.umami.is/script.js" data-website-id="b0c771b8-947e-4fa4-8880-606ecab89c36"></script>
 <script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_x_doc/js/umami-events.js" defer="defer"></script><link rel="stylesheet" href="/rdk_x_doc/assets/css/styles.e1cc0745.css">
-<script src="/rdk_x_doc/assets/js/runtime~main.8a11653a.js" defer="defer"></script>
-<script src="/rdk_x_doc/assets/js/main.f47e4204.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/runtime~main.c3ba6cc1.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/main.0cd5ed16.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -27,9 +27,9 @@
 <div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK X5 Module&quot;]}"><p>烧录系统镜像是指将 Ubuntu 系统镜像写入 Micro SD 卡或 eMMC，为开发板提供运行环境。</p></div>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>注意事项</div><div class="admonitionContent_BuS1"><ul>
 <li>禁止带电时拔插除 USB、HDMI、网线之外的任何设备。</li>
-<li>开发板的 Type-C USB 接口仅用作供电。</li>
+<li>开发板有两个 USB Type-C 接口：接口 1（供电接口）仅用于供电；接口 3（QuickLink 接口）为 USB Device/烧录口，用于 ADB、Fastboot 和系统烧录。烧录时，电源适配器接接口 1，接口 3 连接 PC。</li>
 <li>选用正规品牌的 USB Type-C 口供电线，否则会出现供电异常，导致系统异常断电的问题。</li>
-<li>开发板通过 USB Type-C 接口供电，需要使用支持 <strong>5V/5A</strong> 的电源适配器为开发板供电，不要使用电脑 USB 接口为开发板供电，否则会因供电不足造成开发板异常断电、反复重启等异常情况。</li>
+<li>开发板通过接口 1 的 USB Type-C 接口供电，需要使用支持 <strong>5V/5A</strong> 的电源适配器为开发板供电，不要使用电脑 USB 接口为开发板供电，否则会因供电不足造成开发板异常断电、反复重启等异常情况。</li>
 </ul><div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK X5&quot;]}"><ul>
 <li>更多供电方式参见 <a href="/rdk_x_doc/Advanced_development/hardware_development/rdk_x5/POE">PoE 供电使用</a>。</li>
 </ul></div></div></div>
@@ -49,7 +49,9 @@
 <img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/rdk_s/system-os.png" style="width:100%;height:auto;align:center">
 </li>
 <li>
-<p>进入所选版本目录，选择镜像版本，单击下载。</p>
+<p>进入所选版本目录，例如 <code>rdk_os_3.5.0-2026-4-9/</code>，单击镜像文件名下载。目录包含以下文件：</p>
+<table><thead><tr><th>文件</th><th>大小</th><th>说明</th></tr></thead><tbody><tr><td><code>rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img.xz</code></td><td>约 2.77 GB</td><td>desktop 版本系统镜像</td></tr><tr><td><code>rdk-x5-ubuntu22-preinstalled-server-3.5.0-arm64.img.xz</code></td><td>约 2.23 GB</td><td>server 版本系统镜像</td></tr><tr><td><code>rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img.xz.md5sum</code></td><td>约 90 字节</td><td>desktop 镜像的 MD5 校验文件</td></tr><tr><td><code>rdk-x5-ubuntu22-preinstalled-server-3.5.0-arm64.img.xz.md5sum</code></td><td>约 89 字节</td><td>server 镜像的 MD5 校验文件</td></tr></tbody></table>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>不要烧录 <code>.md5sum</code> 文件</div><div class="admonitionContent_BuS1"><p><code>.img.xz.md5sum</code> 是记录校验值的文本文件，不是系统镜像，无法用于烧录。请只选择 <code>.img.xz</code> 文件。</p></div></div>
 <div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>镜像说明</div><div class="admonitionContent_BuS1"><div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&lt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK-X5&quot;]}"><p>RDK X5 提供 Ubuntu 22.04 系统镜像，支持无桌面 Server 版本系统和带有桌面的 desktop 版本系统：</p></div><div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.6.0&quot;}],&quot;products&quot;:[&quot;RDK-X5&quot;]}"><p>RDK X5 提供 Ubuntu 24.04 系统镜像，支持无桌面 Server 版本系统和带有桌面的 desktop 版本系统：</p></div><ul>
 <li><strong>desktop 版本</strong>：带有桌面的 Ubuntu 系统，可以外接屏幕、鼠标操作。</li>
 <li><strong>server 版本</strong>：无桌面的 Ubuntu 系统，可以通过串口、网络远程连接操作。</li>
@@ -57,16 +59,16 @@
 <img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download_type.png" style="width:100%;height:auto;align:center">
 </li>
 <li>
-<p>下载完成后，解压出 Ubuntu 系统镜像文件夹，如 <code>rdk-x5-ubuntu22-preinstalled-desktop-3.3.3-arm64.img</code>。</p>
+<p>下载完成后，解压 <code>.img.xz</code> 文件得到 <code>.img</code> 文件，例如 <code>rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img</code>。</p>
 <ul>
 <li>使用 XBurn 烧录时需解压为 <code>.img</code> 文件。</li>
-<li>使用 RDK Studio 或 Rufus 烧录可直接选择压缩包。</li>
+<li>使用 RDK Studio 或 Rufus 烧录可直接选择压缩的 <code>.img.xz</code> 文件。</li>
 </ul>
 </li>
 </ol>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="烧录步骤">烧录步骤<a href="#烧录步骤" class="hash-link" aria-label="烧录步骤的直接链接" title="烧录步骤的直接链接">​</a></h2>
 <p>以下三种工具任选其一即可完成烧录。</p>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="使用-rdk-studio-烧录">使用 RDK Studio 烧录<a href="#使用-rdk-studio-烧录" class="hash-link" aria-label="使用 RDK Studio 烧录的直接链接" title="使用 RDK Studio 烧录的直接链接">​</a></h3>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="使用-rdk-studio-烧录">使  用 RDK Studio 烧录<a href="#使用-rdk-studio-烧录" class="hash-link" aria-label="使用 RDK Studio 烧录的直接链接" title="使用 RDK Studio 烧录的直接链接">​</a></h3>
 <p>RDK Studio 支持 Windows 和 Mac 系统，可在线选择镜像后下载，也可自行下载镜像后本地导入。SD 卡通过读卡器连接 PC 进行烧录。</p>
 <ol>
 <li>
@@ -78,6 +80,7 @@
 </ol>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="使用-rufus-烧录">使用 Rufus 烧录<a href="#使用-rufus-烧录" class="hash-link" aria-label="使用 Rufus 烧录的直接链接" title="使用 Rufus 烧录的直接链接">​</a></h3>
 <p>Rufus 是 Windows 平台的免费开源工具，支持 SD 卡单独烧录和 SD 卡在板烧录。</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>先备份数据</div><div class="admonitionContent_BuS1"><p>烧录会覆盖目标存储卡或设备上的全部内容。开始前请先备份 Micro SD 卡上的数据。无法确认所选设备就是目标 Micro SD 卡时，请停止操作并重新核对。</p></div></div>
 <ol>
 <li>
 <p><a href="https://rufus.ie/zh/" target="_blank" rel="noopener noreferrer">单击此处</a> 进入 Rufus 官网，根据使用平台选择工具版本。</p>
@@ -90,11 +93,14 @@
 <p>SD 卡单独烧录是指将 SD 卡从开发板取出，通过读卡器连接 PC 进行烧录。</p>
 <ol>
 <li>
-<p>将 SD 卡插入读卡  器，将读卡器插入 PC。</p>
+<p>将 SD 卡插入读卡器，将读卡器插入 PC。</p>
 </li>
 <li>
 <p>打开 Rufus 工具，<strong>设备</strong> 下拉框中会自动识别到 Micro SD 卡。</p>
 <img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_start.png" alt="Rufus 设备识别" style="width:50%;height:auto;align:center">
+</li>
+<li>
+<p>烧录前核对 <strong>设备</strong> 项：确认盘符和容量与目标 Micro SD 卡一致（例如 <code>E: [64 GB]</code>）。不确定哪一个是目标 Micro SD 卡时，先拔掉其他移动存储设备或停止操作。</p>
 </li>
 <li>
 <p>单击 <strong>选择</strong> 按钮，选择解压出来的 <code>.img</code> 文件作为烧录镜像。</p>
@@ -103,7 +109,7 @@
 <p>其他参数保持默认，单击 <strong>开始</strong> 按钮，等待烧录完成。</p>
 </li>
 <li>
-<p>烧录完成后，关闭 Rufus 并取出存储卡。</p>
+<p>烧录完成后，关闭 Rufus 并取出存储卡，然后转到 <a href="#%E5%90%AF%E5%8A%A8%E9%AA%8C%E8%AF%81">启动验证</a>。</p>
 </li>
 </ol>
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="sd-卡在板烧录">SD 卡在板烧录<a href="#sd-卡在板烧录" class="hash-link" aria-label="SD 卡在板烧录的直接链接" title="SD 卡在板烧录的直接链接">​</a></h4>
@@ -113,7 +119,7 @@
 <p>打开 Rufus 工具。</p>
 </li>
 <li>
-<p>SD 卡插入开发板，USB Type-C 接到 PC 端，按住 Sleep 按键不放，给开发板上电，观察 Rufus <strong>设备</strong> 下拉框，直到出现 Micro SD 卡后松开按键。</p>
+<p>SD 卡插入开发板，接口 3（QuickLink 接口，USB Type-C）通过 USB 数据线连接 PC，接口 1（供电接口，USB Type-C）连接 5V/5A 电源适配器。按住 Sleep 按键不放，给开发板上电，观察 Rufus <strong>设备</strong> 下拉框，直到出现 Micro SD 卡后松开按键。</p>
 <div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK X5&quot;]}"><img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/sleep_key.png" style="width:100%;height:auto;align:center"></div>
 <div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK X5 Module&quot;]}"><img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5_module/os_insatll_hardware_connection.png" style="width:100%;height:auto;align:center"></div>
 </li>
@@ -134,16 +140,54 @@
 </li>
 </ol></div>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="使用-xburn-烧录">使用 XBurn 烧录<a href="#使用-xburn-烧录" class="hash-link" aria-label="使用 XBurn 烧录的直接链接" title="使用 XBurn 烧录的直接链接">​</a></h3>
-<p>XBurn 也可以烧录系统镜像。硬件连接、环境准备和烧录参数与烧录 miniboot 一致，只需将镜像所在目录选为本文档 <a href="#%E4%B8%8B%E8%BD%BD%E9%95%9C%E5%83%8F">下载镜像</a> 中解压出的文件夹即可。详细步骤见 <a href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot#%E4%BD%BF%E7%94%A8-xburn-%E7%83%A7%E5%BD%95">升级 miniboot</a>。</p>
-<div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK X5 Module&quot;]}"><p>XBurn 还可以烧录 eMMC。SD 卡不在板时，产品类型选 <code>X5</code>，存储介质固定为 <code>eMMC</code>，连接类型和下载模式与烧录 miniboot 一致，详细步骤见 <a href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot#%E4%BD%BF%E7%94%A8-xburn-%E7%83%A7%E5%BD%95">升级 miniboot</a>。</p></div>
+<p>XBurn 可以将 Ubuntu 系统镜像烧录到 Micro SD 卡，写入的是 <code>sdcard</code> 区域。这与将 miniboot 固件烧录到板载 NAND（<code>miniboot_flash</code> 区域）不同。</p>
+<ol>
+<li>
+<p>烧录前先安装驱动与依赖，否则 XBurn 无法识别设备。详见 <a href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot#%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87">升级 miniboot</a> 中的环境准备链接。</p>
+</li>
+<li>
+<p>将接口 3（QuickLink 接口，USB Type-C）连接 PC，将调试串口（Micro-USB）连接 PC，将接口 1（供电接口，USB Type-C）连接 5V/5A 电源适配器。接线图见 <a href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot#%E7%A1%AC%E4%BB%B6%E8%BF%9E%E6%8E%A5">硬件连接</a>。</p>
+</li>
+<li>
+<p>打开 XBurn，按以下参数配置：</p>
+<table><thead><tr><th>字段</th><th>取值</th></tr></thead><tbody><tr><td>产品类型</td><td><code>RDK X5</code></td></tr><tr><td>连接类型 / 下载模式</td><td>与升级 miniboot 相同，见 <a href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot#%E7%83%A7%E5%BD%95%E5%8F%82%E6%95%B0">烧录参数</a></td></tr><tr><td>存储介质</td><td>固定为 <code>NAND</code>。RDK X5 板载存储为 NAND，Micro SD 卡在下一步按区域选择</td></tr><tr><td>固件类型</td><td><code>secure</code></td></tr><tr><td>镜像所在目录</td><td><a href="#%E4%B8%8B%E8%BD%BD%E9%95%9C%E5%83%8F">下载镜像</a> 中解压得到的文件夹，其中包含 <code>rdk-x5-ubuntu22-*.img</code></td></tr></tbody></table>
+</li>
+<li>
+<p>展开 <strong>高级配置</strong>，勾选 <strong>烧录指定区域</strong>，选  择 <code>sdcard</code>。除非同时要升级 Bootloader，否则不要选择 <code>miniboot_flash</code>。镜像文件名需匹配 <code>rdk-x5-ubuntu22-*.img</code>，<code>.img.xz</code> 文件和 <code>.md5sum</code> 文件不会被识别。</p>
+</li>
+<li>
+<p>单击 <strong>开始升级</strong>，看到提示后插拔电源。上电后等待烧录完成。</p>
+</li>
+<li>
+<p>烧录完成后断开电源，按需取出 Micro SD 卡，然后转到 <a href="#%E5%90%AF%E5%8A%A8%E9%AA%8C%E8%AF%81">启动验证</a>。</p>
+</li>
+</ol>
+<div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK X5 Module&quot;]}"><p>RDK X5 Module 还可使用 XBurn 烧录 eMMC。SD 卡不在板时，产品类型选 <code>X5</code>，存储介质固定为 <code>eMMC</code>，连接类型和下载模式与烧录 miniboot 一致，详细步骤见 <a href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot#%E4%BD%BF%E7%94%A8-xburn-%E7%83%A7%E5%BD%95">升级 miniboot</a>。</p></div>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="启动验证">启动验证<a href="#启动验证" class="hash-link" aria-label="启动验证的直接链接" title="启动验证的直接链接">​</a></h2>
-<p>系统首次启动时会进行默认环境配置，整个过程持续 45 秒左右。</p>
+<p>烧录完成后，按以下步骤完成首次上电：</p>
+<ol>
+<li>
+<p>开发板断电。将烧录好的 Micro SD 卡插入开发板的 TF 卡槽（接口 13，位于开发板背面），或确认 eMMC 已完成烧录。</p>
+</li>
+<li>
+<p>Desktop 版本通过 HDMI 连接显示器；Server 版本将调试串口连接 PC，串口参数见下方 Server 版本步骤。</p>
+</li>
+<li>
+<p>将接口 1（供电接口，USB Type-C）连接 5V/5A 电源适配器并给开发板上电。不要使用电脑 USB 接口为开发板供电。</p>
+</li>
+<li>
+<p>等待系统完成首次启动的默认环境配置，整个过程持续 45 秒左右。</p>
+</li>
+<li>
+<p>检查启动结果：</p>
 <ul>
-<li><strong>Desktop 版本</strong>：通过 HDMI 连接显示器，出现 Ubuntu 系统桌面即启动成功。</li>
-<li><strong>Server 版本</strong>：通过调试串口连接开发板，打开 MobaXterm，单击 <strong>Session</strong> &gt; <strong>Serial</strong>，选择 PC 识别到的串口号，<strong>Speed (bps)</strong> 选 <code>115200</code>（RDK X5）或 <code>921600</code>（RDK X5 Module），单击 <strong>OK</strong>，出现用户名登录界面即启动成功。</li>
+<li><strong>Desktop 版本</strong>：显示器出现 Ubuntu 系统桌面即启动成功。</li>
+<li><strong>Server 版本</strong>：打开 MobaXterm，单击 <strong>Session</strong> &gt; <strong>Serial</strong>，选择 PC 识别到的串口号，<strong>Speed (bps)</strong> 选 <code>115200</code>（RDK X5）或 <code>921600</code>（RDK X5 Module），单击 <strong>OK</strong>，出现用户名登录界面即启动成功。</li>
 </ul>
+</li>
+</ol>
 <img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/boot_system.png" style="width:100%;height:auto;align:center">
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>指示灯说明</div><div class="admonitionContent_BuS1"><p><font color="Green">绿色灯</font> 点亮表示供电正常，<font color="Orange">橙色灯</font> 闪烁表示系统启动完成。</p></div></div>
-<p>如果开发板上电后长时间没有显示输出（2 分钟以上），说明开发板启动异常，需要通过串口线进行调试，查看开发板是否正常。</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-29T07:53:17.000Z" itemprop="dateModified">2026年12月29日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/Quick_start/system-burn/overview"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">烧录概述</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">升级 miniboot</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#启动介质" class="table-of-contents__link toc-highlight">启动介质</a></li><li><a href="#下载镜像" class="table-of-contents__link toc-highlight">下载镜像</a></li><li><a href="#烧录步骤" class="table-of-contents__link toc-highlight">烧录步骤</a><ul><li><a href="#使用-rdk-studio-烧录" class="table-of-contents__link toc-highlight">使用 RDK Studio 烧录</a></li><li><a href="#使用-rufus-烧录" class="table-of-contents__link toc-highlight">使用 Rufus 烧录</a><ul><li><a href="#solo" class="table-of-contents__link toc-highlight">SD 卡单独烧录</a></li><li><a href="#sd-卡在板烧录" class="table-of-contents__link toc-highlight">SD 卡在板烧录</a></li><li><a href="#emmc-烧录" class="table-of-contents__link toc-highlight">eMMC 烧录</a></li></ul></li><li><a href="#使用-xburn-烧录" class="table-of-contents__link toc-highlight">使用 XBurn 烧录</a></li></ul></li><li><a href="#启动验证" class="table-of-contents__link toc-highlight">启动验证</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
+<p>如果开发板上电后 2 分钟以上没有显示输出，说明开发板启动异常，需要通过串口线进行调试，排查方法见 <a href="/rdk_x_doc/FAQ/hardware_and_system#q7-%E5%BC%80%E5%8F%91%E6%9D%BF%E5%90%AF%E5%8A%A8%E5%BC%82%E5%B8%B8%E4%B8%8A%E7%94%B5%E5%90%8E%E6%97%A0%E4%BB%BB%E4%BD%95%E6%98%BE%E7%A4%BA%E6%88%96%E5%8F%8D%E5%A4%8D%E9%87%8D%E5%90%AF%E5%8F%AF%E8%83%BD%E6%98%AF%E4%BB%80%E4%B9%88%E5%8E%9F%E5%9B%A0%E5%A6%82%E4%BD%95%E6%8E%92%E6%9F%A5">常见问题 Q7</a>。</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-29T08:38:43.000Z" itemprop="dateModified">2026年12月29日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/Quick_start/system-burn/overview"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">烧录概述</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/Quick_start/system-burn/upgrade-miniboot"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">升级 miniboot</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#启动介质" class="table-of-contents__link toc-highlight">启动介质</a></li><li><a href="#下载镜像" class="table-of-contents__link toc-highlight">下载镜像</a></li><li><a href="#烧录步骤" class="table-of-contents__link toc-highlight">烧录步骤</a><ul><li><a href="#使用-rdk-studio-烧录" class="table-of-contents__link toc-highlight">使用 RDK Studio 烧录</a></li><li><a href="#使用-rufus-烧录" class="table-of-contents__link toc-highlight">使用 Rufus 烧录</a><ul><li><a href="#solo" class="table-of-contents__link toc-highlight">SD 卡单独烧录</a></li><li><a href="#sd-卡在板烧录" class="table-of-contents__link toc-highlight">SD 卡在板烧录</a></li><li><a href="#emmc-烧录" class="table-of-contents__link toc-highlight">eMMC 烧录</a></li></ul></li><li><a href="#使用-xburn-烧录" class="table-of-contents__link toc-highlight">使用 XBurn 烧录</a></li></ul></li><li><a href="#启动验证" class="table-of-contents__link toc-highlight">启动验证</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>
