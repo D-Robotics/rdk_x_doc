@@ -15,8 +15,8 @@
 <script defer="defer" src="https://cloud.umami.is/script.js" data-website-id="b0c771b8-947e-4fa4-8880-606ecab89c36"></script>
 <script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_x_doc/en/js/umami-events.js" defer="defer"></script><link rel="stylesheet" href="/rdk_x_doc/en/assets/css/styles.e1cc0745.css">
-<script src="/rdk_x_doc/en/assets/js/runtime~main.da6e9f35.js" defer="defer"></script>
-<script src="/rdk_x_doc/en/assets/js/main.cc5fcbc4.js" defer="defer"></script>
+<script src="/rdk_x_doc/en/assets/js/runtime~main.7760c6b0.js" defer="defer"></script>
+<script src="/rdk_x_doc/en/assets/js/main.c384ac07.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -82,8 +82,10 @@
 <!-- -->Introduces the RDK Model Zoo and how to quickly deploy heterogeneous models on the board.</p>
 <p><strong>5. TogetheROS.Bot</strong><br>
 <!-- -->Introduces the robot operating system for robot manufacturers and ecosystem developers, enabling efficient and convenient robot development for competitive intelligent robot products.</p>
-<p><strong>6. Application Development Guide</strong><br>
-<!-- -->Includes guides for deep learning line-following cars, AMR development, large model applications, and more.</p>
+<div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[],&quot;products&quot;:[&quot;RDK-X5&quot;]}"><p><strong>6. Application Development Guide</strong><br>
+<!-- -->Includes the <a href="/rdk_x_doc/en/Application_case/amr">AMR</a> guide.</p></div>
+<div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[],&quot;products&quot;:[&quot;RDK-X3&quot;]}"><p><strong>6. Application Development Guide</strong><br>
+<!-- -->Includes the <a href="/rdk_x_doc/en/Application_case/line_follower">Line Following</a> guide.</p></div>
 <p><strong>7. Advanced Development</strong><br>
 <!-- -->Covers hardware development, system development, multimedia application development, and algorithm development, including hardware design, system configuration and compilation, multimedia usage and debugging, algorithm training, and quantization.</p>
 <p><strong>8. FAQ</strong><br>
@@ -92,156 +94,7 @@
 <!-- -->Provides commonly used commands in RDK OS, including RDK-specific commands for querying key system information.</p>
 <p><strong>10. Release Notes</strong>
 It records the release information of the RDK OS, including the version number, release date, update content, etc., to help users understand the system updates and changes.</p>
-<div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.5.0&quot;}],&quot;products&quot;:[&quot;RDK-X5&quot;]}"><h2 class="anchor anchorWithStickyNavbar_LWe7" id="release-notes">Release Notes<a href="#release-notes" class="hash-link" aria-label="Direct link to Release Notes" title="Direct link to Release Notes">​</a></h2><h3 class="anchor anchorWithStickyNavbar_LWe7" id="rdk-x5">RDK X5<a href="#rdk-x5" class="hash-link" aria-label="Direct link to RDK X5" title="Direct link to RDK X5">​</a></h3><font color="red">Note:</font><ul>
-<li><strong>‌Factory Settings</strong>
-The device is pre-installed with the latest matching miniboot firmware. To ensure hardware compatibility, downgrading to older firmware versions is strictly prohibited, as it may cause the device to fail to start.</li>
-<li><strong>‌Firmware Upgrade Guide‌</strong>
-After a system update, execute the rdk-miniboot-update command to burn the latest miniboot firmware from the system image to the NAND.</li>
-<li><strong>‌Upgrade Verification Mechanism‌‌</strong>
-Starting from hobot-miniboot_3.0.3, the rdk-miniboot-update tool automatically displays both the current NAND firmware version and the target upgrade version, reducing upgrade risks and ensuring operational safety.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-341">Version: 3.4.1<a href="#version-341" class="hash-link" aria-label="Direct link to Version: 3.4.1" title="Direct link to Version: 3.4.1">​</a></h4><ol>
-<li>Overview
-This release is a major update for the RDK X5 system. The underlying platform software has been fully aligned and synchronized with the latest X5 SDK 1.1.1. Compared with the previous release (based on X5 SDK 1.0.17), this update primarily addresses boot stability and media pipeline issues, and includes a comprehensive restructuring of the development documentation.</li>
-</ol><p>After in-depth adaptation and system trimming, all core capabilities have been fully integrated into RDK OS, providing developers with a more complete and consistent platform that stays fully aligned with the latest SDK.</p><ol start="2">
-<li>New Features</li>
-</ol><ul>
-<li>[LCD] New display support: Added full driver support for the 11.9-inch Waveshare widescreen display, and fixed touch coordinate drift and abnormal behavior on multiple display models.</li>
-<li>[GPIO] PWM enhancements: The hobot-gpio library now supports multi-channel PWM configuration, enabling more complex motor control scenarios.</li>
-<li>[Doc] Documentation refactor: Completely rewrote the Basic Application Development section, added explanations of key concepts, and enriched example code and hands-on demonstrations, significantly lowering the learning curve.</li>
-</ul><ol start="3">
-<li>System &amp; Media Improvements</li>
-</ol><ul>
-<li>[System] Improved boot stability: Performed in-depth optimizations on the Bootloader to improve compatibility with SD/TF cards from multiple vendors, significantly increasing cold boot and warm reboot success rates.</li>
-<li>[System] Audio configuration optimization: srpi-config now supports synchronized switching with Ubuntu PulseAudio channels, reducing the need for manual user configuration.</li>
-<li>[Media] Media pipeline fixes: Fixed a wide range of stability issues in ISP, VIO, and codec modules under specific abnormal conditions, and improved HDMI compatibility with displays of various resolutions.</li>
-</ul><ol start="4">
-<li>TogetheROS.Bot</li>
-</ol><ul>
-<li>hobot_cv fix: Fixed a potential issue when using VSE hardware acceleration for image resize operations in the image processing acceleration module.</li>
-<li>hobot_dnn fix: Corrected inaccurate “inference latency” statistics in the on-device model inference framework, enabling more accurate performance analysis.</li>
-<li>ROS component fixes: Fixed runtime loading failures caused by incorrect installation paths of ROS component shared objects for MIPI cameras and algorithm modules.</li>
-<li>hobot_codec optimization: Optimized image codec module configurations by removing invalid parameters and adding new debug-related options.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="tros-algorithm-upgrade--version-333">TROS Algorithm Upgrade &amp; Version: 3.3.3<a href="#tros-algorithm-upgrade--version-333" class="hash-link" aria-label="Direct link to TROS Algorithm Upgrade &amp; Version: 3.3.3" title="Direct link to TROS Algorithm Upgrade &amp; Version: 3.3.3">​</a></h4><ul>
-<li>Added driver support for the Yuguang SC132GS stereo camera module.</li>
-<li>srpi-config enhancements: Added support for automatic pin multiplexing for interfaces, and introduced MIPI display selection.</li>
-<li>Improved GPU desktop stability.</li>
-<li>Upgraded the Wi-Fi driver to version 2025_0410, improving wireless stability.</li>
-<li>FlashLink interface enhancements:</li>
-<li>
-<ul>
-<li>Added support for usage on macOS.</li>
-</ul>
-</li>
-<li>
-<ul>
-<li>Added support for connecting USB flash drives via RDK Studio.</li>
-</ul>
-</li>
-<li>Released hobot-dnn-rdkx5 and hobot-vio-rdkx5 libraries on PyPI.</li>
-<li>Various bug fixes.</li>
-</ul><p>TROS V2.4.3</p><ul>
-<li>Monocular MIPI image acquisition supports the initiation of multi-channel image acquisition.</li>
-<li>Binocular MIPI image acquisition supports sc132gs binocular camera.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-number-331">Version number: 3.3.1<a href="#version-number-331" class="hash-link" aria-label="Direct link to Version number: 3.3.1" title="Direct link to Version number: 3.3.1">​</a></h4><p>New features</p><ul>
-<li>Support ordinary kernel and real-time kernel switching;</li>
-<li>Support CPU, GPU desktop switching, default CPU desktop;</li>
-<li>After powering on, it will automatically switch to official source and Tsinghua source according to your location.</li>
-<li>Support configuring Wi-Fi hotspots through the desktop;</li>
-<li>Support for configuring wired networks via desktop;</li>
-<li>Adapt to new hardware X5_MD_V1P1, X5_MD_V1P0;</li>
-<li>rdk-miniboot-update restricts burning of older versions of miniboot;</li>
-<li>Support configuring the downclock temperature and shutdown temperature;</li>
-<li>deb package contains github commit information;</li>
-</ul><p>Fix</p><ul>
-<li>Fixed the problem that the memory of 8G board was reduced by 2G, and miniboot needs to be updated.</li>
-<li>Optimized CAN communication to support high-speed two-way communication;</li>
-<li>Corrected pin voltage domain and drive intensity configuration;</li>
-<li>Fixed the issue that the X5 MD emmc system could not be backed up with rdk-backup.</li>
-<li>Fix hibernation wake-up abnormalities;</li>
-<li>Patching other system and example bugs;</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="tros-algorithm-upgrade--version-323">TROS Algorithm Upgrade &amp; Version: 3.2.3<a href="#tros-algorithm-upgrade--version-323" class="hash-link" aria-label="Direct link to TROS Algorithm Upgrade &amp; Version: 3.2.3" title="Direct link to TROS Algorithm Upgrade &amp; Version: 3.2.3">​</a></h4><p>Mirror Update</p><ul>
-<li><strong>20250610</strong> Updated the ROS repository GPG signing key; added support for <a href="/rdk_x_doc/en/Advanced_development/linux_development/realtime_kernel#x5-series-boards">real-time kernel switching</a>; integrated the latest version of the iniboot firmware. After burning the NAND using the <code>rdk-miniboot-update</code> command, more memory will be released to the system.</li>
-<li><strong>20250604</strong> Fixed the issue where system startup failed when configuring the Hiwonder carrier board.</li>
-</ul><p>System updates:</p><ul>
-<li><strong>Desktop Display Optimization:</strong> Ubuntu desktop now supports 3D GPU acceleration for smoother visuals.</li>
-<li><strong>Audio Sub-board Support:</strong> Added support for Waveshare WM8960 Audio HAT and Hiwonder carrier board for faster voice solution integration.</li>
-<li><strong>Wi-Fi Driver Upgrade:</strong> Improved connection stability in weak signal environments and optimized auto-reconnect during sleep/wake.</li>
-<li><strong>Sensor Acquisition Framework Expansion:</strong> Integrated V4L2 framework, supporting imx477, ov5647, imx219 sensors, with more to come.</li>
-<li><strong>Network &amp; Remote Optimization:</strong> Default to iptables legacy mode, improved VNC display smoothness, and lag-free remote desktop.</li>
-<li><strong>Interface Enhancement:</strong> Improved CAN interface stability, resolved high-speed data loss, srpi-config tool adds Uart7 support.</li>
-<li><strong>Storage Compatibility:</strong> Enhanced SD card compatibility, supporting more card models.</li>
-</ul><p>Application updates:</p><ul>
-<li><strong>Voice Capability Enhancement:</strong> Added ASR voice recognition for more efficient voice algorithm development.</li>
-<li><strong>Stereo Depth Algorithm Upgrade:</strong> Improved depth estimation algorithm for better speed and accuracy.</li>
-<li><strong>Multimodal Example Integration:</strong> Built-in large model multimodal examples for quick custom application development.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="stereo-algorithm-upgrade--version-311">Stereo Algorithm Upgrade &amp; Version: 3.1.1<a href="#stereo-algorithm-upgrade--version-311" class="hash-link" aria-label="Direct link to Stereo Algorithm Upgrade &amp; Version: 3.1.1" title="Direct link to Stereo Algorithm Upgrade &amp; Version: 3.1.1">​</a></h4><p><strong>Key Features:</strong></p><ul>
-<li><strong>System Backup:</strong> New rdk-backup tool for one-click system backup and image generation. <a href="/rdk_x_doc/en/Appendix/rdk-command-manual/cmd_rdk-backup">rdk-backup introduction</a>.</li>
-<li><strong>Configuration Management:</strong> Use config.txt to configure 40-pin pins during U-Boot initialization for improved system stability.</li>
-<li><strong>Touchscreen Enhancement:</strong> Added double-tap and long-press (right-click) support for more flexible screen control.</li>
-<li><strong>Device Tree Overlay Support:</strong> Added 1_wire device tree overlay (dtoverlay) example for custom hardware connections.</li>
-<li><strong>Stereo Algorithm Upgrade:</strong> StereoNet depth algorithm improved; added ZED camera support for stereo image capture and smart vision systems.</li>
-<li><strong>New Application: Smart Video Box:</strong> hobot_rtsp_client supports RTSP streaming, decoding, AI inference, and web-based result display for quick edge AI integration.</li>
-<li><strong>Open Vocabulary Detection: DOSOD:</strong> hobot_dosod provides an on-device open vocabulary detection algorithm for flexible voice interaction.</li>
-</ul><p><strong>Bug Fixes and Optimizations:</strong></p><ul>
-<li>Model import fix: Resolved efficientnasnet_m_300x300_nv12.bin import issue.</li>
-<li>Compatibility: Improved SD card protocol support.</li>
-<li>Display fix: Fixed black screen issue on portrait displays.</li>
-<li>Post-processing: dnn_node fixed YOLOv8-seg box overflow crash.</li>
-<li>Frame rate statistics: hobot_codec fixed frame rate calculation error.</li>
-<li>File cleanup: hobot_stereonet_utils removed unusable launch files.</li>
-<li>MIPI camera fix: Resolved multi-channel I2C detection and added LPWM switch configuration.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-310">Version: 3.1.0<a href="#version-310" class="hash-link" aria-label="Direct link to Version: 3.1.0" title="Direct link to Version: 3.1.0">​</a></h4><p>New features:</p><ul>
-<li>Added button sleep and wake-up functionality.</li>
-<li>Enabled 40Pin secondary functions.</li>
-</ul><p>Improvements:</p><ul>
-<li>Bug fixes.</li>
-<li>Corrected CAN frequency issues.</li>
-<li>Support for more sensors and resolutions.</li>
-</ul><font color="red">Note:</font><ul>
-<li>When upgrading from an older version using <code>apt update &amp;&amp; apt upgrade</code>, uninstall <code>tros-humble-stereonet-model</code> first, then install <code>tros-humble-hobot-stereonet</code>.</li>
-</ul><div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">sudo apt-get remove tros-humble-stereonet-model</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">sudo dpkg --remove --force-all tros-humble-stereonet-model</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">sudo apt install -y tros-humble-hobot-stereonet</span><br></span></code></pre></div></div><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-301">Version: 3.0.1<a href="#version-301" class="hash-link" aria-label="Direct link to Version: 3.0.1" title="Direct link to Version: 3.0.1">​</a></h4><p>New features:</p><ul>
-<li>Provided Server version firmware.</li>
-<li>Supported 7 Waveshare MIPI DSI LCD screens for desktop display and touch.</li>
-<li>Allowed non-root users to run sample programs.</li>
-</ul><p>Improvements:</p><ul>
-<li>Bug fixes.</li>
-<li>Support for more sensors and resolutions.</li>
-<li>Improved high-resolution display stability.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-300">Version: 3.0.0<a href="#version-300" class="hash-link" aria-label="Direct link to Version: 3.0.0" title="Direct link to Version: 3.0.0">​</a></h4><p>First release of RDK X5 firmware, based on Ubuntu 22.04, with rich multimedia and algorithm samples, supporting various robot application scenarios.</p></div>
-<div class="doc-scope" data-doc-scope="{&quot;versions&quot;:[{&quot;operator&quot;:&quot;&gt;=&quot;,&quot;version&quot;:&quot;3.0.0&quot;}],&quot;products&quot;:[&quot;RDK X3&quot;]}"><h2 class="anchor anchorWithStickyNavbar_LWe7" id="release-notes-1">Release Notes<a href="#release-notes-1" class="hash-link" aria-label="Direct link to Release Notes" title="Direct link to Release Notes">​</a></h2><h3 class="anchor anchorWithStickyNavbar_LWe7" id="rdk-x3">RDK X3<a href="#rdk-x3" class="hash-link" aria-label="Direct link to RDK X3" title="Direct link to RDK X3">​</a></h3><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-300-1">Version: 3.0.0<a href="#version-300-1" class="hash-link" aria-label="Direct link to Version: 3.0.0" title="Direct link to Version: 3.0.0">​</a></h4><p>New features:</p><ul>
-<li>Ubuntu 22.04 support.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-210">Version: 2.1.0<a href="#version-210" class="hash-link" aria-label="Direct link to Version: 2.1.0" title="Direct link to Version: 2.1.0">​</a></h4><p>New features:</p><ul>
-<li>Improved srpi-config tool for Wi-Fi, SSH/VNC toggling, 40pin peripheral bus, localization, CPU overclocking, and ION memory size.</li>
-<li>Supported /boot/config.txt for dtoverlay, CPU overclocking, and IO boot state configuration.</li>
-<li>Added yolov5s v6/v7 model samples.</li>
-</ul><p>Improvements:</p><ul>
-<li>HDMI display for boot logs and user command line.</li>
-<li>More HDMI resolutions for better compatibility.</li>
-<li>Optimized pre-installed software for Desktop and Server versions, removed redundancies, added essentials like VLC.</li>
-<li>Simplified Desktop menu layout.</li>
-<li>Bluetooth enabled by default.</li>
-<li>Added C++ interface for post-processing to improve efficiency.</li>
-<li>Used udisk2 for auto-mounting USB drives, fixed NTFS access issues.</li>
-<li>Allowed users to retain VNC password files.</li>
-<li>VNC service disabled by default to save resources; can be enabled via srpi-config.</li>
-<li>RDK X3 v2.1 and RDK Module boards run at up to 1.5GHz (normal) and 1.8GHz (overclocked).</li>
-</ul><p>Bug fixes:</p><ul>
-<li>Removed redundant Wi-Fi kernel logs.</li>
-<li>Changed apt source domain to archive.d-robotics.cc.</li>
-</ul><p>Other updates:</p><ul>
-<li>Chromium browser support, install with <code>sudo apt install chromium</code>.</li>
-</ul><h4 class="anchor anchorWithStickyNavbar_LWe7" id="version-200">Version: 2.0.0<a href="#version-200" class="hash-link" aria-label="Direct link to Version: 2.0.0" title="Direct link to Version: 2.0.0">​</a></h4><p>This release brings many anticipated features and improvements for a better development experience and broader application support. Highlights:</p><p>Open Source:</p><ul>
-<li>Full OS source code released, including core and functional modules. Developers can freely view and modify the code for customization and optimization.</li>
-<li>Detailed code documentation and comments provided.</li>
-<li>Community contributions and discussions are welcome; source code is maintained on <a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer">D-Robotics</a>.</li>
-</ul><p>RDK X3 Module Support:</p><ul>
-<li>Introduced the new core board developer kit, RDK X3 Module.</li>
-<li>RDK X3 Module is smaller and compatible with Raspberry Pi CM4 interface.</li>
-<li>Developers can choose third-party carrier boards to expand functionality and application scenarios.</li>
-</ul><p>Other updates:</p><ul>
-<li>Optimized existing features, fixed known issues and vulnerabilities, improved OS stability and performance.</li>
-<li>Revised documentation for more comprehensive and accurate technical information.</li>
-<li>Provided lower-level APIs for secondary development and integration, enabling flexible software customization.</li>
-</ul></div></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-12-29T08:38:43.000Z" itemprop="dateModified">Dec 29, 2026</time></b></span></div></div></footer></article><nav class="pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/en/Quick_start"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">1 Quick Start</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#overview-of-d-robotics-rdk-suite" class="table-of-contents__link toc-highlight">Overview of D-Robotics RDK Suite</a></li><li><a href="#product-introduction" class="table-of-contents__link toc-highlight">Product Introduction</a><ul><li><a href="#operating-temperature-and-cooling-recommendations" class="table-of-contents__link toc-highlight">Operating Temperature and Cooling Recommendations</a><ul><li><a href="#operating-temperature-range" class="table-of-contents__link toc-highlight">Operating Temperature Range</a></li><li><a href="#chip-thermal-characteristics" class="table-of-contents__link toc-highlight">Chip Thermal Characteristics</a></li><li><a href="#cooling-design-recommendations" class="table-of-contents__link toc-highlight">Cooling Design Recommendations</a></li></ul></li></ul></li><li><a href="#document-usage-guide" class="table-of-contents__link toc-highlight">Document Usage Guide</a></li><li><a href="#release-notes" class="table-of-contents__link toc-highlight">Release Notes</a><ul><li><a href="#rdk-x5" class="table-of-contents__link toc-highlight">RDK X5</a><ul><li><a href="#version-341" class="table-of-contents__link toc-highlight">Version: 3.4.1</a></li><li><a href="#tros-algorithm-upgrade--version-333" class="table-of-contents__link toc-highlight">TROS Algorithm Upgrade &amp; Version: 3.3.3</a></li><li><a href="#version-number-331" class="table-of-contents__link toc-highlight">Version number: 3.3.1</a></li><li><a href="#tros-algorithm-upgrade--version-323" class="table-of-contents__link toc-highlight">TROS Algorithm Upgrade &amp; Version: 3.2.3</a></li><li><a href="#stereo-algorithm-upgrade--version-311" class="table-of-contents__link toc-highlight">Stereo Algorithm Upgrade &amp; Version: 3.1.1</a></li><li><a href="#version-310" class="table-of-contents__link toc-highlight">Version: 3.1.0</a></li><li><a href="#version-301" class="table-of-contents__link toc-highlight">Version: 3.0.1</a></li><li><a href="#version-300" class="table-of-contents__link toc-highlight">Version: 3.0.0</a></li></ul></li></ul></li><li><a href="#release-notes-1" class="table-of-contents__link toc-highlight">Release Notes</a><ul><li><a href="#rdk-x3" class="table-of-contents__link toc-highlight">RDK X3</a><ul><li><a href="#version-300-1" class="table-of-contents__link toc-highlight">Version: 3.0.0</a></li><li><a href="#version-210" class="table-of-contents__link toc-highlight">Version: 2.1.0</a></li><li><a href="#version-200" class="table-of-contents__link toc-highlight">Version: 2.0.0</a></li></ul></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Related links</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">GuyueHome<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Contact Us</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/@D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">YouTube<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="release-notes">Release Notes<a href="#release-notes" class="hash-link" aria-label="Direct link to Release Notes" title="Direct link to Release Notes">​</a></h2>
+<p>For the full release history of each version, see <a href="/rdk_x_doc/en/Release_Note/release_note">RDK X Series Release History</a>.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-12-29T09:14:59.000Z" itemprop="dateModified">Dec 29, 2026</time></b></span></div></div></footer></article><nav class="pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/en/Quick_start"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">1 Quick Start</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#overview-of-d-robotics-rdk-suite" class="table-of-contents__link toc-highlight">Overview of D-Robotics RDK Suite</a></li><li><a href="#product-introduction" class="table-of-contents__link toc-highlight">Product Introduction</a><ul><li><a href="#operating-temperature-and-cooling-recommendations" class="table-of-contents__link toc-highlight">Operating Temperature and Cooling Recommendations</a><ul><li><a href="#operating-temperature-range" class="table-of-contents__link toc-highlight">Operating Temperature Range</a></li><li><a href="#chip-thermal-characteristics" class="table-of-contents__link toc-highlight">Chip Thermal Characteristics</a></li><li><a href="#cooling-design-recommendations" class="table-of-contents__link toc-highlight">Cooling Design Recommendations</a></li></ul></li></ul></li><li><a href="#document-usage-guide" class="table-of-contents__link toc-highlight">Document Usage Guide</a></li><li><a href="#release-notes" class="table-of-contents__link toc-highlight">Release Notes</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Related links</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">GuyueHome<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Contact Us</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/@D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">YouTube<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>
