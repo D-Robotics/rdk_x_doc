@@ -3,7 +3,7 @@ sidebar_position: 4
 ---
 # 1.4 Remote Login
 
-This chapter is intended to introduce users who need to remotely access the development board through their personal computer (PC) on how to remotely login via serial port, RDK Studio and network (VNC, SSH) methods.
+This chapter shows you how to log in to the development board from a computer through a serial port, RDK Studio, or the network (VNC, SSH).
 
 :::tip
 
@@ -122,7 +122,10 @@ Video: https://www.youtube.com/watch?v=whwi7O2XBKs&list=PLSxjn4YS2IuFUWcLGj2_uuC
 This section is for users using the Ubuntu Desktop system version, and it explains how to use "VNC Viewer" to achieve remote desktop login. "VNC Viewer" is a graphical desktop sharing software that allows you to remotely log in and control the desktop of the device on your computer. With this software, you can preview the system desktop of the development board on your computer screen and use your computer's mouse and keyboard for remote operation. By using VNC Viewer, you can achieve the same effect as local operation on the development board. You can download VNC Viewer from the following link: [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/).
 
 **Connect to the Development Board**
-Currently, VNC supports two connection methods: direct connection and cloud connection. Users can choose according to their own needs. This article recommends using the direct connection method. The connection steps are as follows:- Enter the IP address of the input device, for example: 192.168.127.10
+
+Currently, VNC supports two connection methods: direct connection and cloud connection. Users can choose according to their own needs. This article recommends using the direct connection method. The connection steps are as follows:
+
+- In VNC Viewer, enter the IP address of the development board, for example `192.168.127.10`. Press Enter to connect.
 
 ![image-20220610160658103](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-20220610160658103.png)
 
