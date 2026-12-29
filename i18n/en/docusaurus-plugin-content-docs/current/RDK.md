@@ -18,7 +18,17 @@ Includes system images, hardware materials, toolchains, and all download resourc
 
 :::
 
+<DocScope products="RDK-X5">
+
+For details on how to use the suite, see [Set up your RDK X5](./01_Quick_start/system-burn/overview.md).
+
+</DocScope>
+
+<DocScope products="RDK-X3">
+
 For details on how to use the suite, please refer to the [System Burning](/install_os) section.
+
+</DocScope>
 
 <DocScope products="RDK-X3">
 
