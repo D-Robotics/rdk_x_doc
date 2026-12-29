@@ -64,20 +64,7 @@ RDK X5 Module 板载 eMMC，支持 Micro SD 卡和 eMMC 作为系统启动介质
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
-2. 进入所选版本目录，例如 `rdk_os_3.5.0-2026-4-9/`，单击镜像文件名下载。目录包含以下文件：
-
-    | 文件 | 大小 | 说明 |
-    | --- | --- | --- |
-    | `rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img.xz` | 约 2.77 GB | desktop 版本系统镜像 |
-    | `rdk-x5-ubuntu22-preinstalled-server-3.5.0-arm64.img.xz` | 约 2.23 GB | server 版本系统镜像 |
-    | `rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img.xz.md5sum` | 约 90 字节 | desktop 镜像的 MD5 校验文件 |
-    | `rdk-x5-ubuntu22-preinstalled-server-3.5.0-arm64.img.xz.md5sum` | 约 89 字节 | server 镜像的 MD5 校验文件 |
-
-    :::warning 不要烧录 `.md5sum` 文件
-
-    `.img.xz.md5sum` 是记录校验值的文本文件，不是系统镜像，无法用于烧录。请只选择 `.img.xz` 文件。
-
-    :::
+2. 进入所选版本目录，下载 `.img.xz` 镜像文件（约 2～3 GB），不要下载 `.md5sum` 文件（不到 100 字节），它只是校验值，不是镜像。
 
     :::info 镜像说明
 
