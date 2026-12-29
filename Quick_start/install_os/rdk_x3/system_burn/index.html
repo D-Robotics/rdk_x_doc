@@ -15,8 +15,8 @@
 <script defer="defer" src="https://cloud.umami.is/script.js" data-website-id="b0c771b8-947e-4fa4-8880-606ecab89c36"></script>
 <script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_x_doc/js/umami-events.js" defer="defer"></script><link rel="stylesheet" href="/rdk_x_doc/assets/css/styles.e1cc0745.css">
-<script src="/rdk_x_doc/assets/js/runtime~main.5deb0b90.js" defer="defer"></script>
-<script src="/rdk_x_doc/assets/js/main.bb7121a5.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/runtime~main.8a11653a.js" defer="defer"></script>
+<script src="/rdk_x_doc/assets/js/main.f47e4204.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -27,13 +27,13 @@
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>注意事项</div><div class="admonitionContent_BuS1"><ul>
 <li>禁止带电时拔插除 USB、HDMI、网线之外的任何设备。</li>
 <li>RDK X3 的 Type-C USB 接口仅用作供电。</li>
-<li>RDK X3 开发板需要使用支持 5V/3A 的电源适配器为开发板供电，推荐使用<a href="/rdk_x_doc/Advanced_development/hardware_development/rdk_x3/accessory">基础配件清单</a>中推荐的电源适配器型号。</li>
+<li>RDK X3 开发板需要使用支持 5V/3A 的电源适配器为开发板供电，推荐使用 <a href="/rdk_x_doc/Advanced_development/hardware_development/rdk_x3/accessory">基础配件清单</a> 中推荐的电源适配器型号。</li>
 <li>请不要使用电脑 USB 接口为开发板供电，否则会因供电不足造成开发板异常断电、反复重启等异常情况。</li>
 </ul></div></div>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="系统启动介质">系统启动介质<a href="#系统启动介质" class="hash-link" aria-label="系统启动介质的直接链接" title="系统启动介质的直接链接">​</a></h2>
-<p>RDK X3 采用 Micro SD 存储卡作为系统启动介质，烧录时将系统烧录进 Micro SD 卡。</p>
+<p>RDK X3 采用 Micro SD 卡作为系统启动介质，烧录时将系统烧录进 Micro SD 卡。</p>
 <ul>
-<li>准备至少 8GB 容量的 Micro SD 存储卡，以便满足 Ubuntu 系统、应用功能软件对存储空间的需求。</li>
+<li>准备至少 8GB 容量的 Micro SD 卡，以便满足 Ubuntu 系统、应用功能软件对存储空间的需求。</li>
 <li>SD 读卡器。</li>
 </ul>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="烧录工具">烧录工具<a href="#烧录工具" class="hash-link" aria-label="烧录工具的直接链接" title="烧录工具的直接链接">​</a></h2>
@@ -43,7 +43,7 @@
 <li>支持使用 “本地已有镜像” 和 “烧录时在线下载镜像” 两种方式。</li>
 <li>支持 Windows、Mac 系统。</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="rdk-studio-下载链接">RDK Studio 下载链接<a href="#rdk-studio-下载链 接" class="hash-link" aria-label="RDK Studio 下载链接的直接链接" title="RDK Studio 下载链接的直接链接">​</a></h4>
+<h4 class="anchor anchorWithStickyNavbar_LWe7" id="rdk-studio-下载链接">RDK Studio 下载链接<a href="#rdk-studio-下载链接" class="hash-link" aria-label="RDK Studio 下载链接的直接链接" title="RDK Studio 下载链接的直接链接">​</a></h4>
 <ul>
 <li><a href="https://developer.d-robotics.cc/rdkstudio" target="_blank" rel="noopener noreferrer">点此下载</a></li>
 </ul>
@@ -52,7 +52,7 @@
 <p>双击下载的 <code>.exe</code> 安装包文件即可自动安装完成并打开应用。</p>
 <p><strong>Mac 系统</strong></p>
 <p>双击安装包，随即会出现一个弹窗，单击并按住图标拖到 Applications 图标中。</p>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" style="width:100%;height:auto;align:center">
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" style="width:100%;height:auto;align:center">
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="rufus-工具">Rufus 工具<a href="#rufus-工具" class="hash-link" aria-label="Rufus 工具的直接链接" title="Rufus 工具的直接链接">​</a></h3>
 <ul>
 <li>支持使用 “本地已有镜像”</li>
@@ -60,7 +60,7 @@
 </ul>
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="下载地址">下载地址<a href="#下载地址" class="hash-link" aria-label="下载地址的直接链接" title="下载地址的直接链接">​</a></h4>
 <p><a href="https://rufus.ie/zh/" target="_blank" rel="noopener noreferrer">[点击此处]</a> 进入 Rufus 官网，根据使用平台选择工具版本。</p>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_install.png" style="width:100%;height:auto;align:center">
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_install.png" style="width:100%;height:auto;align:center">
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="安装方法-1">安装方法<a href="#安装方法-1" class="hash-link" aria-label="安装方法的直接链接" title="安装方法的直接链接">​</a></h4>
 <p>双击下载的 <code>.exe</code> 安装包文件即可自动安装完成并打开应用。</p>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="镜像下载">镜像下载<a href="#镜像下载" class="hash-link" aria-label="镜像下载的直接链接" title="镜像下载的直接链接">​</a></h2>
@@ -76,7 +76,7 @@
 </ul>
 </li>
 <li>
-<p>RDK X3 出厂已经烧写测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成最新版本系统镜像的烧写。</p>
+<p>RDK X3 出厂已经烧录测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成最新版本系统镜像的烧录。</p>
 <ul>
 <li>3.X.X 版本（Ubuntu 22.04）：基于 RDK Linux 开源代码包制作，支持 RDK X3、RDK X3 Module 开发套件。</li>
 <li>2.X.X 版本（Ubuntu 20.04）：基于 RDK Linux 开源代码包制作，支持 RDK X3、RDK X3 Module 开发套件。</li>
@@ -84,11 +84,11 @@
 </ul>
 </li>
 </ul></div></div>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download.png" style="width:100%;height:auto;align:center">
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download.png" style="width:100%;height:auto;align:center">
 </li>
 <li>
-<p>进入所选版本目录，以下载 3.0.3 版本的系统镜像为例，选择 “server” 版本镜像或 “desktop” 版本镜像，点击下载。</p>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download1.png" style="width:100%;height:auto;align:center">
+<p>进入所  选版本目录，以下载 3.0.3 版本的系统镜像为例，选择 “server” 版本镜像或 “desktop” 版本镜像，点击下载。</p>
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download1.png" style="width:100%;height:auto;align:center">
 </li>
 <li>
 <p>下载完成后，解压出 Ubuntu 系统镜像文件，如 <code>rdk-x3-ubuntu22-preinstalled-desktop-3.0.3-arm64.img</code>。</p>
@@ -103,20 +103,20 @@
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="烧录方法">烧录方法<a href="#烧录方法" class="hash-link" aria-label="烧录方法的直接链接" title="烧录方法的直接链接">​</a></h4>
 <ol>
 <li>
-<p>打开 Rufus 工具，在 “  设备” 下拉框中选择对应的 Micro SD 存储卡作为目标设备。</p>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" style="width:50%;height:auto;align:center">
+<p>打开 Rufus 工具，在 “设备 ” 下拉框中选择对应的 Micro SD 卡作为目标设备。</p>
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" style="width:50%;height:auto;align:center">
 </li>
 <li>
 <p>点击 “选择” 按钮，选择解压出来的 <code>rdk-x3-ubuntu22-preinstalled-desktop-3.0.3-arm64.img</code> 文件作为烧录镜像。</p>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_select_image.png" style="width:50%;height:auto;align:center">
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_select_image.png" style="width:50%;height:auto;align:center">
 </li>
 <li>
 <p>其他参数保持默认，点击 “开始” 按钮，等待烧录完成。</p>
-<img src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_success.png" style="width:50%;height:auto;align:center">
+<img src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_success.png" style="width:50%;height:auto;align:center">
 </li>
 <li>
 <p>烧录完成后，关闭 Rufus 并取出存储卡。</p>
 </li>
-</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-29T06:30:18.000Z" itemprop="dateModified">2026年12月29日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/install_os/rdk_x3"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">1.2.1 系统烧录</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/Quick_start/install_os/rdk_x3/nand_flash_firmware"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">1.2.1.2 Bootloader 固件烧录</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#系统启动介质" class="table-of-contents__link toc-highlight">系统启动介质</a></li><li><a href="#烧录工具" class="table-of-contents__link toc-highlight">烧录工具</a><ul><li><a href="#rdk-studio-工具" class="table-of-contents__link toc-highlight">RDK Studio 工具</a><ul><li><a href="#rdk-studio-下载链接" class="table-of-contents__link toc-highlight">RDK Studio 下载链接</a></li><li><a href="#安装方法" class="table-of-contents__link toc-highlight">安装方法</a></li></ul></li><li><a href="#rufus-工具" class="table-of-contents__link toc-highlight">Rufus 工具</a><ul><li><a href="#下载地址" class="table-of-contents__link toc-highlight">下载地址</a></li><li><a href="#安装方法-1" class="table-of-contents__link toc-highlight">安装方法</a></li></ul></li></ul></li><li><a href="#镜像下载" class="table-of-contents__link toc-highlight">镜像下载</a></li><li><a href="#系统烧录步骤" class="table-of-contents__link toc-highlight">系统烧录步骤</a><ul><li><a href="#使用-rdk-studio-工具" class="table-of-contents__link toc-highlight">使用 RDK Studio 工具</a></li><li><a href="#使用-rufus-工具" class="table-of-contents__link toc-highlight">使用 Rufus 工具</a><ul><li><a href="#硬件连接" class="table-of-contents__link toc-highlight">硬件连接</a></li><li><a href="#烧录方法" class="table-of-contents__link toc-highlight">烧录方法</a></li></ul></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
+</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-29T07:53:17.000Z" itemprop="dateModified">2026年12月29日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_x_doc/install_os/rdk_x3"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">1.2.1 系统烧录</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_x_doc/Quick_start/install_os/rdk_x3/nand_flash_firmware"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">1.2.1.2 Bootloader 固件烧录</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#系统启动介质" class="table-of-contents__link toc-highlight">系统启动介质</a></li><li><a href="#烧录工具" class="table-of-contents__link toc-highlight">烧录工具</a><ul><li><a href="#rdk-studio-工具" class="table-of-contents__link toc-highlight">RDK Studio 工具</a><ul><li><a href="#rdk-studio-下载链接" class="table-of-contents__link toc-highlight">RDK Studio 下载链接</a></li><li><a href="#安装方法" class="table-of-contents__link toc-highlight">安装方法</a></li></ul></li><li><a href="#rufus-工具" class="table-of-contents__link toc-highlight">Rufus 工具</a><ul><li><a href="#下载地址" class="table-of-contents__link toc-highlight">下载地址</a></li><li><a href="#安装方法-1" class="table-of-contents__link toc-highlight">安装方法</a></li></ul></li></ul></li><li><a href="#镜像下载" class="table-of-contents__link toc-highlight">镜像下载</a></li><li><a href="#系统烧录步骤" class="table-of-contents__link toc-highlight">系统烧录步骤</a><ul><li><a href="#使用-rdk-studio-工具" class="table-of-contents__link toc-highlight">使用 RDK Studio 工具</a></li><li><a href="#使用-rufus-工具" class="table-of-contents__link toc-highlight">使用 Rufus 工具</a><ul><li><a href="#硬件连接" class="table-of-contents__link toc-highlight">硬件连接</a></li><li><a href="#烧录方法" class="table-of-contents__link toc-highlight">烧录方法</a></li></ul></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">Bilibili<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024-2026 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>
