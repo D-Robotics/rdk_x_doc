@@ -170,7 +170,7 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 3. **Phase 2 双工测试**：`pthread` 双线程——播放线程回放录音（含静音间隔），采集线程同步录制全通道数据
 4. **结果判定**：对各通道做 peak 分析，输出 PASS/FAIL
 
-由于 ES8156 播放 Codec 仅支持 2 通道，无法直接用 `tinyplay` 播放 8 通道 WAV 做格式对齐回采；本示例在应用层构造 8 通道 interleaved PCM 数据，是 HAT REV2 回采开发的参考实现。
+ES8156 只有 2 路模拟输出。`tinyplay` 直接以 `hw` 打开 8 通道 16-bit WAV 时，默认 `period_size=1024` 帧对应 16384 字节，超过该 PCM 的 4096 字节上限（需 `-p 256`），即使打开也没有 8 路模拟输出。本示例在应用层构造 8 通道 interleaved PCM 数据，播放时通过 `plughw:0,0` 转为 2 通道，是 HAT REV2 回采开发的参考实现。
 
 ### API 流程说明
 
@@ -205,4 +205,4 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 **A：** 若扬声器声音经麦克风拾取，程序会走 `wired loopback ch1-ch4` 判定路径，属预期行为。用 Audacity 分别查看 ch1–ch4 与 ch7–ch8 即可区分。
 
 **Q：与 `tinycap` + `tinyplay` 手动回采有何区别？**  
-**A：** 手动方式需开两个终端且难以保证 8ch 格式对齐；本示例在单进程内完成 duplex，更适合作为应用开发的起点代码。
+**A：** 手动方式需开两个终端，8 通道播放需显式设置 `-p 256`，且难以保证 8ch 格式对齐；本示例在单进程内完成 duplex，更适合作为应用开发的起点代码。
