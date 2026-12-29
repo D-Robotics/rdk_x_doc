@@ -73,7 +73,7 @@ First, verify whether the sound card has been correctly recognized and registere
     cat /proc/asound/cards
     ```
     Example output:
-    ```
+    ```bash
      root@ubuntu:~# cat /proc/asound/cards
      0 [hobotsnd5      ]: hobotsnd5 - hobotsnd5
                           hobotsnd5
@@ -86,7 +86,7 @@ First, verify whether the sound card has been correctly recognized and registere
     cat /proc/asound/devices
     ```
     Example output:
-    ```
+    ```bash
     root@ubuntu:~# cat /proc/asound/devices
         2: [ 0]   : control
         3: [ 0- 0]: digital audio playback

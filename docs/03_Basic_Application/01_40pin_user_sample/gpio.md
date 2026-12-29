@@ -5,7 +5,7 @@ sidebar_position: 2
 # GPIO 应用
 
 
-### 导入 GPIO Python 库
+## 导入 GPIO Python 库
 
 开发板预置了 GPIO Python 库 `Hobot.GPIO`，用户可以通过如下命令导入 GPIO 库。
 
@@ -20,7 +20,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 'RDK_X5'
 ```
 
-### 设置引脚编码方式
+## 设置引脚编码方式
 
 开发板的引脚编码有 4 种模式：
 
@@ -29,8 +29,8 @@ Type "help", "copyright", "credits" or "license" for more information.
 - CVM： 使用字符串代替数字，对应于 CVM / CVB 连接器的信号名称。
 - SOC： 对应的编号是芯片内部的 GPIO 管脚序号。
 
-本文推荐用户使用`BOARD`编码模式，设置编码的方式如下：  
-注意：编码每次只能设置一次，如果想要重新设置，需要`GPIO.cleanup()`后重新设置
+本文推荐用户使用 `BOARD` 编码模式，设置编码的方式如下：  
+注意：编码每次只能设置一次，如果想要重新设置，需要 `GPIO.cleanup()` 后重新设置
 ```python
 GPIO.setmode(GPIO.BOARD)
 # or
@@ -49,7 +49,7 @@ GPIO.getmode()
 
 程序会输出 `BOARD, BCM, CVM, SOC or None` 其中的一种结果。
 
-### 警告信息
+## 警告信息
 
 以下几种情况下运行代码，会有警告日志输出，但并不会影响正常功能：
 
@@ -62,7 +62,7 @@ GPIO.getmode()
 GPIO.setwarnings(False)
 ```
 
-### 管脚配置
+## 管脚配置
 
 GPIO 管脚在使用之前，需要进行相应的配置，具体如下：
 
@@ -91,7 +91,7 @@ channels = [18, 12, 13]
 GPIO.setup(channels, GPIO.OUT)
 ```
 
-### 输入操作
+## 输入操作
 
 要读取通道的值，请使用：
 
@@ -101,7 +101,7 @@ GPIO.input(channel)
 
 命令返回值为 0 或者 1。 0 代表 GPIO.LOW， 1 代表 GPIO.HIGH。
 
-### 输出操作
+## 输出操作
 
 要设置通道的输出值，请使用：
 
@@ -111,7 +111,7 @@ GPIO.output(channel, state)
 
 其中 state 可以是 GPIO.LOW 或 GPIO.HIGH。
 
-### 清理管脚占用
+## 清理管脚占用
 
 在程序推出前，推荐进行通道清理动作，请使用：
 
@@ -129,7 +129,7 @@ GPIO.cleanup((channel1, channel2))
 GPIO.cleanup([channel1, channel2])
 ```
 
-### 查看管脚状态
+## 查看管脚状态
 
 此功能允许您检查对应 GPIO 通道的功能：
 
@@ -139,14 +139,14 @@ GPIO.gpio_function(channel)
 
 该函数返回 IN 或 OUT。
 
-### 边沿检测与中断
+## 边沿检测与中断
 
-边沿是电信号`从低到高`（上升沿）或`从高到低`（下降沿）的变化，这种改变可以看作是一种事件的发生，这种事件可以用来触发 CPU 中断信号。
+边沿是电信号 `从低到高`（上升沿）或 `从高到低`（下降沿）的变化，这种改变可以看作是一种事件的发生，这种事件可以用来触发 CPU 中断信号。
 
 
 GPIO 库提供了三种方法来检测输入事件：
 
-#### wait_for_edge() 函数
+### wait_for_edge() 函数
 
 此函数阻塞调用线程，直到检测到对应的边缘变化。函数调用如下：
 
@@ -154,7 +154,7 @@ GPIO 库提供了三种方法来检测输入事件：
 GPIO.wait_for_edge(channel, GPIO.RISING)
 ```
 
-其中，第二个参数指定要检测的边沿，取值范围为`GPIO.RISING、GPIO.FALLING 或 GPIO.BOTH`。如果要指定等待时间，可以选择设置超时：
+其中，第二个参数指定要检测的边沿，取值范围为 `GPIO.RISING、GPIO.FALLING 或 GPIO.BOTH`。如果要指定等待时间，可以选择设置超时：
 
 ```python
 # 超时以毫秒为单位
@@ -163,7 +163,7 @@ GPIO.wait_for_edge(channel, GPIO.RISING, timeout=500)
 
 在超时时间内外部信号发生变化，函数返回检测的通道号；如果发生超时，函数返回 None。
 
-#### event_detected() 函数
+### event_detected() 函数
 
 此函数可用于定期检查自上次调用以来是否发生了事件。该函数可以按如下方式设置和调用：
 
@@ -176,7 +176,7 @@ if GPIO.event_detected(channel):
 
 您可以检测 GPIO.RISING、GPIO.FALLING 或 GPIO.BOTH 的事件。
 
-#### 检测到边沿事件时运行回调函数
+### 检测到边沿事件时运行回调函数
 
 此功能可用于注册回调函数，回调函数运行在独立的处理线程中，使用说明如下：
 
@@ -212,7 +212,7 @@ GPIO.add_event_callback(channel, callback_two)
 GPIO.add_event_detect(channel, GPIO.RISING, callback=callback_fn, bouncetime=200)
 ```
 
-#### 关闭中断
+### 关闭中断
 
 如果不再需要边沿检测，可以将其删除，如下所示：
 
@@ -220,21 +220,21 @@ GPIO.add_event_detect(channel, GPIO.RISING, callback=callback_fn, bouncetime=200
 GPIO.remove_event_detect(channel)
 ```
 
-### 测试例程
+## 测试例程
 
-在 `/app/40pin_samples/`目录下提供主要的测试例程：
+在 `/app/40pin_samples/` 目录下提供主要的测试例程：
 
 | 测试例程名             | 说明                                          |
 | ---------------------- | --------------------------------------------- |
-| simple_out.py          | 单个管脚`输出`测试                            |
-| simple_input.py        | 单个管脚`输入`测试                            |
+| simple_out.py          | 单个管脚 `输出` 测试                            |
+| simple_input.py        | 单个管脚 `输入` 测试                            |
 | button_led.py          | 一个管脚作为按键输入，一个管脚作为输出控制 LED |
-| test_all_pins_input.py | 所有管脚的`输入测试`代码                      |
-| test_all_pins.py       | 所有管脚的`输出测试`代码                      |
+| test_all_pins_input.py | 所有管脚的 `输入测试` 代码                      |
+| test_all_pins.py       | 所有管脚的 `输出测试` 代码                      |
 | button_event.py        | 捕获管脚的上升沿、下降沿事件                  |
 | button_interrupt.py    | 中断方式处理管脚的上升沿、下降沿事件          |
 
-- GPIO 设置为`输出模式`，1 秒钟切换输出电平，可以用于控制 LED 灯的循环亮灭， 测试代码 `simple_out.py`：
+- GPIO 设置为 `输出模式`，1 秒钟切换输出电平，可以用于控制 LED 灯的循环亮灭， 测试代码 `simple_out.py`：
 
 ```python
 #!/usr/bin/env python3
@@ -271,7 +271,7 @@ if __name__=='__main__':
     main()
 ```
 
-- GPIO 设置为`输入模式`，通过忙轮询方式读取管脚电平值，测试代码 `simple_input.py`：
+- GPIO 设置为 `输入模式`，通过忙轮询方式读取管脚电平值，测试代码 `simple_input.py`：
 
 ```python
 #!/usr/bin/env python3

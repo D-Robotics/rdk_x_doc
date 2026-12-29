@@ -5328,4 +5328,4 @@ AE_ZONE_WGHT_VER follows a similar pattern for the horizontal axis, with the LUT
 
 **Sample ISP Code Reference:**
 
-The ISP (Image Signal Processor) system code reference can be found in the [sample_isp](./multimedia_samples#sample_isp) section.
+The ISP (Image Signal Processor) system code reference can be found in the [sample_isp](./multimedia_samples.md#sample_isp) section.

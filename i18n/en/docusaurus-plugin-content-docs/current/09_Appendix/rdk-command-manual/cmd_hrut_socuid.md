@@ -8,7 +8,7 @@ The **hrut_socuid** command prints the Unique Identifier (UID) of the current SO
 
 ## Syntax
 
-```
+```bash
 hrut_socuid
 ```
 

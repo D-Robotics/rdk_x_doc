@@ -21,10 +21,10 @@ Flashing is the process of writing a system image or firmware to a storage mediu
 
 | Tool | Flash system image | Upgrade miniboot | Description |
 |:---|:---|:---|:---|
-| Rufus | ✅ | ❌ | Windows tool, supports solo microSD card flashing and in-board microSD card flashing |
-| RDK Studio | ✅ | ❌ | Supports Windows / Mac, can download images online or import locally |
-| XBurn | ✅ | ✅ | Supports Windows / Linux / macOS, can flash system images and miniboot |
-| rdk-miniboot-update | ❌ | ✅ | Command-line tool, requires the system to be running normally and connected to the network |
+| Rufus | Yes | No | Windows tool, supports solo microSD card flashing and in-board microSD card flashing |
+| RDK Studio | Yes | No | Supports Windows / Mac, can download images online or import locally |
+| XBurn | Yes | Yes | Supports Windows / Linux / macOS, can flash system images and miniboot |
+| rdk-miniboot-update | No | Yes | Command-line tool, requires the system to be running normally and connected to the network |
 
 </DocScope>
 
@@ -32,9 +32,9 @@ Flashing is the process of writing a system image or firmware to a storage mediu
 
 | Tool | Flash system image | Upgrade miniboot | Description |
 |:---|:---|:---|:---|
-| Rufus | ✅ | ❌ | Windows tool, supports solo microSD card flashing, in-board microSD card flashing, and eMMC flashing |
-| RDK Studio | ✅ | ❌ | Supports Windows / Mac, can download images online or import locally |
-| XBurn | ✅ | ✅ | Supports Windows / Linux / macOS, can flash system images and miniboot |
-| rdk-miniboot-update | ❌ | ✅ | Command-line tool, requires the system to be running normally and connected to the network |
+| Rufus | Yes | No | Windows tool, supports solo microSD card flashing, in-board microSD card flashing, and eMMC flashing |
+| RDK Studio | Yes | No | Supports Windows / Mac, can download images online or import locally |
+| XBurn | Yes | Yes | Supports Windows / Linux / macOS, can flash system images and miniboot |
+| rdk-miniboot-update | No | Yes | Command-line tool, requires the system to be running normally and connected to the network |
 
 </DocScope>

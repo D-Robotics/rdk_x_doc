@@ -2236,7 +2236,7 @@ Notes
 > None
 
 Reference Code
-```
+```text
     int32_t s32Ret = 0;
     VENC_CHN VeChn = 0;
     int32_t Width = 1920;

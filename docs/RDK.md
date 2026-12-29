@@ -29,7 +29,7 @@ import DocScope from '@site/src/components/DocScope';
      [旭日 X3 派 Ubuntu 镜像](https://archive.d-robotics.cc/downloads/os_images/)，选择 1.x.x 版本目录下的镜像<br/>
      [旭日 X3 派资料包](https://developer-legacy.d-robotics.cc/api/v1/static/fileData/X3%E6%B4%BE%E8%B5%84%E6%96%99%E5%8C%85_20220711175326.zip)<br/>
 
--  **RDK X3 Module**出厂已经烧写测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成[系统烧录](./01_Quick_start/install_os/rdk_x3_module/01_system_burn.md)章节。
+-  **RDK X3 Module**出厂已经烧录测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成 [系统烧录](./01_Quick_start/install_os/rdk_x3_module/01_system_burn.md) 章节。
 
 用户如需确认系统版本号，可通过该命令查询 `cat /etc/version`, 2.1.0 及以上版本可以通过 `rdkos_info` 命令查看具体的版本信息。
 :::
@@ -126,7 +126,7 @@ import DocScope from '@site/src/components/DocScope';
 
 ## 生态项目对接支持
 
-针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“地瓜生态项目对接中心”** 作为统一协同入口。
+针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“D-Robotics 生态项目对接中心”** 作为统一协同入口。
 
 当您涉及以下场景时，建议通过该入口提交项目信息：
 
@@ -144,8 +144,8 @@ import DocScope from '@site/src/components/DocScope';
 4. 问题闭环跟踪  
 5. 产品路线协同沟通（如涉及）  
 
-👉 项目对接入口：  
-[地瓜生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
+项目对接入口：
+[D-Robotics 生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
 
 :::note 说明
 本入口适用于明确的项目或商业落地需求。  

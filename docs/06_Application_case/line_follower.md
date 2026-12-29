@@ -43,12 +43,12 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
 
-   - Ubuntu 20.04 系统和[ROS2 Foxy 桌面版](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html)
+   - Ubuntu 20.04 系统和 [ROS2 Foxy 桌面版](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html)
 
 </TabItem>
 <TabItem value="humble" label="Humble">
 
-   - Ubuntu 22.04 系统和[ROS2 Humble 桌面版](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
+   - Ubuntu 22.04 系统和 [ROS2 Humble 桌面版](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 
 </TabItem>
 </Tabs>
@@ -164,11 +164,11 @@ ros2 run line_follower_model annotation
 
 #### 模型选择
 
-综合考虑模型成熟度、训练模型对 CPU/GPU 的硬件要求，这里选择 ResNet 网络作为 backbone。残差神经网络（ResNet）是由微软研究院的何恺明、张祥雨、任少卿、孙剑等人提出，在 2015 年的 ILSVRC（ImageNet Large Scale Visual Recognition Challenge）中取得了冠军。ResNet 巧妙地利用了 shortcut 连接，解决了深度网络中模型退化的问题，是当前应用最为广泛的 CNN 特征提取网络之一。[ResNet18](https://huggingface.co/microsoft/resnet-18)结构如下：
+综合考虑模型成熟度、训练模型对 CPU/GPU 的硬件要求，这里选择 ResNet 网络作为 backbone。残差神经网络（ResNet）是由微软研究院的何恺明、张祥雨、任少卿、孙剑等人提出，在 2015 年的 ILSVRC（ImageNet Large Scale Visual Recognition Challenge）中取得了冠军。ResNet 巧妙地利用了 shortcut 连接，解决了深度网络中模型退化的问题，是当前应用最为广泛的 CNN 特征提取网络之一。[ResNet18](https://huggingface.co/microsoft/resnet-18) 结构如下：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/06_Application_case/line_follower/model.png)
 
-在 D-Robotics RDK 上 ResNet18 推理性能高达 232FPS，ResNet50 推理性能也超过 100FPS，高帧率保证了数据处理的实时性，是后续提高车速以及实现更复杂应用的必要条件。这里先使用 ResNet18 网络结构，后期遇到瓶颈考虑更深的 ResNet50 网络结构。为了满足输出引导线坐标值 x，y 这里需要修改 ResNet18 网络 FC 输出为 2，即直接输出引导线的 x，y 坐标值。ResNet18 输入分辨率为 224x224。
+在 D-Robotics RDK 上 ResNet18 推理性能高达 232 fps，ResNet50 推理性能也超过 100 fps，高帧率保证了数据处理的实时性，是后续提高车速以及实现更复杂应用的必要条件。这里先使用 ResNet18 网络结构，后期遇到瓶颈考虑更深的 ResNet50 网络结构。为了满足输出引导线坐标值 x，y 这里需要修改 ResNet18 网络 FC 输出为 2，即直接输出引导线的 x，y 坐标值。ResNet18 输入分辨率为 224x224。
 训练框架选用最近比较火热的 pytorch，这里安装 CPU 版本 pytorch，若硬件上有 GPU 卡可选用 GPU 版本 pytorch。安装命令如下：
 
 ```shell

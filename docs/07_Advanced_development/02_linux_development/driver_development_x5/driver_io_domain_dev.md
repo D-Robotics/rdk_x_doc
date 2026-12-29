@@ -127,6 +127,6 @@ static int hobot_xxx_probe(struct platform_device *pdev)
 }
 ```
 
-## uboot 下修改电压域
+## U-Boot 下修改电压域 {#uboot-下修改电压域}
 
-X5 的 Uboot 内已实现了 Pinctrl 驱动，使用方法与内核一致，均通过 DTS 来定义具体的 Pin 的属性。
+X5 的 U-Boot 内已实现了 Pinctrl 驱动，使用方法与内核一致，均通过 DTS 来定义具体的 Pin 的属性。

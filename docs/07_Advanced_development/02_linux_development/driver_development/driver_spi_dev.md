@@ -284,7 +284,7 @@ root@x3dvbj3-hynix2G-2666:~# cat /sys/module/spi_hobot/parameters/slave_tout
 
 内核 dts 使能 spi0 为 master 模式：
 
-```
+```dts
 /* 配置为master */
 &spi0 {
     status = "okay";
@@ -298,7 +298,7 @@ root@x3dvbj3-hynix2G-2666:~# cat /sys/module/spi_hobot/parameters/slave_tout
 
 可以观察到 spidev0.0 设备节点
 
-```
+```bash
 # ls /dev/spidev0.0 
 /dev/spidev0.0
 ```
@@ -311,13 +311,13 @@ root@x3dvbj3-hynix2G-2666:~# cat /sys/module/spi_hobot/parameters/slave_tout
 
 编译 spidev_tc.c 代码，具体代码如附录 A
 
-```
+```text
 /opt/gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu/bin/aarch64-linux-gnu-gcc -o spidev_tc spidev_tc.c -lpthread
 ```
 
 回环测试命令：打开/dev/spidev0.0，设置 12MHz 速率，读写同时进行，每次读写 1000 个字节，测试 50 轮
 
-```
+```bash
 # ./spidev_tc -D /dev/spidev0.0 -s 12000000 -m 3 -e 1000 -t 50
 spi mode: 0x0
 bits per word: 8

@@ -76,7 +76,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
     cat /proc/asound/cards
     ```
     输出示例：
-    ```
+    ```bash
      root@ubuntu:~# cat /proc/asound/cards
      0 [hobotsnd5      ]: hobotsnd5 - hobotsnd5
                           hobotsnd5
@@ -89,7 +89,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
     cat /proc/asound/devices
     ```
     输出示例：
-    ```
+    ```bash
     root@ubuntu:~# cat /proc/asound/devices
         2: [ 0]   : control
         3: [ 0- 0]: digital audio playback

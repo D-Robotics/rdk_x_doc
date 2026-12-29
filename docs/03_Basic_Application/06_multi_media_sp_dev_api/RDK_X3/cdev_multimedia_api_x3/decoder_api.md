@@ -31,7 +31,7 @@ sidebar_position: 3
 
 **【返回类型】** 
 
-成功返回`DECODER`对象，失败返回 NULL。
+成功返回 `DECODER` 对象，失败返回 NULL。
 
 ## sp_release_decoder_module  
 
@@ -63,7 +63,7 @@ sidebar_position: 3
 
 **【参数】**
 
-- `obj`： 已经初始化的`DECODER`对象指针
+- `obj`： 已经初始化的 `DECODER` 对象指针
 - `stream_file`：当 `stream_file` 设置为一个码流文件名时，表示对这个码流文件进行解码，例如设置 H264 的码流文件“stream.h264”, 当 `stream_file` 传入空字符串时，表示解码的数据流需要通过调用 `sp_decoder_set_image` 传入。
 - `video_chn`：解码通道号，支持 0-31。
 - `type`：解码的数据类型，支持 `SP_ENCODER_H264`，`SP_ENCODER_H265` 和 `SP_ENCODER_MJPEG`。
@@ -86,7 +86,7 @@ sidebar_position: 3
 
 **【参数】**
 
-- `obj`： 已经初始化的`DECODER`对象指针
+- `obj`： 已经初始化的 `DECODER` 对象指针
 
 **【返回类型】** 
 
@@ -104,7 +104,7 @@ sidebar_position: 3
 
 **【参数】**
 
-- `obj`：已经初始化的`DECODER`对象指针
+- `obj`：已经初始化的 `DECODER` 对象指针
 - `image_buffer`：返回的图像帧数据，这个 buffer 大小与图像分辨率的关系为 `(width * height * 3) / 2`。
 
 **【返回类型】** 
@@ -125,7 +125,7 @@ sidebar_position: 3
 
 **【参数】**
 
-- `obj`： 已经初始化的`DECODER`对象指针。
+- `obj`： 已经初始化的 `DECODER` 对象指针。
 - `image_buffer`：码流数据指针。
 - `chn`：解码器通道号，需要是调用 `sp_start_decode` 打开过的通道号。
 - `size`：码流数据大小。

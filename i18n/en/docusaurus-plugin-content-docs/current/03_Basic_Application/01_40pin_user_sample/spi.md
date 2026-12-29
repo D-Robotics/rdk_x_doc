@@ -18,7 +18,7 @@ The RDK X5 exposes the chip `SPI1` bus on the 40-pin header at physical pins `19
 Please refer to `/app/40pin_samples/test_spi.py` for detailed information on how to use SPI.
 
 ## Loopback Test
-Connect MISO and MOSI pins together on the hardware, then run the spi test program to perform write and read operations. The expected result is that the read data should be identical to the written data.
+Connect MISO and MOSI pins together on the hardware, then run the SPI test program to perform write and read operations. The expected result is that the read data should be identical to the written data.
 
 ### Hardware Connection
 Connect MISO and MOSI directly together on the hardware using a jumper cap.
@@ -28,9 +28,9 @@ Connect MISO and MOSI directly together on the hardware using a jumper cap.
 ### Test Procedure
 
 - Run `python3 /app/40pin_samples/test_spi.py`
-- Select the bus number and chip select number from the printed spi controllers as input options. For example, if you want to test `spidev0.0`, then both `bus num` and `cs num` should be `0`. Press enter to confirm:
+- Select the bus number and chip select number from the printed SPI controllers as input options. For example, if you want to test `spidev0.0`, then both `bus num` and `cs num` should be `0`. Press enter to confirm:
 
-```
+```text
 List of enabled spi controllers:
 /dev/spidev0.0  /dev/spidev0.1
 Please input SPI bus num:0
@@ -39,7 +39,7 @@ Please input SPI cs num:0
 
 - Once the program is running correctly, it will continuously print `0x55 0xAA`. If it prints `0x00 0x00`, then the loopback test of SPI has failed.
 
-```
+```text
 Starting demo now! Press CTRL+C to exit
 0x55 0xAA
 0x55 0xAA
