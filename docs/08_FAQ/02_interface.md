@@ -10,19 +10,19 @@ import TabItem from '@theme/TabItem';
 import DocScope from '@site/src/components/DocScope';
 ```
 
-### 40PIN 接口
+## 40PIN 接口
 
-#### Q1: 开发板是否支持将 40PIN 中的 VDD_5V 作为电源输入？
+### Q1: 开发板是否支持将 40PIN 中的 VDD_5V 作为电源输入？
 **A:** 开发板 V1.2 及以上版本可以支持。版本号通常可以通过查看开发板 PCB 板上的丝印信息来确认。请务必谨慎操作，并确认您的板卡版本确实支持此功能，错误的供电方式可能导致硬件损坏。
 
-#### Q2: 开发板是否支持通过 C/C++语言操作 40PIN GPIO 接口？
-**A:** 是的，支持。您可以参考地瓜开发者社区论坛中的相关文章和代码示例，例如：
+### Q2: 开发板是否支持通过 C/C++语言操作 40PIN GPIO 接口？
+**A:** 是的，支持。您可以参考 D-Robotics 开发者社区论坛中的相关文章和代码示例，例如：
 * [旭日 X3 派 WiringPi](https://developer.d-robotics.cc/forumDetail/109609560406362634) (一个适配 RDK X3 的 C/C++ GPIO 库)
 * 查阅对应 RDK 型号的官方文档中关于 GPIO 开发的章节，通常会提供底层的操作方法或推荐的库。
 
-### 串口
+## 串口
 
-#### Q3: 开发板上电后，调试串口无任何日志显示，怎么办？
+### Q3: 开发板上电后，调试串口无任何日志显示，怎么办？
 **A:** 请按以下步骤排查：
 1.  **电源指示灯：** 检查开发板上的红色电源指示灯是否已正常点亮。如果未点亮，请先解决供电问题。
 2.  **串口线连接：**
@@ -41,9 +41,9 @@ import DocScope from '@site/src/components/DocScope';
 4.  **USB 转串口模块驱动：** 确保电脑已正确安装 USB 转串口模块的驱动程序。
 5.  **尝试其他串口模块或 USB 口：** 排除模块或 USB 接口故障的可能。
 
-### 网络接口
+## 网络接口
 
-#### Q4: 开发板连接网络后无法上网，如何处理？
+### Q4: 开发板连接网络后无法上网，如何处理？
 **A:**
 1.  **检查物理连接：**
     * **有线网络：** 确保网线已正确连接到开发板的以太网口和路由器/交换机，并且对应端口的指示灯状态正常。
@@ -58,11 +58,11 @@ import DocScope from '@site/src/components/DocScope';
     * 使用 `ifconfig` 或 `ip addr` 查看网络接口状态和 IP 配置。
     * 使用 `route -n` 查看路由表信息。
     * 使用 `ping <网关IP>` 测试到网关的连通性。
-5.  **参考官方文档：** 详细的网络配置步骤和故障排除方法，请参考官方文档中[网络配置](../02_System_configuration/01_network_bluetooth.md)
+5.  **参考官方文档：** 详细的网络配置步骤和故障排除方法，请参考官方文档中 [网络配置](../02_System_configuration/01_network_bluetooth.md)
    
 
 
-#### Q5: 开发板无法通过 SSH 远程连接，可能是什么原因？
+### Q5: 开发板无法通过 SSH 远程连接，可能是什么原因？
 **A:**
 * **提示 `Connection timed out`：**
     * **原因：** 这通常表示网络通讯层面存在问题，您的电脑无法在网络上找到或连接到开发板的 SSH 服务端口（默认为 22）。
@@ -72,7 +72,7 @@ import DocScope from '@site/src/components/DocScope';
         3.  在您的电脑上尝试 `ping <开发板IP地址>`，看是否能 ping 通。如果 ping 不通，则先解决网络连接问题（检查 IP 配置、网线、Wi-Fi 连接、路由器设置、防火墙等）。
         4.  确认开发板上的 SSH 服务 (`sshd`) 正在运行。可以尝试通过串口登录后，执行 `sudo systemctl status ssh` 或 `ps aux | grep sshd` 查看。如果未运行，尝试启动：`sudo systemctl start ssh`。
         5.  检查电脑或网络中是否有防火墙阻止了到开发板 22 端口的连接。
-    * **参考：** [SSH 登录](../01_Quick_start/remote_login.md)章节。
+    * **参考：** [SSH 登录](../01_Quick_start/remote_login.md) 章节。
 
 * **提示 `Authentication failed` 或 `Permission denied, please try again.`：**
     * **原因：** 这表示网络连接已建立，但您提供的用户名或密码不正确，SSH 服务器拒绝了您的登录请求。
@@ -82,7 +82,7 @@ import DocScope from '@site/src/components/DocScope';
         3.  尝试使用开发板的默认账户和密码（如果未修改过）。
     ![SSH 认证失败示例](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/interface/image-20221124201544978.png)
 
-#### Q6: 开发板使用无线网络时，连接不稳定、传输速度慢，怎么办？
+### Q6: 开发板使用无线网络时，连接不稳定、传输速度慢，怎么办？
 **A:**
 1.  **信号强度与干扰：**
     * 开发板的板载 Wi-Fi 天线性能可能有限，尤其是在有金属外壳、大型散热器或其他电子设备干扰的情况下，Wi-Fi 信号强度可能会减弱。
@@ -94,7 +94,7 @@ import DocScope from '@site/src/components/DocScope';
 4.  **网络负载：** 检查局域网内是否有其他设备占用了大量带宽。
 5.  **2.4GHz vs 5GHz：** 如果您的开发板和路由器都支持 5GHz Wi-Fi，尝试连接到 5GHz 频段，通常干扰较少且速度更快（但穿墙能力弱于 2.4GHz）。
 
-#### Q7: 开发板无线网络无法使用，使用`ifconfig`命令查询不到`wlan0`设备（或类似无线网络接口名），如何处理？
+### Q7: 开发板无线网络无法使用，使用 `ifconfig` 命令查询不到 `wlan0` 设备（或类似无线网络接口名），如何处理？ {#q7-开发板无线网络无法使用使用ifconfig命令查询不到wlan0设备或类似无线网络接口名如何处理}
 **A:** 如果 `ifconfig` 或 `ip addr` 命令的输出中没有显示无线网络接口（如 `wlan0`），可能的原因及解决方法：
 1.  **无线模块被软禁用 (RFKill)：**
     * 系统可能通过 RFKill 机制将无线模块在软件层面禁用了。
@@ -106,20 +106,20 @@ import DocScope from '@site/src/components/DocScope';
         然后再用 `ifconfig -a` 或 `ip link show` 查看接口是否出现。
 2.  **驱动问题：**
     * 无线模块的驱动程序可能没有正确加载或工作不正常。可以尝试查看内核日志 (`dmesg | grep -i wlan` 或 `dmesg | grep -i wifi`) 是否有相关错误信息。
-    * 确保系统已安装了对应无线芯片的正确驱动和固件（通常由`hobot-wifi`等软件包提供）。
+    * 确保系统已安装了对应无线芯片的正确驱动和固件（通常由 `hobot-wifi` 等软件包提供）。
 3.  **硬件问题：** 极少数情况下，可能是无线模块本身硬件故障。
 4.  **系统镜像或配置问题：** 确保您使用的系统镜像支持板载的无线模块，并且相关的内核配置已启用。
 
-### USB 接口
+## USB 接口
 
-#### Q8: 开发板接入 USB 摄像头后，默认的设备节点是什么？
-**A:** 在地瓜 RDK 板卡（如 RDK X3 系列）上，当您接入一个标准的 UVC (USB Video Class) 摄像头后，它在 Linux 系统中创建的视频设备节点通常**不是**像 PC 上常见的 `/dev/video0`。
+### Q8: 开发板接入 USB 摄像头后，默认的设备节点是什么？
+**A:** 在 D-Robotics RDK 板卡（如 RDK X3 系列）上，当您接入一个标准的 UVC (USB Video Class) 摄像头后，它在 Linux 系统中创建的视频设备节点通常**不是**像 PC 上常见的 `/dev/video0`。
 * **默认设备节点通常是：`/dev/video8`**
 * 也可能是 `/dev/video9`, `/dev/video10` 等，如果系统中有其他视频设备或多个 USB 摄像头。
 
 您可以在接入 USB 摄像头后，执行 `ls /dev/video*` 来查看实际生成的设备节点。在 OpenCV 等程序中使用摄像头时，需要指定这个正确的设备节点号（例如，`cv2.VideoCapture(8)`）。
 
-#### Q9: 开发板插入 USB 摄像头后，没有生成预期的 `/dev/video8`（或其他）设备节点，怎么办？
+### Q9: 开发板插入 USB 摄像头后，没有生成预期的 `/dev/video8`（或其他）设备节点，怎么办？
 **A:**
 1.  **确认 USB 摄像头本身是否正常：**
     * 将该 USB 摄像头连接到一台 PC 电脑上，看是否能被正确识别和使用。这有助于判断是摄像头的问题还是板卡的问题。
@@ -132,11 +132,11 @@ import DocScope from '@site/src/components/DocScope';
 4.  **查看内核日志：**
     * 在插入 USB 摄像头后，立即通过串口或 SSH 登录到板卡，执行 `dmesg | tail` 查看最新的内核日志。日志中通常会包含 USB 设备插入、识别、驱动加载或失败的详细信息。
 5.  **USB 供电问题：**
-    * 部分功耗较大的 USB 摄像头可能需要 USB 接口提供足够的电流。如果开发板 USB 口供电不足（虽然不常见于标准 UVC 摄像头），可能会导致识别失败。可以尝试通过一个带独立供电的 USB Hub 来连接摄像头。
+    * 部分功耗较大的 USB 摄像头可能需要 USB 接口提供足够的电流。如果开发板 USB 口供电不足（虽然不常见于标准 UVC 摄像头），可能会导致识别失败。可以尝试通过一个带独立供电的 USB hub 来连接摄像头。
 6.  **驱动兼容性：**
     * 绝大多数 USB 摄像头都遵循 UVC 标准，RDK 的 Linux 内核通常内置了 UVC 驱动。但极少数非标准或特殊的 USB 摄像头可能存在驱动兼容性问题。
 
-#### Q10: 开发板接入 USB 遥控手柄（Gamepad/Joystick）后无法使用，没有生成 `/dev/input/js0` 设备节点，如何解决？
+### Q10: 开发板接入 USB 遥控手柄（Gamepad/Joystick）后无法使用，没有生成 `/dev/input/js0` 设备节点，如何解决？
 **A:** 如果 USB 游戏手柄接入后没有自动创建 `/dev/input/jsX` (如 `js0`) 设备节点，通常是缺少相应的内核驱动或用户空间工具。
 1.  **更新系统：** 首先，确保您的开发板系统是最新的，因为新系统可能已包含更多驱动支持。
     ```bash
@@ -159,9 +159,9 @@ import DocScope from '@site/src/components/DocScope';
     在 `jstest` 运行时，按动手柄的按钮或拨动摇杆，终端上应该能看到相应的事件输出。
 5.  **查看内核日志：** 如果以上步骤无效，插入手柄后查看 `dmesg` 日志，看是否有关于 USB 设备识别或驱动加载的错误信息。
 
-### MIPI CSI 接口
+## MIPI CSI 接口
 
-#### Q11: 开发板接入 MIPI 摄像头后无法使用，`i2cdetect`命令无法检测到摄像头的 I2C 地址，是什么原因？
+### Q11: 开发板接入 MIPI 摄像头后无法使用，`i2cdetect` 命令无法检测到摄像头的 I2C 地址，是什么原因？ {#q11-开发板接入-mipi-摄像头后无法使用i2cdetect命令无法检测到摄像头的-i2c-地址是什么原因}
 **A:**
 1.  **摄像头连接方式错误：**
     * **FPC 排线方向：** MIPI 摄像头通过 FPC 软排线连接。请务必确认排线的插入方向是否正确（通常排线两端的蓝色加强筋面需要朝向连接器卡扣的扳手面，或遵循板卡和摄像头模组上的标记）。错误的插入方向会导致无法通信。
@@ -183,7 +183,7 @@ import DocScope from '@site/src/components/DocScope';
 5.  **摄像头模组或 FPC 排线损坏：** 如果排查了以上所有因素，仍无法检测到，则可能是摄像头模组本身或 FPC 排线存在物理损坏。
 6.  **设备树配置：** 确保 Linux 内核的设备树中已正确配置了该 MIPI 接口和所连接的摄像头型号的驱动信息。
 
-#### Q12: 运行 MIPI 摄像头示例程序时报错 `ValueError: invalid literal for int() with base 10: b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'`，如何解决？
+### Q12: 运行 MIPI 摄像头示例程序时报错 `ValueError: invalid literal for int() with base 10: b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'`，如何解决？
 **A:** 这个报错信息 `ValueError: invalid literal for int() with base 10: b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'` 通常表明程序在尝试解析一个期望是纯数字的字符串时，收到了一个包含错误信息和数字混合的字符串。在这个特定的例子中，`b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'` 这部分，程序可能期望只获取到分辨率相关的数字（如'1080'），但由于打开显示相关的设备 (`/dev/lt8618_ioctl`，这似乎是一个 HDMI 相关的控制接口）失败，导致返回了错误信息。
 
 **主要原因及解决方法：**
@@ -197,9 +197,9 @@ import DocScope from '@site/src/components/DocScope';
     * 确保 HDMI 显示器已正确连接并被系统识别（如果示例需要 HDMI 输出）。
     * 检查相关的内核日志 (`dmesg`) 是否有关于 `lt8618` 或显示初始化的错误。
 
-### 显示接口
+## 显示接口
 
-#### Q13: 开发板的 HDMI 接口可以支持哪些分辨率？
+### Q13: 开发板的 HDMI 接口可以支持哪些分辨率？
 **A:** RDK 开发板 HDMI 接口具体支持的分辨率类型会因**板卡型号（RDK X3、X5 等）、SoC 型号、以及所运行的 RDK OS 系统版本**而有所不同。
 * **通用支持：** 大部分 RDK 板卡至少会支持一些常见的分辨率，如：
     * 1920x1080 (1080p) @ 60Hz/50Hz/30Hz

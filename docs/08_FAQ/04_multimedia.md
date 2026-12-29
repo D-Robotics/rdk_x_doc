@@ -8,7 +8,7 @@ sidebar_position: 4
 import DocScope from '@site/src/components/DocScope';
 ```
 
-本节主要解答与地瓜 RDK 板卡上视频编解码、音频处理以及其他多媒体功能相关的常见疑问。
+本节主要解答与 D-Robotics RDK 板卡上视频编解码、音频处理以及其他多媒体功能相关的常见疑问。
 
 ## 视频编解码
 
@@ -19,8 +19,8 @@ import DocScope from '@site/src/components/DocScope';
     * **原因：** 推流服务器推送的 RTSP 码流（尤其是 H.264 格式）中必须包含 `PPS` (Picture Parameter Set) 和 `SPS` (Sequence Parameter Set) 参数信息，解码器需要这些信息来正确解析视频。
     * **解决方法：**
         * 如果您使用 `ffmpeg` 从视频文件（如 `.mp4`, `.avi`）推流，建议在命令中添加 `-bsf:v h264_mp4toannexb` (H.264 Bitstream Filter: MP4 to Annex B) 选项（注意：较新版本的 ffmpeg 中 `-vbsf` 已被 `-bsf:v` 替代）。这个过滤器会自动为码流添加 `PPS` 和 `SPS` 信息。
-            **`ffmpeg`推流命令示例：**
-            ```
+            **`ffmpeg` 推流命令示例：**
+            ```text
             ffmpeg -re -stream_loop -1 -i xxx.mp4 -c:v copy -bsf:v h264_mp4toannexb -f rtsp rtsp://192.168.1.195:8554/h264_stream
             ```
             ( 请将 `xxx.mp4` 替换为您的视频文件名，并将 RTSP 服务器地址 `rtsp://192.168.1.195:8554/h264_stream` 替换为实际地址。)

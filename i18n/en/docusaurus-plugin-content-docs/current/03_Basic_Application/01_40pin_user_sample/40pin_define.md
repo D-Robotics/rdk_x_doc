@@ -25,11 +25,11 @@ The 40PIN pins will have dedicated functions such as UART, SPI, I2C, and I2S ena
 
 Note that the `srpi-config` program needs to be run in a **full-screen command line window** as follows:
 
-```
+```bash
 sudo srpi-config
 ```
 
-![image-20220511173307239](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_40pin_user_sample/image/40pin_user_sample/image-20220511173307239.png)
+![image-20220511173307239](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_40pin_user_sample/image/40pin_user_sample/image-20220511173307239.png)
 
 Select `3 Interface Options` -> `I3 Peripheral bus config` to enter the following bus configuration interface.
 

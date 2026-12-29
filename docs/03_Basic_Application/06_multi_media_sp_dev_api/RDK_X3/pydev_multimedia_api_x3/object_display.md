@@ -6,7 +6,7 @@ sidebar_position: 5
 
 ## 模块描述
 
-Display 对象实现了视频显示功能，可以将图像数据通过`HDMI`接口输出到显示器，该对象包含`display`、`set_img`、`set_graph_rect`、`set_graph_word`、`close`等方法，详细说明如下：
+Display 对象实现了视频显示功能，可以将图像数据通过 `HDMI` 接口输出到显示器，该对象包含 `display`、`set_img`、`set_graph_rect`、`set_graph_word`、`close` 等方法，详细说明如下：
 
 ## 基础规格
 - RDK X3/X5 支持 HDMI、DSI 两种接口。
@@ -70,7 +70,7 @@ ret = disp.display(0, 1920, 1080, 0, 1)
 
 <font color='Blue'>【注意事项】</font> 
 
-开发板 HDMI 接口分辨率基于显示器 EDID 获取，目前只支持`1920x1080`、`1280x720`、`1024x600`、`800x480`几种分辨率。使能显示模块时，需要注意配置分辨率跟显示器实际分辨率相匹配。
+开发板 HDMI 接口分辨率基于显示器 EDID 获取，目前只支持 `1920x1080`、`1280x720`、`1024x600`、`800x480` 几种分辨率。使能显示模块时，需要注意配置分辨率跟显示器实际分辨率相匹配。
 
 <font color='Blue'>【参考代码】</font>  
 
@@ -80,7 +80,7 @@ ret = disp.display(0, 1920, 1080, 0, 1)
 
 <font color='Blue'>【功能描述】</font>
 
-向 display 模块输入显示数据，格式需要为`NV12`
+向 display 模块输入显示数据，格式需要为 `NV12`
 
 <font color='Blue'>【函数声明】</font>  
 
@@ -107,7 +107,7 @@ Display.set_img(img)
 
 <font color='Blue'>【注意事项】</font> 
 
-该接口需要在使用`display`接口使能显示功能后使用，送入数据需要为`NV12`格式
+该接口需要在使用 `display` 接口使能显示功能后使用，送入数据需要为 `NV12` 格式
 
 <font color='Blue'>【参考代码】</font>  
 
@@ -187,7 +187,7 @@ ret = disp.set_graph_rect(100, 100, 1920, 200, chn = 2, flush = 1,  color = 0xff
 
 <font color='Blue'>【注意事项】</font>
 
-该接口需要在使用`display`接口使能显示功能后使用
+该接口需要在使用 `display` 接口使能显示功能后使用
 
 <font color='Blue'>【参考代码】</font>
 
@@ -239,7 +239,7 @@ print ("Display set_graph_word return:%d" % ret)
 
 <font color='Blue'>【注意事项】</font> 
 
-该接口需要在使用`display`接口使能显示功能后使用
+该接口需要在使用 `display` 接口使能显示功能后使用
 
 <font color='Blue'>【参考代码】</font>  
 
@@ -274,7 +274,7 @@ Display.close()
 
 <font color='Blue'>【注意事项】</font> 
 
-该接口需要在使用`display`接口使能显示功能后使用
+该接口需要在使用 `display` 接口使能显示功能后使用
 
 <font color='Blue'>【参考代码】</font>  
 
@@ -284,7 +284,7 @@ Display.close()
 
 <font color='Blue'>【功能描述】</font>
 
-该接口可以把`Camera`、`Encoder`、`Decoder`、`Display`模块的输出与输入数据流进行绑定，绑定后无需用户操作，数据可在绑定模块之间自动流转。例如，绑定 `Camera` 和 `Display` 后，摄像头数据会自动通过显示模块输出到显示屏上，无需调用额外接口。
+该接口可以把 `Camera`、`Encoder`、`Decoder`、`Display` 模块的输出与输入数据流进行绑定，绑定后无需用户操作，数据可在绑定模块之间自动流转。例如，绑定 `Camera` 和 `Display` 后，摄像头数据会自动通过显示模块输出到显示屏上，无需调用额外接口。
 
 <font color='Blue'>【函数声明】</font>
 ```python
@@ -295,8 +295,8 @@ Display.close()
 
 | 参数名称 | 描述         | 取值范围 |
 | -------- | ------------ | --- |
-| src      | 源数据模块   |`Camera`、`Encoder`、`Decoder`模块 |
-| dst      | 目标数据模块 |`Camera`、`Encoder`、`Decoder`、`Display`模块|
+| src      | 源数据模块   |`Camera`、`Encoder`、`Decoder` 模块 |
+| dst      | 目标数据模块 |`Camera`、`Encoder`、`Decoder`、`Display` 模块|
 
 <font color='Blue'>【使用方法】</font>
 
@@ -346,8 +346,8 @@ libsrcampy.unbind(src, dst)
 
 | 参数名称 | 描述         | 取值范围 |
 | -------- | ------------ | --- |
-| src      | 源数据模块   |`Camera`、`Encoder`、`Decoder`模块 |
-| dst      | 目标数据模块 |`Camera`、`Encoder`、`Decoder`、`Display`模块|
+| src      | 源数据模块   |`Camera`、`Encoder`、`Decoder` 模块 |
+| dst      | 目标数据模块 |`Camera`、`Encoder`、`Decoder`、`Display` 模块|
 
 <font color='Blue'>【使用方法】</font>
 

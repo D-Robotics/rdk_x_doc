@@ -32,10 +32,10 @@ RDK X3 提供了网口、USB、摄像头、LCD、HDMI、40PIN 等功能接口，
 
 | 序号 | 功能 | 序号 | 功能 | 序号 | 功能 |
 | -------- | ---------------------------- | -------- | ----------------------- | ----------------------- | ----------------------- |
-| 1 | USB Type C 供电接口 | 2 | MIPI CSI 摄像头接口 | 3 | 调试串口 |
-| 4 | Micro USB 2.0 接口 | 5 | USB 2.0 Type A 接口两路 | 6 | USB 3.0 Type A 接口 |
+| 1 | USB Type-C 供电接口 | 2 | MIPI CSI 摄像头接口 | 3 | 调试串口 |
+| 4 | Micro USB 2.0 接口 | 5 | USB 2.0 Type-A 接口两路 | 6 | USB 3.0 Type-A 接口 |
 | 7 | 千兆以太网口 | 8 | 40PIN 接口 | 9 | HDMI 接口 |
-| 10 | 电源和状态 LED 指示灯 | 11 | Wi-Fi 天线接口 | 12 | TF 卡接口（底面） |
+| 10 | 电源和状态 LED 指示灯 | 11 | Wi-Fi 天线接口 | 12 | Micro SD 卡接口（底面） |
 
 </DocScope>
 
@@ -84,7 +84,7 @@ RDK X3 Module 载板提供一组 200pin 板板连接器，用于核心模组的�
 
 <DocScope versions=">=3.0.0" products="RDK X3">
 
-开发板提供一路 USB Type C 接口(接口 1)，作为供电接口，需要使用支持**5V/3A**的电源适配器为开发板供电。将电源适配器接入开发板后，**开发板<font color='Red'>红色</font>电源指示灯亮起**，说明开发板供电正常。
+开发板提供一路 USB Type-C 接口(接口 1)，作为供电接口，需要使用支持**5V/3A**的电源适配器为开发板供电。将电源适配器接入开发板后，**开发板<font color='Red'>红色</font>电源指示灯亮起**，说明开发板供电正常。
 
 </DocScope>
 
@@ -125,7 +125,7 @@ RDK X3 Module 载板通过 DC 接口供电，推荐使用认证配件清单中�
 
 <DocScope versions=">=3.0.0" products="RDK X3 Module">
 
-RDK X3 Module 载板提供一路调试（接口 15），硬件上通过`CH340`芯片将核心模组调试串口转换为 USB 接口，用户可使用该接口进行各种调试工作。电脑串口工具的参数需按如下方式配置：
+RDK X3 Module 载板提供一路调试（接口 15），硬件上通过 `CH340` 芯片将核心模组调试串口转换为 USB 接口，用户可使用该接口进行各种调试工作。电脑串口工具的参数需按如下方式配置：
 
 - 波特率（Baud rate）：921600
 - 数据位（Data bits）：8
@@ -133,7 +133,7 @@ RDK X3 Module 载板提供一路调试（接口 15），硬件上通过`CH340`�
 - 停止位（Stop bits）：1
 - 流控（Flow Control）：无
 
-通常情况下，用户第一次使用该接口时需要在电脑上安装 CH340 驱动，用户可搜索`CH340串口驱动`关键字进行下载、安装。
+通常情况下，用户第一次使用该接口时需要在电脑上安装 CH340 驱动，用户可搜索 `CH340串口驱动` 关键字进行下载、安装。
 
 在内核启动阶段，波特率的配置位于 `/boot/boot.cmd` 文件中；
 
@@ -150,13 +150,13 @@ RDK X3 Module 载板提供一路调试（接口 15），硬件上通过`CH340`�
 
 <DocScope versions=">=3.0.0" products="RDK X3">
 
-开发板提供一路千兆以太网接口(接口 7)，支持 1000BASE-T、100BASE-T 标准，默认采用静态 IP 模式，IP 地址`192.168.1.10`, 3.0.0 及以后系统的默认 IP 调整为`192.168.127.10` 。如需确认开发板 IP 地址，可通过串口登录设备，并用`ifconfig`命令进行查看 `eth0`网口的配置.
+开发板提供一路千兆以太网接口(接口 7)，支持 1000BASE-T、100BASE-T 标准，默认采用静态 IP 模式，IP 地址 `192.168.1.10`, 3.0.0 及以后系统的默认 IP 调整为 `192.168.127.10` 。如需确认开发板 IP 地址，可通过串口登录设备，并用 `ifconfig` 命令进行查看 `eth0` 网口的配置.
 
 </DocScope>
 
 <DocScope versions=">=3.0.0" products="RDK X3 Module">
 
-开发板提供一路千兆以太网接口(接口 6)，支持 1000BASE-T、100BASE-T 标准，默认采用静态 IP 模式，IP 地址`192.168.1.10`， 3.0.0 及以后系统的默认 IP 调整为`192.168.127.10` 。如需确认开发板 IP 地址，可通过串口登录设备，并用`ifconfig`命令进行查看 `eth0`网口的配置。
+开发板提供一路千兆以太网接口(接口 6)，支持 1000BASE-T、100BASE-T 标准，默认采用静态 IP 模式，IP 地址 `192.168.1.10`， 3.0.0 及以后系统的默认 IP 调整为 `192.168.127.10` 。如需确认开发板 IP 地址，可通过串口登录设备，并用 `ifconfig` 命令进行查看 `eth0` 网口的配置。
 
 
 </DocScope>
@@ -189,8 +189,8 @@ RDK X3 Module 载板提供一路 HDMI 显示接口（接口 2），最高支持 
 | 接口类型       | 接口序号 | 接口数量 | 接口描述                                                 |
 | -------------- | -------- | -------- | -------------------------------------------------------- |
 | Micro USB 2.0  | 接口 4    | 1 路      | USB Device 模式，用于连接主机实现 ADB、Fastboot、UVC 等功能 |
-| USB 2.0 Type A | 接口 5    | 2 路      | USB Host 模式，用于接入 USB 2.0 外设                        |
-| USB 3.0 Type A | 接口 6    | 1 路      | USB Host 模式，用于接入 USB 3.0 外设                        |
+| USB 2.0 Type-A | 接口 5    | 2 路      | USB Host 模式，用于接入 USB 2.0 外设                        |
+| USB 3.0 Type-A | 接口 6    | 1 路      | USB Host 模式，用于接入 USB 3.0 外设                        |
 
 USB 主从模式切换完全由硬件电路实现，用户只需按照上表的逻辑连接设备即可。
 
@@ -200,21 +200,21 @@ USB 主从模式切换完全由硬件电路实现，用户只需按照上表的�
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=5
 
-开发板 USB Type A 接口(接口 5 和 6)，支持 U 盘功能，可自动检测 U 盘接入并挂载，默认挂载目录为`/media/sda1`。
+开发板 USB Type-A 接口(接口 5 和 6)，支持 U 盘功能，可自动检测 U 盘接入并挂载，默认挂载目录为 `/media/sda1`。
 
 ### 接入 USB 串口转接板
 
-开发板 USB Type A 接口(接口 5 和 6)，支持 USB 串口转接板功能，可自动检测 USB 串口转接板接入并创建设备节点`/dev/ttyUSB*` 或者 `/dev/ttyACM*`（星号代表 0 开始的数字）。用户可参考 [使用串口](../../03_Basic_Application/01_40pin_user_sample/uart.md#314-串口应用) 章节对串口进行使用。
+开发板 USB Type-A 接口(接口 5 和 6)，支持 USB 串口转接板功能，可自动检测 USB 串口转接板接入并创建设备节点 `/dev/ttyUSB*` 或者 `/dev/ttyACM*`（星号代表 0 开始的数字）。用户可参考 [使用串口](../../03_Basic_Application/01_40pin_user_sample/uart.md#314-串口应用) 章节对串口进行使用。
 
 </DocScope>
 
 <DocScope versions=">=3.0.0" products="RDK X3 Module">
 
-RDK X3 核心模组只支持一路 USB3.0 接口，因此载板通过外围电路及 USB HUB 扩展，实现了 4 路 USB3.0 Host 接口和 1 路 Micro USB2.0 Device 接口，满足用户对 USB 接口的多样需求，接口描述如下：
+RDK X3 核心模组只支持一路 USB3.0 接口，因此载板通过外围电路及 USB hub 扩展，实现了 4 路 USB3.0 Host 接口和 1 路 Micro USB2.0 Device 接口，满足用户对 USB 接口的多样需求，接口描述如下：
 
 | 接口类型            | 接口序号 | 接口数量 | 接口描述                  |
 | ------------------- | -------- | -------- | ------------------------- |
-| USB3.0 Type A Host  | 接口 3    | 4 路      | 用于 USB 外设接入           |
+| USB3.0 Type-A Host  | 接口 3    | 4 路      | 用于 USB 外设接入           |
 | Micro USB2.0 Device | 接口 7    | 1 路      | 用于 adb 调试、fastboot 烧录 |
 
 :::caution 注意
@@ -231,7 +231,7 @@ USB 主从模式切换完全由硬件电路实现，用户只需按照上表的�
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=6
 
-开发板 USB Type A 接口，支持 USB 摄像头功能，可自动检测 USB 摄像头接入并创建设备节点`/dev/video8`。
+开发板 USB Type-A 接口，支持 USB 摄像头功能，可自动检测 USB 摄像头接入并创建设备节点 `/dev/video8`。
 
 
 
@@ -262,7 +262,7 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=7
 cat /sys/class/socinfo/som_name
 ```
 
-然后根据 id 号在`/etc/board_config.json`中找到对应的 i2c 和 reset gpio
+然后根据 id 号在 `/etc/board_config.json` 中找到对应的 i2c 和 reset gpio
 ```shell
 cat /etc/board_config.json
 ```
@@ -317,7 +317,7 @@ RDK X3 Module 载板提供 CAM 0/1/2 三组 MIPI CSI 接口，可以满足 3 路
 | 4    | IMX477 | 1200W  | H:62  V:37 D:68  | 0x1a         |
 | 5    | OV5647 | 500W   | H:62  V:37 D:68  | 0x36         |
 
-上述 Camera 模组的购买方式可参考[购买链接](../../07_Advanced_development/01_hardware_development/rdk_x3/accessory.md)。
+上述 Camera 模组的购买方式可参考 [购买链接](../../07_Advanced_development/01_hardware_development/rdk_x3/accessory.md)。
 
 安装完成后，用户可以通过 i2cdetect 命令确认模组 I2C 地址能否正常检测到。
 
@@ -326,7 +326,7 @@ RDK X3 Module 载板提供 CAM 0/1/2 三组 MIPI CSI 接口，可以满足 3 路
 cat /sys/class/socinfo/som_name
 ```
 
-然后根据 id 号在`/etc/board_config.json`中找到对应的 i2c 和 reset gpio
+然后根据 id 号在 `/etc/board_config.json` 中找到对应的 i2c 和 reset gpio
 ```shell
 cat /etc/board_config.json
 ```
@@ -386,7 +386,7 @@ i2cdetect -y -r 3
 
 RDK X3 Module 载板提供一路 MIPI DSI 接口（接口 10），可以用于 LCD 显示屏等接入。接口采用 15pin FPC 连接器，可直接接入树莓派多款 LCD 显示屏。
 
-对于 MIPI DSI 接口的详细使用方法，可参考[MIPI DSI 显示屏使用](../../07_Advanced_development/01_hardware_development/rdk_x3_module/display.md)。
+对于 MIPI DSI 接口的详细使用方法，可参考 [MIPI DSI 显示屏使用](../../07_Advanced_development/01_hardware_development/rdk_x3_module/display.md)。
 
 </DocScope>
 
@@ -395,13 +395,13 @@ RDK X3 Module 载板提供一路 MIPI DSI 接口（接口 10），可以用于 L
 
 <DocScope versions=">=3.0.0" products="RDK X3">
 
-开发板提供 1 路 Micro SD 存储卡接口(接口 12)。推荐使用至少 8GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
+开发板提供 1 路 Micro SD 卡接口(接口 12)。推荐使用至少 8GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
 
 </DocScope>
 
 <DocScope versions=">=3.0.0" products="RDK X3 Module">
 
-RDK X3 Module 载板提供一路 Micro SD 存储卡接口（接口 18）。推荐使用至少 8GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
+RDK X3 Module 载板提供一路 Micro SD 卡接口（接口 18）。推荐使用至少 8GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
 
 </DocScope>
 
@@ -475,7 +475,7 @@ RDK X3 Module 载板提供一组 40pin header 接口（接口 9），接口信�
 ![image-40pin-header](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/01_hardware_development/rdk_x3_module/image/rdk_x3_module/image-40pin-header.png)
 
 :::caution 注意
-默认情况下，RDK X3 Module 核心模组固件、载板电平配置为 3.3V，如需要切换 IO 电平时，请参考[IO 电平选择 header 接口](#io-电平切换接口)。
+默认情况下，RDK X3 Module 核心模组固件、载板电平配置为 3.3V，如需要切换 IO 电平时，请参考 [IO 电平选择 header 接口](#io-电平切换接口)。
 :::
 
 </DocScope>   
@@ -532,8 +532,8 @@ RDK X3 Module 载板提供 IO 电平切换功能，用于控制 40pin header 电
 默认情况下，RDK X3 Module 核心模组固件、载板电平配置为 3.3V，如需要切换 IO 电平时，需要按如下步骤进行：
 
 1. 下载支持 1.8V 电平配置的启动固件，[固件下载地址](https://archive.d-robotics.cc/downloads/miniboot)。
-2. 使用官方烧录工具`hbupdate`，更新核心板启动固件，具体方法请参考[镜像烧录](../install_os/rdk_x3/01_system_burn.md)。
-3. 设备断电，使用跳线帽将`vref`、`1.8V`信号短接后重新上电。
+2. 使用官方烧录工具 `hbupdate`，更新核心板启动固件，具体方法请参考 [镜像烧录](../install_os/rdk_x3/01_system_burn.md)。
+3. 设备断电，使用跳线帽将 `vref`、`1.8V` 信号短接后重新上电。
 :::
 
 </DocScope>

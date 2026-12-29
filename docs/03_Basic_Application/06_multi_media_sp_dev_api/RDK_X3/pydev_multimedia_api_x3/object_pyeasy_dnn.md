@@ -142,7 +142,7 @@ TensorProperties 是封装张量元信息的对象，通过 getter 函数暴露�
 
 
 #### 属性访问示例
-```
+```python
 # 假设 model 是已加载的 Model 对象，inputs 为输入张量属性列表
 input_tensor = model.inputs[0]
 

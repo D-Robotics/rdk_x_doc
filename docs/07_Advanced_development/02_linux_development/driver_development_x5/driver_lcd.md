@@ -24,9 +24,9 @@ X5 的 MIPI-DSI 接口规格如下：
 
 屏幕支持的时钟模式，是 continuous 还是 non-continuous
 
-以`JC050HD134`这款屏幕为例，从厂家提供的配置中得知以下信息：
+以 `JC050HD134` 这款屏幕为例，从厂家提供的配置中得知以下信息：
 
-```
+```bash
 #define Width 720
 #define Height 1280
 
@@ -46,7 +46,7 @@ kernel 里面有一份已经调试好的参考代码：panel-atk-md0550.c，后�
 以下修改都是基于 panel-jc-050hd134.c。
 
 修改的 panel_simple_dsi_driver 的 name 属性字段为 panel-jc-050hd134：
-```
+```text
 static struct mipi_dsi_driver panel_simple_dsi_driver = {
 	.driver =
 		{
@@ -60,7 +60,7 @@ static struct mipi_dsi_driver panel_simple_dsi_driver = {
 ```
 
 修改 drm_display_mode 结构体：
-```
+```text
 static const struct drm_display_mode jc_050hd134_mode = { // 修改结构体名字为 jc_050hd134_mode
 	.clock	     = 65000, //像素时钟 单位为khz，计算公式为：fps * (htotal + vtotal)
 	.hdisplay    = 720, //可视区域宽
@@ -76,7 +76,7 @@ static const struct drm_display_mode jc_050hd134_mode = { // 修改结构体名�
 ```
 
 修改 panel_desc_dsi 结构体：
-```
+```text
 static const struct panel_desc_dsi jc_050hd134 = { //结构体重命名为 jc_050hd134
 	.desc =
 		{
@@ -98,7 +98,7 @@ static const struct panel_desc_dsi jc_050hd134 = { //结构体重命名为 jc_05
 ```
 
 修改 dsi_of_match，为了绑定设备树做准备：
-```
+```dts
 static const struct of_device_id dsi_of_match[] = {
 	{.compatible = "jc-050hd134", .data = &jc_050hd134},
 	{
@@ -110,7 +110,7 @@ MODULE_DEVICE_TABLE(of, dsi_of_match);
 修改 panel_simple_dsi_init 函数，这个函数实际上调用 dsi_dcs_write_seq 这个函数往面板里面写入 mipi 初始化序列。
 
 如果您从屏幕厂商拿到的初始化参数形如下面这种：
-```
+```text
 DSI_CMD(0x04);DSI_PA(0xB9);
 DSI_PA(0xF1);
 DSI_PA(0x12);
@@ -149,7 +149,7 @@ DSI_PA(0x37); //27
 ```
 
 转换为驱动代码：
-```
+```text
 dsi_dcs_write_seq(dsi, 0xb9, 0xF1, 0x12, 0x83);
 dsi_dcs_write_seq(dsi, 0xBA, 0x33, 0x81, 0x05, 0xF9, 0x0E, 0x0E, 0x20, 0x00, 0x00, 0x00,
 			  0x00, 0x00, 0x00, 0x00, 0x44, 0x25, 0x00, 0x91, 0x0A, 0x00, 0x00, 0x02,
@@ -160,7 +160,7 @@ dsi_dcs_write_seq(dsi, 0xBA, 0x33, 0x81, 0x05, 0xF9, 0x0E, 0x0E, 0x20, 0x00, 0x0
 可以看到厂商提供的两组初始化序列里，第一个写入的是这组初始化序列的长度，转换为驱动代码时不用带上，会在写入时自动计算。
 
 如果您从屏幕厂商拿到的初始化序列形如下列这种：
-```
+```text
 panel-init-sequence-zero = [
  39 00 04 B9 FF 83 94
  15 00 02 36 01
@@ -171,7 +171,7 @@ panel-init-sequence-zero = [
 ```
 
 转换为驱动代码：
-```
+```text
 	dsi_dcs_write_seq(dsi, 0xb9, 0xff, 0x83, 0x94);
 	dsi_dcs_write_seq(dsi, 0x36, 0x01);
 	dsi_dcs_write_seq(dsi, 0xba, 0x63, 0x03, 0x68, 0x6b, 0xb2, 0xc0);
@@ -190,7 +190,7 @@ panel-init-sequence-zero = [
 修改 kernel/drivers/gpu/drm/panel/Kconfig 和 kernel/drivers/gpu/drm/panel/Makefile
 
 Kconfig:
-```
+```text
 config DRM_PANEL_JC_050HD134
 	tristate "JC 050HD134 panel"
 	depends on OF
@@ -204,7 +204,7 @@ config DRM_PANEL_JC_050HD134
 ```
 
 Makefile:
-```
+```text
 obj-$(CONFIG_DRM_PANEL_JC_050HD134) += panel-jc-050hd134.o
 ```
 
@@ -213,7 +213,7 @@ obj-$(CONFIG_DRM_PANEL_JC_050HD134) += panel-jc-050hd134.o
 在板级设备树，此处以 kernel/arch/arm64/boot/dts/hobot/x5-evb.dts 为例
 
 在 mipi_dsi0 节点添加下列属性：
-```
+```dts
 &mipi_dsi0 {
 
 	status = "okay";
@@ -238,7 +238,7 @@ obj-$(CONFIG_DRM_PANEL_JC_050HD134) += panel-jc-050hd134.o
 ```
 
 添加 dsi_backlight 节点：
-```
+```dts
 &dsi_backlight {
 	status = "okay";
 	pwms = <&lpwm1 1 1000000>; //与硬件PCB有关，检查您的背光方波信号来源于哪里 这里表示背光信号来源于LPWM1_1
@@ -249,23 +249,23 @@ obj-$(CONFIG_DRM_PANEL_JC_050HD134) += panel-jc-050hd134.o
 ## 3.编译
 请先参考 7.2.1 章搭建好编译环境，并能成功编译出镜像之后再做下面操作！
 
-执行`./mk_kernel.sh menuconfig`进入内核的配置菜单，按照以下路径进入 Panels 编译选项：
-```
+执行 `./mk_kernel.sh menuconfig` 进入内核的配置菜单，按照以下路径进入 Panels 编译选项：
+```text
 Device Drivers  --->
     Graphics support  --->
         Display Panels  --->
 ```
 找到 JC 050HD134 panel，按下空格，将其作为模块编译。然后保存配置并退出。
 
-执行`./mk_kernel.sh`编译内核，在`deploy/kernel/modules/lib/modules/6.1.83/kernel/drivers/gpu/drm/panel`目录下可以找到对应的驱动文件`panel-jc-050hd134.ko`
+执行 `./mk_kernel.sh` 编译内核，在 `deploy/kernel/modules/lib/modules/6.1.83/kernel/drivers/gpu/drm/panel` 目录下可以找到对应的驱动文件 `panel-jc-050hd134.ko`
 
-执行`./mk_deb.sh hobot-dtb`,`./mk_deb.sh hobot-boot`,`./mk_deb.shhobot-kernel-headers`在`deploy/deb_pkgs/`目录下得到`hobot-dtb*.dtb`，`hobot-boot*.dtb`，`hobot-kernel-headers*.dtb`
+执行 `./mk_deb.sh hobot-dtb`,`./mk_deb.sh hobot-boot`,`./mk_deb.shhobot-kernel-headers` 在 `deploy/deb_pkgs/` 目录下得到 `hobot-dtb*.dtb`，`hobot-boot*.dtb`，`hobot-kernel-headers*.dtb`
 
-这三个 deb 包可以直接传给设备安装，更新设备上的设备树，内核及驱动文件，内核头文件，也可以执行`./pack_image.sh`编进文件系统中
+这三个 deb 包可以直接传给设备安装，更新设备上的设备树，内核及驱动文件，内核头文件，也可以执行 `./pack_image.sh` 编进文件系统中
 
 ## 4.测试
 
-RDK X5 上电后会加载显示相关驱动，显示 ubuntu 桌面，需要打开`/etc/init.d/S70loadko`，把`modprobe panel-jc-050hd134`加到`modprobe vio_n2d`前
+RDK X5 上电后会加载显示相关驱动，显示 ubuntu 桌面，需要打开 `/etc/init.d/S70loadko`，把 `modprobe panel-jc-050hd134` 加到 `modprobe vio_n2d` 前
 
 由于 RDK X5 系统默认采用 HDMI 输出，需要通过命令切换到 MIPI DSI 显示方式。
 ```bash
@@ -280,8 +280,8 @@ mv /etc/X11/xorg.conf.d/xorg_hdmi_ignore.conf.disable /etc/X11/xorg.conf.d/xorg_
 
 1，该款屏幕是否有背光或者控制芯片，相关的驱动有没有加载成功；
 
-2，确认 DRM，MIPI 驱动是否加载成功，使用`dmesg | grep drm`；
-```
+2，确认 DRM，MIPI 驱动是否加载成功，使用 `dmesg | grep drm`；
+```bash
 root@ubuntu:~# dmesg | grep drm
 [    6.717478] systemd[1]: Starting Load Kernel Module drm...
 [   13.676055] vs-drm 3e000000.disp_apb:display-subsystem: bound 3e080000.vs-sif (ops sif_component_ops [vs_drm])
@@ -295,12 +295,12 @@ root@ubuntu:~# dmesg | grep drm
 [   13.678810] [drm] Initialized vs-drm 1.0.0 20191101 for 3e000000.disp_apb:display-subsystem on minor 0
 ```
 
-`vs-drm 3e000000.disp_apb:display-subsystem: bound 3e060000.mipi_dsi0 (ops dsi_component_ops [vs_drm])`表示 mipi_dsi 加载成功。
+`vs-drm 3e000000.disp_apb:display-subsystem: bound 3e060000.mipi_dsi0 (ops dsi_component_ops [vs_drm])` 表示 mipi_dsi 加载成功。
 
-`[drm] Initialized vs-drm 1.0.0 20191101 for 3e000000.disp_apb:display-subsystem on minor 0`表示显示驱动加载成功。
+`[drm] Initialized vs-drm 1.0.0 20191101 for 3e000000.disp_apb:display-subsystem on minor 0` 表示显示驱动加载成功。
 
-3，执行`modetest -M vs-drm -c`查看 connectors 的状态：
-```
+3，执行 `modetest -M vs-drm -c` 查看 connectors 的状态：
+```bash
 root@ubuntu:~# modetest -M vs-drm -c
 Connectors:
 id      encoder status          name            size (mm)       modes   encoders
@@ -333,11 +333,11 @@ id      encoder status          name            size (mm)       modes   encoders
                 value:
 ```
 
-4，使用`modetest`输出测试图镜像测试命令进行测试
+4，使用 `modetest` 输出测试图镜像测试命令进行测试
 
-使用`sudo systemctl stop lightdm`关闭 lightdm 桌面
+使用 `sudo systemctl stop lightdm` 关闭 lightdm 桌面
 
-使用`modetest -M vs-drm -a -s 73@31:800x480 -P 33@31:800x480@NV12`命令进行测试
+使用 `modetest -M vs-drm -a -s 73@31:800x480 -P 33@31:800x480@NV12` 命令进行测试
 
 如果一切顺利，连接的屏幕将会亮起并显示下图的 pattern：
 
@@ -347,10 +347,10 @@ id      encoder status          name            size (mm)       modes   encoders
 目前，RDK X5 已经支持 7 款微雪 LCD 屏幕，使用方法可以参考 [显示屏使用](../../../01_Quick_start/display_use/display_rdkx5.md#mipi-dsi) 章节
 
 驱动已经集成到内核中
-```
+```text
 kernel/drivers/gpu/drm/panel/panel-wh-cm480.c
 kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.c
 ```
-设备树的修改通过 dtoverlay 来实现，详情前参考`source/hobot-display`
+设备树的修改通过 dtoverlay 来实现，详情前参考 `source/hobot-display`
 
 您也可以参考这种方式支持更多 LCD 屏幕

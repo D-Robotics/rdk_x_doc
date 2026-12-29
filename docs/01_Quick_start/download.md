@@ -13,10 +13,10 @@ import DocScope from '@site/src/components/DocScope';
 本文汇总了 D-Robotics RDK 套件的相关下载资源，旨在为用户提供便捷、全面的资源获取渠道。涵盖了 RDK X3（旭日 X3 派）、RDK X3 Module（旭日 X3 模组）、RDK X5、RDK X5 Module 等系列产品的各类相关资源下载目录。
 
 :::tip 快速导航
-- 📦 [系统与手册资源](#系统与手册资源汇总)
-- 🔧 [硬件设计资料](#规格书原理图与设计资料汇总)
-- 🛠️ [开发工具资源](#开发资源与工具)
-- 📋 [认证资料](#认证资料)
+- [系统与手册资源](#系统与手册资源汇总)
+- [硬件设计资料](#规格书原理图与设计资料汇总)
+- [开发工具资源](#开发资源与工具)
+- [认证资料](#认证资料)
 :::
 
 ---
@@ -29,7 +29,7 @@ import DocScope from '@site/src/components/DocScope';
 - **系统镜像 &gt;= 3.6.0**: 基于 Ubuntu 24.04
 :::
 
-### 🖥️ Ubuntu 系统资源
+### Ubuntu 系统资源
 
 :::tip Ubuntu 系统说明
 **适用用户：** 熟悉树莓派开发板使用，基于 RDK X3/X5 开发板，快速上手体验，聚焦应用层开发的用户。
@@ -70,8 +70,8 @@ import DocScope from '@site/src/components/DocScope';
       <td>操作系统镜像文件，包含完整的软件环境</td>
     </tr>
     <tr>
-      <td>🚀 **MiniBoot**</td>
-      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/">RDK X3 MiniBoot</a></td>
+      <td>🚀 **miniboot**</td>
+      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/">RDK X3 miniboot</a></td>
       <td>轻量级启动程序，用于引导操作系统，一般不需要手动安装</td>
     </tr>
     <tr>
@@ -107,8 +107,8 @@ import DocScope from '@site/src/components/DocScope';
       <td>操作系统镜像文件，包含完整的软件环境</td>
     </tr>
     <tr>
-      <td>🚀 **MiniBoot**</td>
-      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/">RDK X5 MiniBoot</a></td>
+      <td>🚀 **miniboot**</td>
+      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/">RDK X5 miniboot</a></td>
       <td>轻量级启动程序，用于引导操作系统，一般不需要手动安装</td>
     </tr>
     <tr>
@@ -126,7 +126,7 @@ import DocScope from '@site/src/components/DocScope';
 </div>
 
 
-### ⚙️ Buildroot 系统资源
+### Buildroot 系统资源
 
 :::warning Buildroot 系统说明
 **适用用户：** 有一定嵌入式 Linux 开发经验，基于 RDK X5 Module eMMC 版本，进行内核定制、驱动适配、系统构建等方面的开发，对系统底层开放度和灵活性有要求的用户。
@@ -138,7 +138,7 @@ import DocScope from '@site/src/components/DocScope';
 :::
 
 :::tip SDK 总仓
-📁 [SDK 总仓](https://archive.d-robotics.cc/downloads/sdk/) - 包含所有 SDK 相关资料
+[SDK 总仓](https://archive.d-robotics.cc/downloads/sdk/) - 包含所有 SDK 相关资料
 :::
 
 <div class="table-wrapper">
@@ -173,7 +173,7 @@ import DocScope from '@site/src/components/DocScope';
     </tr>
     <tr>
       <td>🛠️ **烧录工具**</td>
-      <td><a href="https://archive.d-robotics.cc/downloads/sdk/LNX6.1.83_PL5.1_V1.1.2/software_tools/download_tools/">xburn 下载工具</a></td>
+      <td><a href="https://archive.d-robotics.cc/downloads/sdk/LNX6.1.83_PL5.1_V1.1.2/software_tools/download_tools/">XBurn 下载工具</a></td>
       <td>支持 Linux、macOS、Windows 的专业烧录工具，用于固件刷写</td>
     </tr>
   </tbody>
@@ -187,10 +187,10 @@ import DocScope from '@site/src/components/DocScope';
 ## 规格书、原理图与设计资料汇总
 
 :::tip 硬件设计总仓
-📁 [Hardware](https://archive.d-robotics.cc/downloads/hardware) - 包含所有硬件设计相关资料
+[Hardware](https://archive.d-robotics.cc/downloads/hardware) - 包含所有硬件设计相关资料
 :::
 
-### 🔌 核心产品硬件资料
+### 核心产品硬件资料 {#-核心产品硬件资料}
 
 <DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 <div class="table-wrapper">
@@ -399,7 +399,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 
 ---
 
-### 📋 RDK X5 Module 详细硬件资料
+### RDK X5 Module 详细硬件资料 {#-rdk-x5-module-详细硬件资料}
 
 :::info RDK X5 Module 专属资源
 为模组客户提供完整的硬件设计支持资料，助力快速产品化开发。
@@ -408,7 +408,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 <div class="hardware-docs-grid">
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📊</span>
+
       <h4>模组规格书</h4>
     </div>
     <div class="doc-content">
@@ -416,14 +416,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>提供模组的详细技术参数，包括电气特性、接口规范、尺寸定义、工作环境等关键信息。</p>
       <p><strong>适用场景：</strong>便于客户全面了解模组性能指标，进行选型评估或系统方案规划。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/drobotics_rdk_x5_module_zh_v1_2.pdf" className="download-link">📥 RDK X5 Module Datasheet</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/drobotics_rdk_x5_module_zh_v1_2.pdf" className="download-link"> RDK X5 Module Datasheet</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🔧</span>
+
       <h4>硬件设计指南</h4>
     </div>
     <div class="doc-content">
@@ -431,14 +431,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>详细指导客户如何基于模组设计定制化的底板，包括供电、电源管理、接口连接、电气保护等关键设计要点。</p>
       <p><strong>适用场景：</strong>适用于底板硬件开发初期，确保设计与模组高度兼容、稳定可靠。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Guide V1P1.pdf" className="download-link">📥 硬件设计指南</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Guide V1P1.pdf" className="download-link"> 硬件设计指南</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📌</span>
+
       <h4>接口定义与应用笔记</h4>
     </div>
     <div class="doc-content">
@@ -446,14 +446,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>对模组的各个接口引脚进行详细定义，配合典型应用场景说明，帮助开发者快速理解信号含义与使用方式。</p>
       <p><strong>适用场景：</strong>接口设计阶段，确保引脚连接正确，便于功能调试与扩展开发。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Pinout Description and Application Note V1P1.xlsx" className="download-link">📥 接口定义文档</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Pinout Description and Application Note V1P1.xlsx" className="download-link"> 接口定义文档</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🎛️</span>
+
       <h4>官方底板参考设计</h4>
     </div>
     <div class="doc-content">
@@ -461,14 +461,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>提供官方底板的完整原理图，可作为客户底板设计的重要参考，涵盖各类接口、供电、功能模块布局等。</p>
       <p><strong>适用场景：</strong>参考设计使用，有助于缩短底板开发周期、减少设计错误。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Carrier Board V1P1.pdf" className="download-link">📥 官方底板原理图</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Carrier Board V1P1.pdf" className="download-link"> 官方底板原理图</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📐</span>
+
       <h4>模组结构图纸</h4>
     </div>
     <div class="doc-content">
@@ -476,15 +476,15 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>提供模组顶部和底部的二维结构图（DXF 格式），包含孔位、外形尺寸、接口布局等关键结构信息。</p>
       <p><strong>适用场景：</strong>支持客户进行整机结构设计、模组贴装、外壳预留等工作。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p1_dxf.zip" className="download-link">📥 结构图_V1P1</a>
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p2_dxf.zip" className="download-link">📥 结构图_V1P2</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p1_dxf.zip" className="download-link"> 结构图_V1P1</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p2_dxf.zip" className="download-link"> 结构图_V1P2</a>
       </div>
     </div>
   </div>
   
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🔋</span>
+
       <h4>模组功耗介绍</h4>
     </div>
     <div class="doc-content">
@@ -492,14 +492,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>RDK X5 模组典型场景功耗。</p>
       <p><strong>适用场景：</strong>用于说明模组的典型功耗，帮助客户在整机设计阶段完成功耗评估。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Typical Scenario Power Consumption V1P0.xlsx" className="download-link">📥 模组功耗介绍</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Typical Scenario Power Consumption V1P0.xlsx" className="download-link"> 模组功耗介绍</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🌡️</span>
+
       <h4>热设计指导</h4>
     </div>
     <div class="doc-content">
@@ -507,14 +507,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>本文档为 RDK X5 Module 的热设计指导，为用户提供热仿真支持和散热设计建议。</p>
       <p><strong>适用场景：</strong>RDK X5 Module 热设计指南用于帮助用户开发可靠的系统级热解决方案。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Thermal Design Guide V1P0.pdf" className="download-link">📥 热设计指导</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Thermal Design Guide V1P0.pdf" className="download-link"> 热设计指导</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📝</span>
+
       <h4>硬件设计 Checklist</h4>
     </div>
     <div class="doc-content">
@@ -522,7 +522,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
       <p><strong>内容简介：</strong>本文档用于指导客户核对硬件设计，确保设计合规无遗漏，提升设计成功率。</p>
       <p><strong>适用场景：</strong>用于进行硬件设计前的关键指导，确保功能可靠性及生产可实施性。</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Checklist V1P0.xlsx" className="download-link">📥 硬件设计 Checklist</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Checklist V1P0.xlsx" className="download-link"> 硬件设计 Checklist</a>
       </div>
     </div>
   </div>
@@ -748,7 +748,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 ## 认证资料
 
 :::tip 认证资料总仓
-📁 [Certification](https://archive.d-robotics.cc/downloads/certification/) - 包含所有产品的认证文件
+[Certification](https://archive.d-robotics.cc/downloads/certification/) - 包含所有产品的认证文件
 :::
 
 <DocScope versions="&gt;= 3.0.0" products="RDK-X3">
@@ -868,7 +868,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 <DocScope versions="&gt;= 3.0.0" products="RDK-X3">
 ## 附录：历史版本资料
 
-### 📦 RDK X3 1.0 版本资料
+### RDK X3 1.0 版本资料 {#-rdk-x3-10-版本资料}
 
 :::note 历史版本说明
 以下为 RDK X3 1.0 版本的相关资料，仅供参考使用。
@@ -901,7 +901,7 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 
 ## 注意事项
 
-### ⚠️ 1. 版本兼容性
+### 1. 版本兼容性
 
 :::warning 重要提醒
 烧录前请确认硬件型号与镜像匹配，避免兼容性问题。
@@ -910,14 +910,14 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 - **RDK X3 派 1.0 版本**：需下载 1.x.x 目录镜像
 - **RDK X3 Module**：需搭配树莓派 CM4 载板使用
 
-### 🔥 2. 烧录说明
+### 2. 烧录说明 {#-2-烧录说明}
 
 :::info 烧录建议
 - **RDK Module 系列**：首次使用建议通过 [烧录工具](https://archive.d-robotics.cc/downloads/hbupdate/) 升级系统
 - **系统版本查询**：使用命令 `cat /etc/version` 或 `rdkos_info`
 :::
 
-### 🔓 3. 开源资源
+### 3. 开源资源 {#-3-开源资源}
 
 :::tip 开源支持
 系统源码托管于 [D-Robotics GitHub](https://github.com/d-robotics)，欢迎贡献代码！
@@ -927,13 +927,13 @@ RDK X3/X5 相关配件、扩展产品的完整规格书资料，提供详细的�
 
 </DocScope>
 
-## 📞 技术支持
+## 技术支持 {#-技术支持}
 
 如果您在使用过程中遇到问题，可以通过以下方式获取帮助：
 
-- 🌐 [开发者社区](https://developer.d-robotics.cc/)
-- 📧 [技术支持邮箱](mailto:developer@d-robotics.cc)
-- 📱 [官方技术交流群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=dd2ra5d5-a239-4b4d-bc26-46e3374d1428)
+- [开发者社区](https://developer.d-robotics.cc/)
+- [技术支持邮箱](mailto:developer@d-robotics.cc)
+- [官方技术交流群](https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=dd2ra5d5-a239-4b4d-bc26-46e3374d1428)
 
 
 

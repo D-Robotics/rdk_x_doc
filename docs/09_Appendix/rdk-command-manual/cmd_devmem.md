@@ -8,7 +8,7 @@ devmem 是 busybox 中的一个命令。可以读写硬件寄存器的值，通�
 
 ## 语法说明
 
-```
+```text
 devmem ADDRESS [WIDTH [VALUE]]
   
   Read/write from physical address

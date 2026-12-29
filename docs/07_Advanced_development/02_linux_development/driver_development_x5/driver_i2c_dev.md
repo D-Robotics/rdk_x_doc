@@ -39,7 +39,7 @@ CONFIG_I2C_DESIGNWARE_PLATFORM=y 	# DW I2C驱动配置宏
 
 ### 内核 DTS 节点配置
 
-X5 芯片总共支持 8 路 I2C 总线。 | X5 I2C 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的`arch/arm64/boot/dts/hobot/x5.dtsi`文件内。
+X5 芯片总共支持 8 路 I2C 总线。 | X5 I2C 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的 `arch/arm64/boot/dts/hobot/x5.dtsi` 文件内。
 
 <font color="red">备注：</font>x5.dtsi 中的节点主要声明 SoC 共有特性，和具体电路板无关，一般情况下不用修改。
 

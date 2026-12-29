@@ -17,21 +17,21 @@ Included model examples:
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_running-en.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_running-en.png)
 
 ## Hardware setup
 
 ### Connections
 This sample only needs the RDK board; no extra peripherals. Power the board and boot the system.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_hw_connect-en.jpg)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_hw_connect-en.jpg)
 ## Quick start
 
 ### Code location on device
 
 Under `/app/pydev_demo/01_basic_sample/` you will find multiple model test scripts:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_basic_sample# tree
 .
 ├── imagenet1000_clsidx_to_labels.txt
@@ -51,7 +51,7 @@ Python samples do not require compilation; run them directly.
 ### Sample log
 
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_basic_sample# ./test_resnet18.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -90,12 +90,12 @@ Different Python scripts showcase different models, but the architecture is larg
 5. **Output** — print class ID, confidence, and label
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_software_arch.png)
 </center>
 
 ### API flow
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_api_flow.png)
 </center>
 
 ### FAQ

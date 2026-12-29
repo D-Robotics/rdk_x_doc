@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=19
 
-开发板上安装了`mipi_camera.py`程序用于测试 MIPI 摄像头的数据通路，该示例会实时采集 MIPI 摄像头的图像数据，然后运行目标检测算法，最后把图像数据和检测结果融合后通过 HDMI 接口输出。
+开发板上安装了 `mipi_camera.py` 程序用于测试 MIPI 摄像头的数据通路，该示例会实时采集 MIPI 摄像头的图像数据，然后运行目标检测算法，最后把图像数据和检测结果融合后通过 HDMI 接口输出。
 
 ## 环境准备
 

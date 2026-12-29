@@ -25,7 +25,7 @@ audio_echo_test 是一个位于 `/app/cdev_demo` 目录中的 **C 语言** 开�
 - **ch1–ch4**：麦克风通道（Phase 1 录制内容在回放时可能被扬声器拾取）
 - **ch7–ch8**：板载回采参考通道（PCB 正常回采时，应能看到与播放对应的波形）
 
-![audacity 回采波形示意](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-x5-audio-echo-test-audacity.png)
+![audacity 回采波形示意](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_audio/image/image-x5-audio-echo-test-audacity.png)
 
 终端输出 `PASS` 表示回采通路验证通过；`FAIL` 表示未检测到有效回采信号。
 
@@ -57,7 +57,7 @@ card 0（`duplex-audio-i2s1`）对应 HAT REV2，本示例使用的设备为 `pl
 
 ### 代码以及板端位置
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 .
 ├── Makefile
@@ -68,14 +68,14 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 
 在目录下执行 `make` 编译，依赖 `libasound` 和 `pthread`：
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# make
 gcc -Wall -O2 -o audio_echo_test audio_echo_test.c -lasound -lpthread
 ```
 
 本示例 **无命令行参数**，直接运行：
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# ./audio_echo_test
 ```
 
@@ -86,7 +86,7 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# ./audio_echo_test
 
 ### 执行效果
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# ./audio_echo_test
 OK: ALSA card 0 'duplex-audio-i2s1' matches Audio Driver HAT REV2 driver config.
      Driver/overlay check only confirm the mounted board is
@@ -114,7 +114,7 @@ root@ubuntu:/app/cdev_demo/audio_echo_test#
 
 编译并运行成功后，目录结构示例：
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 .
 ├── Makefile
@@ -160,7 +160,7 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 ### 软件架构说明
 
 
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
 
 
 本示例基于 **ALSA PCM** 接口，不依赖 `spcdev` 多媒体框架。整体分为：
@@ -175,10 +175,10 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 ### API 流程说明
 
 
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
 
 
-```
+```text
 启动
   └─ check_hat_sound_card()          // 检测 HAT 声卡
   └─ Phase 1

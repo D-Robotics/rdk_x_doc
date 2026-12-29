@@ -43,7 +43,7 @@ X5 的所有 SPI 控制器均可以运行在中断/DMA 模式。中断模式运�
 
 ### DTS 配置说明
 
-X5 SPI 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的`arch/arm64/boot/dts/hobot/x5.dtsi`文件内。
+X5 SPI 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的 `arch/arm64/boot/dts/hobot/x5.dtsi` 文件内。
 
 <font color="red">注意：</font>x5.dtsi 中的节点主要声明 SoC 共有特性，和具体电路板无关，一般情况下不用修改。
 

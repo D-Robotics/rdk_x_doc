@@ -23,7 +23,7 @@ sidebar_position: 5
 
 **【功能描述】**  
 
-打开`model_file_name`算法模型，初始化一个算法推理任务。
+打开 `model_file_name` 算法模型，初始化一个算法推理任务。
 
 **【参数】**
 
@@ -60,12 +60,12 @@ sidebar_position: 5
 
 **【功能描述】**  
 
-初始化并分配内存给传入的`tensor`。
+初始化并分配内存给传入的 `tensor`。
 
 **【参数】**
 
 - `bpu_handle`： 算法推理任务对象
-- `output_tensors`：`tensor`地址
+- `output_tensors`：`tensor` 地址
 
 **【返回类型】** 
 
@@ -79,12 +79,12 @@ sidebar_position: 5
 
 **【功能描述】**  
 
-将传入的`tensor`释放并回收内存。
+将传入的 `tensor` 释放并回收内存。
 
 **【参数】**
 
-- `tensor`： 带出来`tensor`指针
-- `output_tensors`：`tensor`地址
+- `tensor`： 带出来 `tensor` 指针
+- `output_tensors`：`tensor` 地址
 
 **【返回类型】** 
 

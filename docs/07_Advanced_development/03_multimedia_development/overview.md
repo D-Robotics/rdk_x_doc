@@ -38,7 +38,7 @@ D-Robotics 多媒体处理的主要内部处理流程如下图所示，主要分
 | GDC    | Geometrical Distortion Correction   | 几何畸变矫正                                                 |
 | PYM    | Pyramid                             | 图像金字塔                                                   |
 | OSD    | On Screen Display                   | 视频图像叠层显示                                             |
-| BPU    | Brain Process Unit                  | D-Robotics 机器人自主研发的可编程 AI 加速引擎                       |
+| BPU    | Brain Process Unit                  | D-Robotics 自主研发的可编程 AI 加速引擎                       |
 | HAL    | Hardware Abstraction Layer          | 硬件抽象层                                                   |
 | FW     | Firmware                            | 固件                                                         |
 | Sensor | Sensor                              | 如不做特别说明，特指 CMOS 图像传感器                           |

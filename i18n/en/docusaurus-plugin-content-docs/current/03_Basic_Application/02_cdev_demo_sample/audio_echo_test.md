@@ -55,7 +55,7 @@ Card 0 (`duplex-audio-i2s1`) corresponds to the HAT REV2. The devices used in th
 
 ### Code and Board-Side Location
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 .
 ├── Makefile
@@ -66,14 +66,14 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 
 Run `make` in the directory to build. The example depends on `libasound` and `pthread`:
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# make
 gcc -Wall -O2 -o audio_echo_test audio_echo_test.c -lasound -lpthread
 ```
 
 This example takes **no command-line arguments**. Run it directly:
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# ./audio_echo_test
 ```
 
@@ -84,7 +84,7 @@ root@ubuntu:/app/cdev_demo/audio_echo_test# ./audio_echo_test
 
 ### Execution Result
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# ./audio_echo_test
 OK: ALSA card 0 'duplex-audio-i2s1' matches Audio Driver HAT REV2 driver config.
      Driver/overlay check only confirm the mounted board is
@@ -112,7 +112,7 @@ root@ubuntu:/app/cdev_demo/audio_echo_test#
 
 After building and running successfully, the directory structure is as follows:
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/audio_echo_test# tree
 .
 ├── Makefile
@@ -158,7 +158,7 @@ After Phase 2 ends, the program determines the result automatically:
 ### Software Architecture
 
 
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
 
 
 This example is based on the **ALSA PCM** interface and does not depend on the `spcdev` multimedia framework. It consists of:
@@ -173,10 +173,10 @@ Because the ES8156 playback codec supports only 2 channels, you cannot use `tiny
 ### API Flow
 
 
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_audio_echo_test_software_arch.png)
 
 
-```
+```text
 Start
   └─ check_hat_sound_card()          // Detect the HAT sound card
   └─ Phase 1

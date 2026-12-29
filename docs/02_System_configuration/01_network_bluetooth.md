@@ -13,10 +13,10 @@ import DocScope from '@site/src/components/DocScope';
 
 ## 有线网络：RDK X5（>= 3.3.0）RDK X3（>= 3.0.2）
 
-开发板有线网络默认采用静态 IP 配置，初始 IP 地址为`192.168.127.10`。用户可通过如下方法实现静态、DHCP 模式的切换。
+开发板有线网络默认采用静态 IP 配置，初始 IP 地址为 `192.168.127.10`。用户可通过如下方法实现静态、DHCP 模式的切换。
 
 ### [shell]修改静态 IP 配置
-开发板静态网络配置保存在`/etc/NetworkManager/system-connections/netplan-eth0.nmconnection`文件中，通过修改`address1`字段，可完成对静态 IP 配置的修改，`route-metri`是网络优先级配置，设置为`700`是为了让有线网络的优先级更低，当有线和无线网络同时使能时优先会使用无线网络。
+开发板静态网络配置保存在 `/etc/NetworkManager/system-connections/netplan-eth0.nmconnection` 文件中，通过修改 `address1` 字段，可完成对静态 IP 配置的修改，`route-metri` 是网络优先级配置，设置为 `700` 是为了让有线网络的优先级更低，当有线和无线网络同时使能时优先会使用无线网络。
 
 ```shell
 sudo vim /etc/NetworkManager/system-connections/netplan-eth0.nmconnection
@@ -46,11 +46,11 @@ method=ignore
 [proxy]
 ```
 
-修改完成后，命令行输入`sudo restart_network`命令让配置生效。
+修改完成后，命令行输入 `sudo restart_network` 命令让配置生效。
 
 ### [shell]修改 DHCP 配置
 
-修改`[ipv4]`字段，只保留`method=auto`和`route-metric=700`
+修改 `[ipv4]` 字段，只保留 `method=auto` 和 `route-metric=700`
 
 ```shell
 [ipv4]
@@ -62,7 +62,7 @@ route-metric=700
 
 ### [shell]修改 MAC 地址配置
 
-修改`[ethernet]`字段，添加`cloned-mac-address=12:34:56:78:9A:BA`
+修改 `[ethernet]` 字段，添加 `cloned-mac-address=12:34:56:78:9A:BA`
 
 ```shell
 [ethernet]
@@ -90,7 +90,7 @@ wake-on-lan=0
 
 ### [桌面]配置生效
 
-点选`netplan-eth0`，配置生效。
+点选 `netplan-eth0`，配置生效。
 
 ![image-enable](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/network/image-enable.png)
 
@@ -102,10 +102,10 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=11
 
 </DocScope>
 
-开发板有线网络默认采用静态 IP 配置，初始 IP 地址为`192.168.127.10`。用户可通过如下方法实现静态、DHCP 模式的切换。
+开发板有线网络默认采用静态 IP 配置，初始 IP 地址为 `192.168.127.10`。用户可通过如下方法实现静态、DHCP 模式的切换。
 
 ### 修改静态 IP 配置 
-开发板静态网络配置保存在`/etc/network/interfaces`文件中，通过修改`address`、`netmask`、`gateway`等字段，可完成对静态 IP 配置的修改，`metric`是网络优先级配置，设置为`700`是为了让有线网络的优先级更低，当有线和无线网络同时使能时优先会使用无线网络，例如：
+开发板静态网络配置保存在 `/etc/network/interfaces` 文件中，通过修改 `address`、`netmask`、`gateway` 等字段，可完成对静态 IP 配置的修改，`metric` 是网络优先级配置，设置为 `700` 是为了让有线网络的优先级更低，当有线和无线网络同时使能时优先会使用无线网络，例如：
 
 ```shell
 sudo vim /etc/network/interfaces
@@ -124,12 +124,12 @@ iface eth0 inet static
     metric 700
 ```
 
-修改完成后，命令行输入`sudo restart_network`命令让配置生效。
+修改完成后，命令行输入 `sudo restart_network` 命令让配置生效。
 
 ### 修改 DHCP 配置
 DHCP(Dynamic Host Configuration Protocol，动态主机配置协议)通常被应用在局域网络环境中，主要作用是集中的管理、分配 IP 地址，使网络环境中的主机动态的获得 IP 地址、Gateway 地址、DNS 服务器地址等信息，并能够提升地址的使用率。
 
-开发板的 DHCP 网络配置保存在`/etc/network/interfaces`文件，通过修改 eth0 相关配置，可完成对 DHCP 模式的修改，例如：
+开发板的 DHCP 网络配置保存在 `/etc/network/interfaces` 文件，通过修改 eth0 相关配置，可完成对 DHCP 模式的修改，例如：
 
 ```shell
 sudo vim /etc/network/interfaces
@@ -144,10 +144,10 @@ iface eth0 inet dhcp
     metric 700
 ```
 
-修改完成后，命令行输入`sudo restart_network`命令让配置生效。
+修改完成后，命令行输入 `sudo restart_network` 命令让配置生效。
 
 ### 修改 MAC 地址配置
-如需修改开发板默认 MAC 地址，可通过在`/etc/network/interfaces`文件中增加`pre-up`配置信息，指定用户需要的 MAC 地址，例如：
+如需修改开发板默认 MAC 地址，可通过在 `/etc/network/interfaces` 文件中增加 `pre-up` 配置信息，指定用户需要的 MAC 地址，例如：
 
 ```shell
 sudo vim /etc/network/interfaces
@@ -167,7 +167,7 @@ iface eth0 inet static
     pre-up ifconfig eth0 hw ether 00:11:22:9f:51:27
 ```
 
-修改完成后，`reboot`重启让配置生效。
+修改完成后，`reboot` 重启让配置生效。
 
 ## 无线网络
 
@@ -177,7 +177,7 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=12
 
 </DocScope>
 
-开发板集成了 2.4GHz 无线 WiFi 模块，支持 Soft AP 和 Station 两种模式，默认运行在 Station 模式下。下面介绍两种模式的使用方法。
+开发板集成了 2.4GHz 无线 Wi-Fi 模块，支持 Soft AP 和 Station 两种模式，默认运行在 Station 模式下。下面介绍两种模式的使用方法。
 
 ### Station 模式
 Station 模式下，开发板作为客户端，接入路由器无线热点进行联网。
@@ -189,19 +189,19 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
 
 - 对于使用 Ubuntu Server 版本系统的用户，可通过命令行完成无线网络配置，步骤如下：
 
-1. 使用`sudo nmcli device wifi rescan`命令扫描热点。如返回如下信息，说明扫描过于频繁，需要稍后再试
+1. 使用 `sudo nmcli device wifi rescan` 命令扫描热点。如返回如下信息，说明扫描过于频繁，需要稍后再试
     ```shell
     root@ubuntu:~# sudo nmcli device wifi rescan
     Error: Scanning not allowed immediately following previous scan.
     ```
-2. 使用`sudo nmcli device wifi list`命令列出扫描到的热点
-3. 使用 `sudo wifi_connect "SSID" "PASSWD"`命令连接热点，返回如下信息，说明网络连接成功
+2. 使用 `sudo nmcli device wifi list` 命令列出扫描到的热点
+3. 使用 `sudo wifi_connect "SSID" "PASSWD"` 命令连接热点，返回如下信息，说明网络连接成功
     ```shell
     root@ubuntu:~# sudo wifi_connect "WiFi-Test" "12345678" 
     Device 'wlan0' successfully activated with 'd7468833-4195-45aa-aa33-3d43da86e1a7'.
     ```
     :::tip
-    如果连接热点后，返回如下信息，说明热点没有找到，可以执行`sudo nmcli device wifi rescan`命令重新扫描后再次连接
+    如果连接热点后，返回如下信息，说明热点没有找到，可以执行 `sudo nmcli device wifi rescan` 命令重新扫描后再次连接
     
     ```shell
     root@ubuntu:~# sudo wifi_connect "WiFi-Test" "12345678" 
@@ -213,7 +213,7 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
 
 开发板无线网络默认运行在 Station 模式下，如需使用 Soft AP 模式，请按照以下步骤进行配置。
 
-1. 安装`hostapd` 和 `isc-dhcp-server`
+1. 安装 `hostapd` 和 `isc-dhcp-server`
 
     ```shell
     sudo apt update
@@ -221,7 +221,7 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
     sudo apt install isc-dhcp-server
     ```
 
-2. 运行 `sudo vim /etc/hostapd.conf`命令来配置`hostapd.conf`，主要关注下面几个字段:
+2. 运行 `sudo vim /etc/hostapd.conf` 命令来配置 `hostapd.conf`，主要关注下面几个字段:
 
     ```shell
     interface=wlan0 #作为AP热点的网卡
@@ -232,7 +232,7 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
     wpa_pairwise=CCMP #加密协议，一般为CCMP
     ```
 
-      - 无密码的热点配置，请在`hostapd.conf`文件添加以下内容：
+      - 无密码的热点配置，请在 `hostapd.conf` 文件添加以下内容：
 
     ```shell
     interface=wlan0
@@ -245,7 +245,7 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
     ignore_broadcast_ssid=0
     ```
 
-      - 有密码的热点配置，请在`hostapd.conf`文件添加以下内容：
+      - 有密码的热点配置，请在 `hostapd.conf` 文件添加以下内容：
 
     ```shell
     interface=wlan0
@@ -262,24 +262,24 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
     wpa_passphrase=12345678
     ```
 
-      - RDK X5 可以配置 5G 的热点，请在`hostapd.conf`文件修改`hw_mode`和`channel`字段：
+      - RDK X5 可以配置 5G 的热点，请在 `hostapd.conf` 文件修改 `hw_mode` 和 `channel` 字段：
 
     ```shell
     channel=36
     hw_mode=a
     ```
 
-3. 配置`isc-dhcp-server`文件，步骤如下：
+3. 配置 `isc-dhcp-server` 文件，步骤如下：
 
-    - 执行 `sudo vim /etc/default/isc-dhcp-server`修改`isc-dhcp-server`文件，添加如下定义的网络接口：
+    - 执行 `sudo vim /etc/default/isc-dhcp-server` 修改 `isc-dhcp-server` 文件，添加如下定义的网络接口：
     ```shell
     INTERFACESv4="wlan0"
     ```
-    -  执行 `sudo vim /etc/dhcp/dhcpd.conf`修改`dhcpd.conf`文件， 取消以下字段的注释：
+    -  执行 `sudo vim /etc/dhcp/dhcpd.conf` 修改 `dhcpd.conf` 文件， 取消以下字段的注释：
     ```shell
       authoritative;
     ```
-    - 然后在 `/etc/dhcp/dhcpd.conf`文件末尾增加以下配置：
+    - 然后在 `/etc/dhcp/dhcpd.conf` 文件末尾增加以下配置：
     ```shell
       subnet 10.5.5.0 netmask 255.255.255.0 { #网段和子网掩码
       range 10.5.5.100 10.5.5.254;#可获取的IP范围
@@ -304,8 +304,8 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
     ifconfig wlan0 up
     ```
 
-5. 按如下步骤启动 `hostapd`服务
-   - 执行`sudo hostapd -B /etc/hostapd.conf`命令
+5. 按如下步骤启动 `hostapd` 服务
+   - 执行 `sudo hostapd -B /etc/hostapd.conf` 命令
    ```bash
     root@ubuntu:~# sudo hostapd -B /etc/hostapd.conf
    
@@ -314,11 +314,11 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
     wlan0: interface state UNINITIALIZED->ENABLED
     wlan0: AP-ENABLED
    ```
-   - 通过`ifconfig`命令，配置无线接口`wlan0`的 IP 和网段，注意要跟第三步的配置保持一致
+   - 通过 `ifconfig` 命令，配置无线接口 `wlan0` 的 IP 和网段，注意要跟第三步的配置保持一致
     ```bash
     sudo ifconfig wlan0 10.5.5.1 netmask 255.255.255.0
     ```
-   - 最后开启`dhcp`服务器，连上热点会从`10.5.5.100`到`10.5.5.255`之间分配一个 ip 地址给客户端
+   - 最后开启 `dhcp` 服务器，连上热点会从 `10.5.5.100` 到 `10.5.5.255` 之间分配一个 ip 地址给客户端
     ```bash
     sudo ifconfig wlan0 10.5.5.1 netmask 255.255.255.0
     sudo systemctl start isc-dhcp-server
@@ -328,7 +328,7 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
 6. 连接开发板热点，例如 `sunrise`   
 ![image-20220601203025803](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/network/image-20220601203025803.png)  
 
-7. 如需切换回`Station`模式，可按如下方式进行：
+7. 如需切换回 `Station` 模式，可按如下方式进行：
 
     [RDK X5]
 
@@ -378,31 +378,31 @@ Station 模式下，开发板作为客户端，接入路由器无线热点进行
 
 ### Soft AP 模式（NetworkManager）：RDK X5（>= 3.3.0）RDK X3（>= 3.0.2）
 
-新版本系统也可以使用 NetworkManager 来建立您的 wifi 热点。
+新版本系统也可以使用 NetworkManager 来建立您的 Wi-Fi 热点。
 
-点击桌面右上角的无线网络图标，选择`Edit Connections...`
+点击桌面右上角的无线网络图标，选择 `Edit Connections...`
 
 ![image-wifi1](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-wifi1.png)
 
-点击左下角+号，Connection Type 选择`Wi-Fi`
+点击左下角+号，Connection Type 选择 `Wi-Fi`
 
 ![image-wifi2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-wifi2.png)
 
-`Wi-Fi`标签下，填写 SSID Mode Band
+`Wi-Fi` 标签下，填写 SSID Mode Band
 
 SSID 填写您希望的热点名称
 
-Mode 选择`Hotspot`
+Mode 选择 `Hotspot`
 
-Band 可以选择`Automatic`,`A(5 GHz)`或 `B/G（2.4 GHz)`
+Band 可以选择 `Automatic`,`A(5 GHz)` 或 `B/G（2.4 GHz)`
 
 ![image-wifi3](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-wifi3.png)
 
-`Wi-Fi Security`标签下，选择加密方式，填写密码
+`Wi-Fi Security` 标签下，选择加密方式，填写密码
 
 ![image-wifi4](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-wifi4.png)
 
-重启板卡，或者`restart_network`让配置生效
+重启板卡，或者 `restart_network` 让配置生效
 
 ## DNS 服务
 
@@ -414,8 +414,8 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=13
 
 DNS(Domain Name Server)是进行域名(domain name)和与之相对应的 IP 地址转换的服务器。
 
-开发板 DNS 配置通过`/etc/systemd/resolved.conf`文件管理，用户可通过修改该文件完成 DNS 相关配置，步骤如下：
-1. 修改`resolved.conf`文件，添加 DNS 服务器地址，例如：
+开发板 DNS 配置通过 `/etc/systemd/resolved.conf` 文件管理，用户可通过修改该文件完成 DNS 相关配置，步骤如下：
+1. 修改 `resolved.conf` 文件，添加 DNS 服务器地址，例如：
 
     ```bash
     DNS=8.8.8.8 114.114.114.114
@@ -431,9 +431,9 @@ DNS(Domain Name Server)是进行域名(domain name)和与之相对应的 IP 地�
     ```
 
 ##  系统更新
-出于系统安全、稳定性的考虑，推荐用户安装完系统后，通过`apt`命令对系统进行更新。
+出于系统安全、稳定性的考虑，推荐用户安装完系统后，通过 `apt` 命令对系统进行更新。
 
-在`/etc/apt/source.list`文件中，保存了`apt`命令的软件源列表，在安装软件前，需要先通过`apt`命令更新 package 列表。
+在 `/etc/apt/source.list` 文件中，保存了 `apt` 命令的软件源列表，在安装软件前，需要先通过 `apt` 命令更新 package 列表。
 
 首先打开终端命令行，输入如下命令：
 ```bash
@@ -445,12 +445,12 @@ sudo apt full-upgrade
 ```
 
 :::tip
-推荐使用`full-upgrade`而不是`upgrade`选项，这样当相关依赖发生变动时，也会同步更新依赖包。
+推荐使用 `full-upgrade` 而不是 `upgrade` 选项，这样当相关依赖发生变动时，也会同步更新依赖包。
 
-当运行`sudo apt full-upgrade`命令时，系统会提示数据下载和磁盘占用大小，但是`apt`不会检查磁盘空间是否充足，建议用户通过`df -h`命令手动检查。此外，升级过程中下载的 deb 文件会保存在`/var/cache/apt/archives`目录中，用户可以通过`sudo apt clean`命令删除缓存文件以释放磁盘空间。
+当运行 `sudo apt full-upgrade` 命令时，系统会提示数据下载和磁盘占用大小，但是 `apt` 不会检查磁盘空间是否充足，建议用户通过 `df -h` 命令手动检查。此外，升级过程中下载的 deb 文件会保存在 `/var/cache/apt/archives` 目录中，用户可以通过 `sudo apt clean` 命令删除缓存文件以释放磁盘空间。
 :::
 
-执行`apt full-upgrade`命令后，可能会重新安装驱动、内核文件和部分系统软件，建议用户手动重启设备使更新生效，命令如下：
+执行 `apt full-upgrade` 命令后，可能会重新安装驱动、内核文件和部分系统软件，建议用户手动重启设备使更新生效，命令如下：
 
 ```bash
 sudo reboot
@@ -464,7 +464,7 @@ sudo reboot
 
 ### 初始化
 
-如果开发板蓝牙功能默认没有开启，`hciconfig`查看不到设备，可以执行 `/usr/bin/startbt6212.sh`脚本进行初始化，该脚本完成以下工作：
+如果开发板蓝牙功能默认没有开启，`hciconfig` 查看不到设备，可以执行 `/usr/bin/startbt6212.sh` 脚本进行初始化，该脚本完成以下工作：
 
 - 完成蓝牙初始化
 - 执行 `hciconfig hci0 up`  完成蓝牙的 Link Up
@@ -521,11 +521,11 @@ ps ax | grep "/usr/bin/dbus-daemon\|/usr/lib/bluetooth/bluetoothd"
 
 ![image-hci1](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-hci1.png)
 
-对于 `Realtek` 系列蓝牙模组，则需要额外的`固件`支持。请向模组厂家获取适配 Linux 平台 的固件，并将其放置到指定目录后，方可正常使用。
+对于 `Realtek` 系列蓝牙模组，则需要额外的 `固件` 支持。请向模组厂家获取适配 Linux 平台 的固件，并将其放置到指定目录后，方可正常使用。
 
 ### 配网连接
 
-执行`sudo bluetoothctl`进入交互模式下的蓝牙配置界面，出现了类似下图的设备信息表示蓝牙被识别到了，然后用`show`来查看蓝牙信息，留意蓝牙的`powered`和`discoverable`状态。
+执行 `sudo bluetoothctl` 进入交互模式下的蓝牙配置界面，出现了类似下图的设备信息表示蓝牙被识别到了，然后用 `show` 来查看蓝牙信息，留意蓝牙的 `powered` 和 `discoverable` 状态。
 
 ![image-20220601172604051](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-20220601172604051.png)
 
@@ -533,7 +533,7 @@ ps ax | grep "/usr/bin/dbus-daemon\|/usr/lib/bluetooth/bluetoothd"
 
 ![image-20220601172501882](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-20220601172501882.png)
 
-为了能够使蓝牙被附近的设备发现，需要执行`discoverable on`使能蓝牙并打开蓝牙可发现属性，如下图所示：
+为了能够使蓝牙被附近的设备发现，需要执行 `discoverable on` 使能蓝牙并打开蓝牙可发现属性，如下图所示：
 
 ![image-20220601172648853](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-20220601172648853.png)
 
@@ -541,7 +541,7 @@ ps ax | grep "/usr/bin/dbus-daemon\|/usr/lib/bluetooth/bluetoothd"
 
 ![image-20220601175322650](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-20220601175322650.png)
 
-接下来测试蓝牙的主动扫描功能，在`bluetoothctl`的交互界面输入`scan on`即可打开主动扫描，它会周期性地打印附近的设备，可以看到已经发现了我的手机设备，`scan off`关闭扫描功能并汇总打印扫描到的蓝牙设备：
+接下来测试蓝牙的主动扫描功能，在 `bluetoothctl` 的交互界面输入 `scan on` 即可打开主动扫描，它会周期性地打印附近的设备，可以看到已经发现了我的手机设备，`scan off` 关闭扫描功能并汇总打印扫描到的蓝牙设备：
 
 ![image-20220601154131158](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-20220601154131158.png)
 
@@ -549,10 +549,10 @@ ps ax | grep "/usr/bin/dbus-daemon\|/usr/lib/bluetooth/bluetoothd"
 
 然后就是和其他蓝牙的配对：
 
-- 配对命令：`pair [targetMAC] `，输入该命令后，根据提示输入`yes`，对端蓝牙设备选择`配对`选项完成配对。
+- 配对命令：`pair [targetMAC] `，输入该命令后，根据提示输入 `yes`，对端蓝牙设备选择 `配对` 选项完成配对。
 
-- 配对成功后可以使用`trust [targetMAC]`来让下次自动连接
+- 配对成功后可以使用 `trust [targetMAC]` 来让下次自动连接
 
 ![image-20220601154414717](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/hardware_interface/image-20220601154414717.png)
 
-经过以上操作后，蓝牙的扫描、配对的基本功能就完成了，如需使用更多功能，可查阅 `BlueZ`的官方帮助说明。
+经过以上操作后，蓝牙的扫描、配对的基本功能就完成了，如需使用更多功能，可查阅 `BlueZ` 的官方帮助说明。

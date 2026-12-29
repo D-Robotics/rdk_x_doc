@@ -5,26 +5,26 @@ sidebar_position: 6
 # 7.3.6 视频处理
 
 ## 概述
-`VPS（Video Process System）`是视频处理系统，支持对图像进行缩小、放大、裁剪、旋转、GDC 矫正、帧率控制以及金字塔图像输出。
+`VPS（Video Process System）` 是视频处理系统，支持对图像进行缩小、放大、裁剪、旋转、GDC 矫正、帧率控制以及金字塔图像输出。
 
 
 ## 功能描述
 ### 基本概念
 - Group
 
-  `VPS`对用户提供组的概念，各个`Group`分时复用`IPU`, `GDC`, `PYM`硬件，可以将多个`VPS Group`进行级联使用。
+  `VPS` 对用户提供组的概念，各个 `Group` 分时复用 `IPU`, `GDC`, `PYM` 硬件，可以将多个 `VPS Group` 进行级联使用。
 
 - Channel
 
-  `VPS`的通道，一路通道代表`VPS`的一路输出。输出的通道主要分为普通图像通道和金字塔图像通道，普通通道输出缩放裁剪或旋转后的单层数据，金字塔通道输出多层金字塔缩放数据。
+  `VPS` 的通道，一路通道代表 `VPS` 的一路输出。输出的通道主要分为普通图像通道和金字塔图像通道，普通通道输出缩放裁剪或旋转后的单层数据，金字塔通道输出多层金字塔缩放数据。
 ### 功能描述
 ![Func Description](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_ch5_func_description.png)
 
-`VPS`可以通过调用 [系统控制](./system_control) 提供的绑定接口与其他模块绑定，输入可以与`VIN`、`VDEC`模块绑定，`VPS`输出可以与`VOT`、`VENC`模块绑定，前者为`VPS`的输入源，后者为`VPS`的接收者，也可以与另一个`VPS`绑定实现更多的通道；支持处理用户回灌的图像数据。用户可以通过`VPS`接口对`Group`进行管理，每个`Group`仅可以与一个输入源绑定，每个`Channel`可以与不同的模块绑定。 `VPS`与`VIN`绑定场景下，需要调用`HB_SYS_SetVINVPSMode` 来配置`VIN`与`VPS`之间在线或离线的不同模式。
+`VPS` 可以通过调用 [系统控制](./system_control.md) 提供的绑定接口与其他模块绑定，输入可以与 `VIN`、`VDEC` 模块绑定，`VPS` 输出可以与 `VOT`、`VENC` 模块绑定，前者为 `VPS` 的输入源，后者为 `VPS` 的接收者，也可以与另一个 `VPS` 绑定实现更多的通道；支持处理用户回灌的图像数据。用户可以通过 `VPS` 接口对 `Group` 进行管理，每个 `Group` 仅可以与一个输入源绑定，每个 `Channel` 可以与不同的模块绑定。 `VPS` 与 `VIN` 绑定场景下，需要调用 `HB_SYS_SetVINVPSMode` 来配置 `VIN` 与 `VPS` 之间在线或离线的不同模式。
 
 ![Func Description Topology](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_ch5_func_description_topology.png)
 
-`VPS`硬件由一个`IPU`，一个`PYM`，两个`GDC`组成。共有 7 路输出`Channel`（chn0~chn6），chn0~chn4 可以实现`downscale`，chn5 可以实现`upscale`，chn0~chn5 均可实现裁剪（ROI）、旋转、矫正、帧率控制，chn6 为金字塔 online Channel。虚框为硬件复用，其中`OSD`灰色块为 CPU 叠加，其余三个米色块为硬件叠加。
+`VPS` 硬件由一个 `IPU`，一个 `PYM`，两个 `GDC` 组成。共有 7 路输出 `Channel`（chn0~chn6），chn0~chn4 可以实现 `downscale`，chn5 可以实现 `upscale`，chn0~chn5 均可实现裁剪（ROI）、旋转、矫正、帧率控制，chn6 为金字塔 online Channel。虚框为硬件复用，其中 `OSD` 灰色块为 CPU 叠加，其余三个米色块为硬件叠加。
 - Upscale 功能：
 
   尺寸限制请参考下表
@@ -58,7 +58,7 @@ sidebar_position: 6
 
 - Crop 功能：
 
-  `VPS`可以对输入的图形进行裁剪，选择裁剪后的 ROI 区域去做放大或者缩小
+  `VPS` 可以对输入的图形进行裁剪，选择裁剪后的 ROI 区域去做放大或者缩小
 
 - PYM 金字塔处理功能：
 
@@ -72,28 +72,28 @@ sidebar_position: 6
 
   缩小图像层数 24（0~23）层，其中 0、4、8、12、16、20 层为基础 Base 层，基础层每一层的 size 为上一层的 1/2；其余层为 ROI 层，ROI 层基于 Base 层作缩小（1、2、3 层基于 Base0 层，5、6、7 层基于 Base4 层，以此类推）各层可以单独使能，缩放区域、缩放系数可以配置放大图像层数为 6（24~29）层，放大比例固定，分别为 1.28、1.6、2、2.56、3.2、4 倍。
 
-  `PYM`通道也可以为 0~5，此时为非 online 通道。
+  `PYM` 通道也可以为 0~5，此时为非 online 通道。
   
-  每一个 group 下最多使用一个`PYM`。
+  每一个 group 下最多使用一个 `PYM`。
 
 ### 注意事项
-- `PYM`硬件要求最少使能 BASE0 层与 BASE4 层；
+- `PYM` 硬件要求最少使能 BASE0 层与 BASE4 层；
 
-- `PYM`在 online 输入（chn6）时，PYM ds 所有层（0~23）累计输出数据量不得大于输入数据量的 2.5 倍，us 层（24~29）累计宽之和不得超过输入宽，否则会有未知风险；
+- `PYM` 在 online 输入（chn6）时，PYM ds 所有层（0~23）累计输出数据量不得大于输入数据量的 2.5 倍，us 层（24~29）累计宽之和不得超过输入宽，否则会有未知风险；
 
-- `IPU`绑定了`PYM`后，不能再绑定`VOT`/`VPS`/`VENC`等模块；
+- `IPU` 绑定了 `PYM` 后，不能再绑定 `VOT`/`VPS`/`VENC` 等模块；
 
-- `Rotate`旋转功能：
+- `Rotate` 旋转功能：
 
-  `VPS`支持旋转 90 度、180 度、270 度，支持`Group旋转`与`Chnnel旋转`（二选一），`Group旋转`时`VPS`所有输出通道均旋转，`Chnnel旋转`可以将 chn0~chn5 中任意两路旋转，`PYM`处理过的通道不可以旋转。
+  `VPS` 支持旋转 90 度、180 度、270 度，支持 `Group旋转` 与 `Chnnel旋转`（二选一），`Group旋转` 时 `VPS` 所有输出通道均旋转，`Chnnel旋转` 可以将 chn0~chn5 中任意两路旋转，`PYM` 处理过的通道不可以旋转。
 
-- `Gdc`矫正功能：
+- `Gdc` 矫正功能：
 
-  `VPS`支持输入矫正文件作图形畸变矫正，支持`Group矫正`与`Chnnel矫正`（二选一），`Group矫正`时`VPS`所有输出通道均作矫正，`Chnnel矫正`可以在 chn0~chn5 中任意两路作矫正。
+  `VPS` 支持输入矫正文件作图形畸变矫正，支持 `Group矫正` 与 `Chnnel矫正`（二选一），`Group矫正` 时 `VPS` 所有输出通道均作矫正，`Chnnel矫正` 可以在 chn0~chn5 中任意两路作矫正。
 
 - 帧率控制功能：
 
-  `VPS`的 channel0~5 支持帧率控制，可以输出小于等于输入帧率的任意帧率。
+  `VPS` 的 channel0~5 支持帧率控制，可以输出小于等于输入帧率的任意帧率。
 
 ## API 参考
 ### HB_VPS_CreateGrp
@@ -1078,19 +1078,19 @@ IPU 放在 GDC 之前，先调用 HB_VPS_SetChnAttr，再调用 HB_VPS_SetChnGdc
 
 先 IPU 然后 GDC 再 PYM 的话，需要先调用 HB_VPS_SetChnAttr，再调用 HB_VPS_SetChnGdc/Rotate，最后调用 HB_VPS_SetPymChnAttr。
 
-![VPS IPU_GDC+PYM](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu_gdc%2Bpym.png)
+![VPS IPU_GDC+PYM](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu_gdc%2Bpym.png)
 
 如果需要 IPU 输出的多个通道分别接 GDC 和 PYM，那么需要先调用 HB_VPS_SetChnAttr(chnA)、HB_VPS_SetChnAttr(chnB)，然后 HB_VPS_SetChnGdc/Rotate(chnA)，然后 HB_VPS_SetPymChnAttr(chnB)。
 
-![VPS IPU_GDC_PYM+GDC](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu%2Bgdc%2Bpym%2Bgdc.png)
+![VPS IPU_GDC_PYM+GDC](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu%2Bgdc%2Bpym%2Bgdc.png)
 
 HB_VPS_SetChnAttr(chnA)、HB_VPS_SetChnAttr(chnB)，然后 HB_VPS_SetChnGdc/Rotate(chnA)，然后 HB_VPS_SetChnGdc/Rotate(chnB)，最后 HB_VPS_SetPymChnAttr(chnB)。
 
-![VPS IPU+GDC+PYM+GDC](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu%2Bgdc%2Bpym%2Bgdc.png)
+![VPS IPU+GDC+PYM+GDC](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu%2Bgdc%2Bpym%2Bgdc.png)
 
 HB_VPS_SetChnAttr(chnA)、HB_VPS_SetChnAttr(chnB)、HB_VPS_SetChnAttr(chnC)，然后 HB_VPS_SetChnGdc/Rotate(chnA) ， HB_VPS_SetPymChnAttr(chnB)，HB_VPS_SetChnGdc/Rotate(chnC)。
 
-![VPS IPU_GDC_PYM_GDC](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu%2Bgdc%2Bpym%2Bgdc.png)
+![VPS IPU_GDC_PYM_GDC](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_vps_ipu%2Bgdc%2Bpym%2Bgdc.png)
 
 如果需要 VPS 中四个模块串一起跑，需要 HB_VPS_SetGrpGdc、HB_VPS_SetChnAttr(chnA)，HB_VPS_SetChnRotate(chnA)、HB_VPS_SetPymChnAttr(chnA)。
 
@@ -1360,4 +1360,4 @@ typedef struct HB_DIS_MV_INFO_S {
 | -268,696,598 |        HB_ERR_VPS_FRAME_RATE |               帧率错误 |
 
 ## 参考代码
-VPS 部分示例代码可以参考，[sample_vps](./multimedia_samples#sample_vps)和[sample_vps_zoom](./multimedia_samples#sample_vps_zoom)。
+VPS 部分示例代码可以参考，[sample_vps](./multimedia_samples.md#sample_vps) 和 [sample_vps_zoom](./multimedia_samples.md#sample_vps_zoom)。
