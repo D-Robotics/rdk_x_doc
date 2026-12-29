@@ -64,7 +64,7 @@ The RDK X5 Module has onboard eMMC and supports both microSD cards and eMMC as s
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
-2. Enter the selected version directory and download the `.img.xz` file (about 2–3 GB), not the `.md5sum` file (under 100 bytes), which is only a checksum.
+2. Enter the selected version directory and download the file whose name ends with `.img.xz` (about 2–3 GB).
 
     :::info Image types
 

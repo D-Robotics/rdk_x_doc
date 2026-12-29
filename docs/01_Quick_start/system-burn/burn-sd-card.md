@@ -64,7 +64,7 @@ RDK X5 Module 板载 eMMC，支持 Micro SD 卡和 eMMC 作为系统启动介质
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
-2. 进入所选版本目录，下载 `.img.xz` 镜像文件（约 2～3 GB），不要下载 `.md5sum` 文件（不到 100 字节），它只是校验值，不是镜像。
+2. 进入所选版本目录，下载文件名以 `.img.xz` 结尾的镜像文件（约 2～3 GB）。
 
     :::info 镜像说明
 
