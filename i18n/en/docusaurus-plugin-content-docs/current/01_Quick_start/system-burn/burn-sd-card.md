@@ -23,9 +23,9 @@ Flashing a system image means writing an Ubuntu system image to a microSD card o
 :::warning Important
 
 - Do not hot-plug any devices other than USB, HDMI, and Ethernet cables.
-- The board has two USB Type-C ports. No. 1 (Power Interface) is for power only. No. 3 (QuickLink Port) is the USB device/flashing port used for ADB, Fastboot, and system flashing. Connect the power adapter to No. 1, and connect No. 3 to the PC when flashing.
+- The **Power** port is for power only. The **QuickLink** port connects the board to a PC for flashing.
 - Use a branded USB Type-C power cable. A poor-quality cable may cause power anomalies and unexpected system shutdowns.
-- The development board is powered via the No. 1 USB Type-C power port. Use a power adapter that supports **5V/5A**. Do not power the board from a computer USB port, as insufficient power may cause unexpected shutdowns, repeated reboots, and other issues.
+- The development board is powered via the **Power** port. Use a power adapter that supports **5V/5A**. Do not power the board from a computer USB port, as insufficient power may cause unexpected shutdowns, repeated reboots, and other issues.
 
 <DocScope versions=">=3.5.0" products="RDK X5">
 
@@ -168,7 +168,7 @@ In-board microSD card flashing means the SD card is inserted in the board's card
 
 1. Open Rufus.
 
-2. Insert the SD card into the development board. Connect the QuickLink Port (No. 3, USB Type-C) to the PC with a USB data cable. Connect the Power Interface (No. 1, USB Type-C) to a 5V/5A power adapter. Press and hold the Sleep button, then power on the board. Watch the Rufus **Device** dropdown, and release the button once the microSD card appears.
+2. Insert the SD card into the development board. Connect the USB Type-C port to the PC. Press and hold the Sleep button, then power on the board. Watch the Rufus **Device** dropdown, and release the button once the microSD card appears.
 
     <DocScope versions=">=3.5.0" products="RDK X5">
     <img
@@ -211,7 +211,7 @@ XBurn can flash the Ubuntu system image to a microSD card. The image is written 
 
 1. Install drivers and dependencies before flashing, otherwise XBurn will not recognize the device. For details, see the environment setup links in [Upgrade miniboot](upgrade-miniboot#environment-setup).
 
-2. Connect the QuickLink Port (No. 3, USB Type-C) to the PC, connect the debug serial port (Micro-USB) to the PC, and connect the Power Interface (No. 1, USB Type-C) to a 5V/5A power adapter. For the connection diagram, see [Hardware connection](upgrade-miniboot#hardware-connection).
+2. Connect the **QuickLink** port and the debug serial port (Micro-USB) to the PC, and connect the **Power** port to a 5V/5A power adapter. For the connection diagram, see [Hardware connection](upgrade-miniboot#hardware-connection).
 
 3. Open XBurn and set the following parameters:
 
@@ -239,9 +239,9 @@ For the RDK X5 Module, XBurn can also flash eMMC. When no SD card is inserted, s
 
 After flashing, follow these steps for the first power-on:
 
-1. Power off the board. Insert the flashed microSD card into the board's TF card slot (No. 13, on the bottom of the board), or make sure the eMMC has been flashed.
+1. Power off the board. Insert the flashed microSD card into the TF card slot on the bottom of the board, or make sure the eMMC has been flashed.
 2. Connect the board to a monitor via HDMI (Desktop version), or connect the debug serial port to the PC (Server version). For the serial port settings, see the Server version step below.
-3. Connect the Power Interface (No. 1, USB Type-C) to a 5V/5A power adapter and power on the board. Do not power the board from a computer USB port.
+3. Connect the **Power** port to a 5V/5A power adapter and power on the board. Do not power the board from a computer USB port.
 4. Wait for the system to perform its default environment configuration on first boot, which takes about 45 seconds.
 5. Check the boot result:
 

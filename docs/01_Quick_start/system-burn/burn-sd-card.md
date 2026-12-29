@@ -23,9 +23,9 @@ import DocScope from '@site/src/components/DocScope';
 :::warning 注意事项
 
 - 禁止带电时拔插除 USB、HDMI、网线之外的任何设备。
-- 开发板有两个 USB Type-C 接口：接口 1（供电接口）仅用于供电；接口 3（QuickLink 接口）为 USB Device/烧录口，用于 ADB、Fastboot 和系统烧录。烧录时，电源适配器接接口 1，接口 3 连接 PC。
+- **供电接口** 仅用于供电，**闪连接口** 用于连接电脑烧录。
 - 选用正规品牌的 USB Type-C 口供电线，否则会出现供电异常，导致系统异常断电的问题。
-- 开发板通过接口 1 的 USB Type-C 接口供电，需要使用支持 **5V/5A** 的电源适配器为开发板供电，不要使用电脑 USB 接口为开发板供电，否则会因供电不足造成开发板异常断电、反复重启等异常情况。
+- 开发板通过供电接口供电，需要使用支持 **5V/5A** 的电源适配器为开发板供电，不要使用电脑 USB 接口为开发板供电，否则会因供电不足造成开发板异常断电、反复重启等异常情况。
 
 <DocScope versions=">=3.5.0" products="RDK X5">
 
@@ -168,7 +168,7 @@ SD 卡在板烧录是指 SD 卡插在开发板卡槽内，开发板通过 USB �
 
 1. 打开 Rufus 工具。
 
-2. SD 卡插入开发板，接口 3（QuickLink 接口，USB Type-C）通过 USB 数据线连接 PC，接口 1（供电接口，USB Type-C）连接 5V/5A 电源适配器。按住 Sleep 按键不放，给开发板上电，观察 Rufus **设备** 下拉框，直到出现 Micro SD 卡后松开按键。
+2. SD 卡插入开发板，USB Type-C 接到 PC 端，按住 Sleep 按键不放，给开发板上电，观察 Rufus **设备** 下拉框，直到出现 Micro SD 卡后松开按键。
 
     <DocScope versions=">=3.5.0" products="RDK X5">
     <img
@@ -211,7 +211,7 @@ XBurn 可以将 Ubuntu 系统镜像烧录到 Micro SD 卡，写入的是 `sdcard
 
 1. 烧录前先安装驱动与依赖，否则 XBurn 无法识别设备。详见 [升级 miniboot](upgrade-miniboot#环境准备) 中的环境准备链接。
 
-2. 将接口 3（QuickLink 接口，USB Type-C）连接 PC，将调试串口（Micro-USB）连接 PC，将接口 1（供电接口，USB Type-C）连接 5V/5A 电源适配器。接线图见 [硬件连接](upgrade-miniboot#硬件连接)。
+2. 将 **闪连接口** 和调试串口（Micro-USB）连接 PC，将 **供电接口** 连接 5V/5A 电源适配器。接线图见 [硬件连接](upgrade-miniboot#硬件连接)。
 
 3. 打开 XBurn，按以下参数配置：
 
@@ -239,9 +239,9 @@ RDK X5 Module 还可使用 XBurn 烧录 eMMC。SD 卡不在板时，产品类型
 
 烧录完成后，按以下步骤完成首次上电：
 
-1. 开发板断电。将烧录好的 Micro SD 卡插入开发板的 TF 卡槽（接口 13，位于开发板背面），或确认 eMMC 已完成烧录。
+1. 开发板断电。将烧录好的 Micro SD 卡插入开发板的 TF 卡槽（位于开发板背面），或确认 eMMC 已完成烧录。
 2. Desktop 版本通过 HDMI 连接显示器；Server 版本将调试串口连接 PC，串口参数见下方 Server 版本步骤。
-3. 将接口 1（供电接口，USB Type-C）连接 5V/5A 电源适配器并给开发板上电。不要使用电脑 USB 接口为开发板供电。
+3. 将 **供电接口** 连接 5V/5A 电源适配器并给开发板上电。不要使用电脑 USB 接口为开发板供电。
 4. 等待系统完成首次启动的默认环境配置，整个过程持续 45 秒左右。
 5. 检查启动结果：
 
