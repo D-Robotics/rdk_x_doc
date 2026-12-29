@@ -8,7 +8,7 @@ RDK X5 支持 HDMI 和 MIPI DSI 两种显示输出方式，不能同时使用，
 
 ## HDMI
 
-RDK X5 提供一路 HDMI 接口，支持的最大分辨率为 1080P60。
+RDK X5 提供一路 HDMI 接口，支持的最大分辨率为 1080P@60fps。
 
 ### HDMI 切换
 
@@ -268,6 +268,7 @@ dtoverlay=dsi-waveshare-panel-overlay-2_8_inch
 | 7.9inch DSI LCD | dsi-waveshare-panel-overlay-7_9_inch |
 | 8inch DSI LCD | dsi-waveshare-panel-overlay-8_0_inch |
 | 10.1inch DSI LCD | dsi-waveshare-panel-overlay-10_1_inch |
+| 11.9inch DSI LCD | dsi-waveshare-panel-overlay-11_9_inch |
 
 
 

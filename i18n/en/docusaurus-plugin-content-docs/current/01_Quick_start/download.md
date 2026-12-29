@@ -921,6 +921,4 @@ If you encounter any issues during use, you can get help through the following m
 
 - 🌐 [Developer Community](https://developer.d-robotics.cc/en)
 - 📧 [Technical Support Email](mailto:developer@d-robotics.cc)
-- 📱 Official Technical Discussion Group
-
-
+- 💬 [D-Robotics Forum](https://forum-en.d-robotics.cc/)

@@ -162,9 +162,11 @@ tinyplay ./2chn_test.wav -D 0 -d 0
 #### 耳机与喇叭同时播放
 
 ```shell
-tinymix -D 0 set 'Headphone Playback Volume' 80 80
+tinymix -D 0 set 'Headphone Playback Volume' 115 115
+tinymix -D 0 set 'Speaker Playback Volume' 127 127
+tinymix -D 0 set 'Speaker AC Volume' 3
+tinymix -D 0 set 'Speaker DC Volume' 3
 tinymix -D 0 set 'Playback Volume' 220 220
-tinymix -D 0 set 'Speaker DC Volume' 4
 tinymix -D 0 set 'Left Output Mixer PCM Playback Switch' 1
 tinymix -D 0 set 'Right Output Mixer PCM Playback Switch' 1
 tinyplay ./2chn_test.wav -D 0 -d 0
