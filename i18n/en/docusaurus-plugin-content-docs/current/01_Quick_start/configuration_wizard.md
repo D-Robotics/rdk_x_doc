@@ -1,13 +1,13 @@
 ---
 sidebar_position: 3
 sidebar_versions: '>=3.0.0'
-sidebar_products: RDK X3, RDK X3 Module
+sidebar_products: RDK X3, RDK X3 Module, RDK X5
 ---
 # 1.3 Getting Started Configuration
 
 :::tip
 
-The getting started configuration methods described in this chapter are only supported on RDK X3 and RDK X3 Module models.
+The getting started configuration methods described in this chapter are only supported on RDK X3, RDK X5 and RDK X3 Module models.
 
 The system version should be no lower than `2.1.0`.
 
