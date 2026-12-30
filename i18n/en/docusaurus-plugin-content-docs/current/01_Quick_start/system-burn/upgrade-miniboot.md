@@ -37,9 +37,9 @@ XBurn is a PC-side flashing tool that connects to the development board via USB 
 
 Install drivers and dependencies (varies by operating system; **must be completed before flashing**, otherwise XBurn will not recognize the device).
 
-- [Windows setup](https://developer.d-robotics.cc/xburn_doc/environment/windows-setup)
-- [Linux setup](https://developer.d-robotics.cc/xburn_doc/environment/linux-setup)
-- [macOS setup](https://developer.d-robotics.cc/xburn_doc/environment/mac-setup)
+- [Windows setup](https://developer.d-robotics.cc/xburn_doc/en/environment/windows-setup)
+- [Linux setup](https://developer.d-robotics.cc/xburn_doc/en/environment/linux-setup)
+- [macOS setup](https://developer.d-robotics.cc/xburn_doc/en/environment/mac-setup)
 
 ### Firmware download
 
@@ -90,9 +90,9 @@ Writes Bootloader firmware such as miniboot and U-Boot to the onboard NAND. Appl
 
 1. Fill in the **Basic configuration** according to [Flashing parameters](#flashing-parameters). Set **Image directory** to the folder extracted in [Firmware download](#firmware-download).
 
-2. (Optional) To flash multiple devices simultaneously, see the XBurn manual on [Batch flashing](https://developer.d-robotics.cc/xburn_doc/basics/batch-burn) (software limit: 8 devices, recommended ≤4. Stability decreases with more devices and depends on hardware factors such as cables, hubs, and power supply; the software does not guarantee success). When batch flashing, it is recommended to disable **Auto reboot after flashing** below to prevent a single device from rebooting and affecting others.
+2. (Optional) To flash multiple devices simultaneously, see the XBurn manual on [Batch flashing](https://developer.d-robotics.cc/xburn_doc/en/basics/batch-burn) (software limit: 8 devices, recommended ≤4. Stability decreases with more devices and depends on hardware factors such as cables, hubs, and power supply; the software does not guarantee success). When batch flashing, it is recommended to disable **Auto reboot after flashing** below to prevent a single device from rebooting and affecting others.
 
-3. (Optional) Expand **Advanced configuration** and enable **Auto reboot after flashing**. The device will automatically reboot after flashing, eliminating the need to manually power off, switch to normal boot mode, and power on again. For details, see the XBurn manual on [auto reboot and boot check](https://developer.d-robotics.cc/xburn_doc/basics/auto-reboot).
+3. (Optional) Expand **Advanced configuration** and enable **Auto reboot after flashing**. The device will automatically reboot after flashing, eliminating the need to manually power off, switch to normal boot mode, and power on again. For details, see the XBurn manual on [auto reboot and boot check](https://developer.d-robotics.cc/xburn_doc/en/basics/auto-reboot).
 
 4. Click **Start upgrade**. When prompted, unplug and replug the power. If the serial port is lost after unplugging, do not power on yet; wait for the prompt before powering on the device.
 
@@ -117,4 +117,4 @@ The system performs its default environment configuration on first boot, which t
 
 :::
 
-If the serial output shows nothing for more than 2 minutes, or the log stops, and the device cannot boot, re-flash. For troubleshooting, see the XBurn manual on [boot issues](https://developer.d-robotics.cc/xburn_doc/troubleshooting/boot-issues).
+If the serial output shows nothing for more than 2 minutes, or the log stops, and the device cannot boot, re-flash. For troubleshooting, see the XBurn manual on [boot issues](https://developer.d-robotics.cc/xburn_doc/en/troubleshooting/boot-issues).
