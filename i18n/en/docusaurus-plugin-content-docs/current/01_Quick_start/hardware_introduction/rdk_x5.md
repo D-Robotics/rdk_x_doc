@@ -241,6 +241,10 @@ The development board provides an IO voltage selection interface (corresponding 
 
 ## MIPI Camera Interface {#mipi_port}
 
+:::caution
+Important: Do not connect or disconnect the camera while the board is powered on, as this may damage the camera module. Disconnect all power from the board before connecting or replacing a camera.
+:::
+
 <DocScope versions=">=3.5.0" products="RDK X5">
 
 The development board provides two MIPI CSI interfaces (No. 5) for connecting up to two MIPI cameras, including stereo cameras. Compatible camera modules and specifications are as follows:
@@ -312,10 +316,6 @@ Connect the camera module to the board using an FFC (Flat Flex Cable) with the b
 After installation, use the `i2cdetect` command to check if the I2C address of the module can be detected.
 
 </DocScope>
-
-:::caution
-Important: Do not connect or disconnect the camera while the board is powered on, as this may damage the camera module.
-:::
 
 ## LCD Display Interface
 
