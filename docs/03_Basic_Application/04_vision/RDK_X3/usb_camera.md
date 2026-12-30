@@ -27,34 +27,34 @@ Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=18
 
 :::tip
 
-详细代码实现说明请查阅[基于 USB 摄像头推理](../../03_pydev_demo_sample/RDK_X3/02_usb_camera_sample.md)章节。
+详细代码实现说明请查阅 [基于 USB 摄像头推理](../../03_pydev_demo_sample/RDK_X3/02_usb_camera_sample.md) 章节。
 对接两个 USB 摄像头前，需要通过 rmmod uvcvideo;modprobe uvcvideo quirks=128 限制 uvcvideo 带宽占用
 
 :::
 
 ## 多摄像头支持
 
-RDK 系列板卡都只有 一路 USB 控制器，多路 USB 设备都是通过 USB HUB 扩展出来的。但本质上，所有外设共享的依然是这一路 USB 的总带宽。
+RDK 系列板卡都只有 一路 USB 控制器，多路 USB 设备都是通过 USB hub 扩展出来的。但本质上，所有外设共享的依然是这一路 USB 的总带宽。
 
 - 对于 USB 2.0，所有设备加起来只能共享 480 Mbps（约 500Mbit/s） 的总带宽；
 - 并不存在 “USB 2.0 外设共享 USB 3.0 总带宽” 这种情况。
 
 因此，在默认情况下，如果接入一台 USB 2.0 Camera，它通常会“贪心”地申请几乎全部的带宽，导致无法再接第二台相机。
 
-RDK 特殊的 UVC 驱动（uvcvideo）可以通过`limitsize`参数在一定范围内限制相机的带宽占用，从而让两个相机同时取流。
+RDK 特殊的 UVC 驱动（uvcvideo）可以通过 `limitsize` 参数在一定范围内限制相机的带宽占用，从而让两个相机同时取流。
 
   ```shell
 rmmod uvcvideo.ko
 modprobe uvcvideo limitsize=2
   ```
 
-但是，USB 带宽预算的核心参数是`wMaxPacketSize` ，它在设备端 固件 的 端点描述符中写死。
+但是，USB 带宽预算的核心参数是 `wMaxPacketSize` ，它在设备端 固件 的 端点描述符中写死。
 
 如果固件提供了多套 `Video Streaming` 配置，`wMaxPacketSize` 可以从 `1 x 192 bytes`、`1 x 384 bytes` 一直到 `3 x 1020 bytes` 逐步选择。
 
 在实际启用 MJPEG 视频流时，设备不会直接启用最大值，而是根据分辨率、帧率选择较合适的 `wMaxPacketSize`。
 
-因此，它在带宽分配上更灵活，搭配`uvcvideo limitsize=2`能够允许两台相机同时取流，例如：
+因此，它在带宽分配上更灵活，搭配 `uvcvideo limitsize=2` 能够允许两台相机同时取流，例如：
 
   ```shell
     Interface Descriptor:

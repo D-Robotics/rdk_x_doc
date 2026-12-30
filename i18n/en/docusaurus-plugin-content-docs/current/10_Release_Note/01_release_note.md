@@ -1,4 +1,5 @@
 ---
+description: "System images, features, and known issues for each RDK X series release."
 sidebar_position: 1
 ---
 
@@ -13,7 +14,10 @@ import DocScope from '@site/src/components/DocScope';
 
 > **Notes:**  
 > - After updating the system, please use the `rdk-miniboot-update` command to update the NAND firmware to the latest version.  
-> - Official new images are released regularly, containing the latest feature optimizations and bug fixes. Users can either download and install the latest image or update the system online.
+> - Official new images are released regularly, containing the latest feature optimizations and bug fixes. Users can either download and install the latest image or update the system online.  
+> - **Factory Settings**: The device is pre-installed with the latest matching miniboot firmware. To ensure hardware compatibility, downgrading to older firmware versions is strictly prohibited, as it may cause the device to fail to start.  
+> - **Firmware Upgrade Guide**: After a system update, execute the `rdk-miniboot-update` command to burn the latest miniboot firmware from the system image to the NAND.  
+> - **Upgrade Verification Mechanism**: Starting from hobot-miniboot_3.0.3, the `rdk-miniboot-update` tool automatically displays both the current NAND firmware version and the target upgrade version, reducing upgrade risks and ensuring operational safety.
 
 ### Version: 3.5.0
 
@@ -81,7 +85,7 @@ Building on the RDK Ubuntu 22.04 and TROS Robot Operating System experience, thi
 
 **(1) System and Boot Stability**
 
-- **EMMC/SD Boot Reliability Enhancement**: Adapted for multiple brands of SD/TF cards, significantly improving success rates and compatibility for cold boots and hot restarts.
+- **eMMC/SD Boot Reliability Enhancement**: Adapted for multiple brands of SD/TF cards, significantly improving success rates and compatibility for cold boots and hot restarts.
 - **System Configuration Consistency Optimization**: Improved `srpi-config` audio configuration flow, synchronizing with Ubuntu PulseAudio channel switching to reduce additional user configuration costs.
 
 **(2) Media Pipeline and Display Adaptation**
@@ -159,6 +163,31 @@ RDK X5 V3.3.3 version has been synchronized to:
 
 - D-Robotics Developer Community Download Center, download and upgrade
 - `sudo apt update && sudo apt upgrade`; direct local upgrade
+
+---
+
+### Version: 3.3.1
+
+#### New Features
+
+- Support for switching between the standard kernel and the real-time kernel;
+- Support switching between CPU and GPU desktops, with the CPU desktop as the default;
+- After power-on, automatically switch to the official source or the Tsinghua mirror based on your location;
+- Support configuring a Wi-Fi hotspot from the desktop;
+- Support configuring a wired network from the desktop;
+- Support for new hardware X5_MD_V1P1 and X5_MD_V1P0;
+- `rdk-miniboot-update` restricts burning an older miniboot version;
+- Support configuring the throttling temperature and shutdown temperature;
+- The deb package includes the GitHub commit information.
+
+#### Bug Fixes
+
+- Fixed the issue where 8G boards reported 2G less memory; updating miniboot is required;
+- Improved CAN communication to support high-speed bidirectional communication;
+- Corrected the pin voltage domain and drive strength configuration;
+- Fixed the issue where the X5 MD eMMC system could not be backed up with `rdk-backup`;
+- Fixed hibernation wake-up exceptions;
+- Fixed other system and sample bugs.
 
 ---
 
@@ -372,7 +401,7 @@ This release brings many anticipated features and improvements for a better deve
 
 - Fixed [yolov8-seg image segmentation](../05_Robot_development.md) post-processing box out-of-bounds crash.
 - [Image codec](../05_Robot_development.md) fixed frame rate statistics error.
-- [Stereo MIPI image acquisition](../05_Robot_development.md) fixed i2c detection, added lpwm switch config.
+- [Stereo MIPI image acquisition](../05_Robot_development.md) fixed I2C detection, added lpwm switch config.
 
 #### Version: 2.3.1 (2024-11-20)
 
@@ -633,8 +662,8 @@ This release brings many anticipated features and improvements for a better deve
 - hobot_dnn fixed inference errors, upgraded prediction library.
 - hobot_cv supports pyramid output.
 - System software adds RTSP video hardware decoding, Python API.
-- Fixed AI model I2C error, python pwm period setting, spi write/read issues.
-- Fixed Ethernet and wifi simultaneous startup error.
+- Fixed AI model I2C error, python PWM period setting, SPI write/read issues.
+- Fixed Ethernet and Wi-Fi simultaneous startup error.
 - Added 4-mic audio sub-board instructions.
 
 #### V1.0.3

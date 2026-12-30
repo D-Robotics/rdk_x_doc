@@ -8,7 +8,7 @@ The **zip command** can be used to decompress files or perform packaging operati
 
 ## Syntax
 
-```
+```text
 zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 ```
 
@@ -40,7 +40,7 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 - `-o`: Makes the compressed file have the same date as the newest entry.
 - `-q`: Runs in quiet mode.
 - `-r`: Recursively into directories.
-- `-s`: Changes the delay time between two refreshes, in seconds (if there are decimals, in milliseconds). Entering a value of 0 means the system will refresh continuously, the default value is 5 seconds.
+- `-s`: Create a split archive and set the split size. The size is a number optionally followed by a unit: k (kB), m (MB), g (GB), or t (TB); the default unit is MB. For example, `zip -s 100m archive.zip file1 file2` produces the split files `archive.z01`, `archive.z02`, and `archive.zip`.
 - `-T`: Tests the integrity of the compressed file.
 - `-u`: Updates (only includes changed or new files).
 - `-v`: Detailed operation, prints version information.
@@ -52,18 +52,18 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 
 Pack all files and folders under the `/app` directory into a `app.zip` file in the current directory:
 
-```
+```text
 zip -q -r app.zip /app
 ```
 
 If we are in the `/app` directory, we can execute the following command:
 
-```
+```text
 zip -q -r app.zip *
 ```
 
 Delete the file `a.c` from the compressed file `cp.zip`:
 
-```
+```text
 zip -dv cp.zip a.c
 ```

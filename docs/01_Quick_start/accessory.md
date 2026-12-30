@@ -1,4 +1,5 @@
 ---
+description: "列出 RDK 开发板支持的摄像头、显示屏、音频板和其他配件。"
 sidebar_position: 8
 ---
 
@@ -44,8 +45,8 @@ import DocScope from '@site/src/components/DocScope';
 | 散热器 | RDK X3 |亚博智能 | N/A | 主板风扇，支持 OLED 显示 | [购买链接](https://detail.tmall.com/item.htm?de_count=1&id=607959748338)  |
 | 散热器  | RDK X3 Module| 微雪   | CM4-HEATSINK-B           | 散热器                       | [购买链接](https://www.waveshare.net/shop/CM4-HEATSINK-B.htm) |
 | 散热器  | RDK X3 Module| 微雪   | CM4-HEATSINK             | 散热器带风扇                 | [购买链接](https://www.waveshare.net/shop/CM4-FAN-3007-5V.htm) |
-| Wi-Fi 天线|RDK X3<br/>RDK X3 Module | 微雪 | ORD-CM4-ANTENNA | SMA 天线 支持 2.4G/5G WiFi 频段 | [购买链接](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
-| 4G 通信模块 |RDK X3<br/>RDK X3 Module |  微雪 | SIM7600G-H 4G DTU | 工业级 4G 通信模块，支持 USB/UART/RS232/RS485<br/>接口，4G/3G/2G 网络及 GNSS 定位 | [购买链接](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
+| Wi-Fi 天线|RDK X3<br/>RDK X3 Module | 微雪 | ORD-CM4-ANTENNA | SMA 天线 支持 2.4G/5G Wi-Fi 频段 | [购买链接](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
+| 4G 通信模块 |RDK X3<br/>RDK X3 Module |  微雪 | SIM7600G-H 4G DTU | 工业级 4G 通信模块，支持 USB/UART/RS-232/RS-485<br/>接口，4G/3G/2G 网络及 GNSS 定位 | [购买链接](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
 | 外壳 | RDK X3 | 微雪 | RDK-Case-A| RDK X3 专用铝合金条纹散热外壳机箱<br/>内置鳍片式独立散热器 | [购买链接](https://www.waveshare.net/shop/RDK-Case-A.htm)  |
 | 板级连接器 | 广濑   | DF40C-100DS-0.4V(51)     | 接口板连接器                 | N/A                                                          |
 
@@ -96,8 +97,8 @@ import DocScope from '@site/src/components/DocScope';
 | 类型 | 供应商 | 型号 | 描述 | 购买链接 |
 | --- | --------- | -------- | --------------- | --------- |
 | 电源 | 微雪 | PSU-27W-USB-C-CN-B | Type-C 接口 5V/5A 定制电源 | [购买链接](https://www.waveshare.net/shop/PSU-27W-USB-C-CN-B.htm)  |
-| Wi-Fi 天线 | 微雪 | ORD-CM4-ANTENNA | SMA 天线 支持 2.4G/5G WiFi 频段 | [购买链接](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
-| 4G 通信模块 | 微雪 | SIM7600G-H 4G DTU | 工业级 4G 通信模块，支持 USB/UART/RS232/RS485 接口，4G/3G/2G 网络及 GNSS 定位 | [购买链接](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
+| Wi-Fi 天线 | 微雪 | ORD-CM4-ANTENNA | SMA 天线 支持 2.4G/5G Wi-Fi 频段 | [购买链接](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
+| 4G 通信模块 | 微雪 | SIM7600G-H 4G DTU | 工业级 4G 通信模块，支持 USB/UART/RS-232/RS-485 接口，4G/3G/2G 网络及 GNSS 定位 | [购买链接](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
 | 4G 通信模块 | 微雪 | SIM7600G-H 4G DONGLE | 工业级 4G 通信模块，支持 USB/UART 接口，4G/3G/2G 网络及 GNSS 定位 | [购买链接](https://www.waveshare.net/shop/SIM7600G-H-4G-DONGLE.htm)  |
 | 外壳 | 地瓜机器人 | RDK X5 Case | 全金属黑色外壳 | [购买链接](https://item.taobao.com/item.htm?abbucket=11&id=623862263232&mi_id=0000TakHYTmsuMbPUMYV_dByLYk8Z3qEoQjHCjwjgpyQD58&ns=1&priceTId=213e032717694105383204838e131d&skuId=5633976856940&spm=a21n57.1.hoverItem.8&utparam=%7B%22aplus_abtest%22%3A%224d58468e1aea4fb2bc2fb94fb4afe5db%22%7D&xxc=taobaoSearch)  |
 | 外壳 | 亚博智能 | RDK X5 外壳 | 全金属黑色外壳 | [购买链接](https://item.taobao.com/item.htm?abbucket=11&id=623862263232&mi_id=0000TakHYTmsuMbPUMYV_dByLYk8Z3qEoQjHCjwjgpyQD58&ns=1&priceTId=213e032717694105383204838e131d&skuId=5633976856940&spm=a21n57.1.hoverItem.8&utparam=%7B%22aplus_abtest%22%3A%224d58468e1aea4fb2bc2fb94fb4afe5db%22%7D&xxc=taobaoSearch)  |
@@ -149,14 +150,14 @@ MIPI DSI 屏幕在使用前需要驱动适配，已支持的 MIPI DSI 屏幕型�
 
 | 类型 | 供应商 | 型号 | 描述 | 分辨率 | 购买链接 | 使用指南 |
 | --- | --------- | -------- | --------------- | --------- | --------- | --------- |
-| MIPI | 微雪 | 2.8 英寸 MIPI LCD | IPS 全贴合电容触控屏 | 480×640 | [购买链接](https://www.waveshare.net/shop/2.8inch-DSI-LCD.htm)  | [2.8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 3.4 英寸 MIPI LCD | 圆形电容触控屏 IPS 显示面板 十点触控 | 800×800 | [购买链接](https://www.waveshare.net/shop/3.4inch-DSI-LCD-C.htm)  | [3.4inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 4.3 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 800×480 | [购买链接](https://www.waveshare.net/shop/4.3inch-DSI-LCD.htm)  | [4.3inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 7 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1024×600 | [购买链接](https://www.waveshare.net/shop/7inch-DSI-LCD-C.htm)  | [7inchC DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 7.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 400×1280 | [购买链接](https://www.waveshare.net/shop/7.9inch-DSI-LCD.htm)  | [7.9inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 8 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/8inch-DSI-LCD-C.htm)  | [8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 10.1 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/10.1inch-DSI-LCD-C.htm)  | [10.1inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | 微雪 | 11.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 320×1480 | [购买链接](https://www.waveshare.net/shop/11.9inch-DSI-LCD.htm)  | [11.9inch DSI LCD](./display_use/display_rdkx5.md) |
+| MIPI | 微雪 | 2.8 英寸 MIPI LCD | IPS 全贴合电容触控屏 | 480×640 | [购买链接](https://www.waveshare.net/shop/2.8inch-DSI-LCD.htm)  | [2.8inch DSI LCD](./display_use/display_rdkx5.md#28inch-dsi-lcd) |
+| MIPI | 微雪 | 3.4 英寸 MIPI LCD | 圆形电容触控屏 IPS 显示面板 十点触控 | 800×800 | [购买链接](https://www.waveshare.net/shop/3.4inch-DSI-LCD-C.htm)  | [3.4inch DSI LCD](./display_use/display_rdkx5.md#34inch-dsi-lcd) |
+| MIPI | 微雪 | 4.3 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 800×480 | [购买链接](https://www.waveshare.net/shop/4.3inch-DSI-LCD.htm)  | [4.3inch DSI LCD](./display_use/display_rdkx5.md#43inch-dsi-lcd) |
+| MIPI | 微雪 | 7 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1024×600 | [购买链接](https://www.waveshare.net/shop/7inch-DSI-LCD-C.htm)  | [7inchC DSI LCD](./display_use/display_rdkx5.md#7inchc-dsi-lcd) |
+| MIPI | 微雪 | 7.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 400×1280 | [购买链接](https://www.waveshare.net/shop/7.9inch-DSI-LCD.htm)  | [7.9inch DSI LCD](./display_use/display_rdkx5.md#79inch-dsi-lcd) |
+| MIPI | 微雪 | 8 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/8inch-DSI-LCD-C.htm)  | [8inch DSI LCD](./display_use/display_rdkx5.md#8inch-dsi-lcd) |
+| MIPI | 微雪 | 10.1 英寸 MIPI LCD | 电容触控屏 IPS 广视角 | 1280×800 | [购买链接](https://www.waveshare.net/shop/10.1inch-DSI-LCD-C.htm)  | [10.1inch DSI LCD](./display_use/display_rdkx5.md#101inch-dsi-lcd) |
+| MIPI | 微雪 | 11.9 英寸 MIPI LCD | 电容触控屏 IPS 广视角 超长屏幕 | 320×1480 | [购买链接](https://www.waveshare.net/shop/11.9inch-DSI-LCD.htm)  | [11.9inch DSI LCD](./display_use/display_rdkx5.md#119inch-dsi-lcd) |
 
 ### 转接板
 
@@ -204,7 +205,7 @@ MIPI DSI 屏幕在使用前需要驱动适配，已支持的 MIPI DSI 屏幕型�
 
 :::tip 💡 使用提示
 
-1. **分辨率切换**: IMX477 从 1080P 分辨率切换至其它分辨率需要进行手动复位，使用 RDK X3 时可以在板端执行`hobot_reset_camera.py`完成复位操作。
+1. **分辨率切换**: IMX477 从 1080P 分辨率切换至其它分辨率需要进行手动复位，使用 RDK X3 时可以在板端执行 `hobot_reset_camera.py` 完成复位操作。
 
 2. **多路输出**: 支持摄像头多组不同分辨率输出，最多支持 4 组缩小，1 组放大，缩放区间为摄像头原始分辨率的 1/8~1.5 倍之间。
 

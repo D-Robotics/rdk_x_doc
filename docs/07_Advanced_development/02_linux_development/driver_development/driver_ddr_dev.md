@@ -41,25 +41,25 @@ FAIL：测试完成后，DUT 功能出现损坏或功能失效，或未达到指
 
 3、解压测试文件
 
-```
+```bash
 tar -zxvf xj3_ddr_stress_gcc9.3.tar.gz 
 ```
 
 4、给 xj3_ddr_stress 文件夹加权限
 
-```
+```bash
  chmod 777 xj3_ddr_stress 
 ```
 
 5、进入 cd xj3_ddr_stress 目录
 
-```
+```bash
 cd xj3_ddr_stress 
 ```
 
 6、设置 CPU 模式和降频温度
 
-```
+```bash
 # 若设备重启需再次配置这两条指令
 echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor 
 echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp
@@ -67,7 +67,7 @@ echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp
 
 7、执行压力测试脚本, 后台运行 cpu test 和 bpu test
 
-```
+```bash
 sh ./scripts/xj3-stress.sh
 ```
 
@@ -77,7 +77,7 @@ sh ./scripts/xj3-stress.sh
 
 9、cpu test log 存放目录在 /userdata/cpu-stress.log， 查看当前运行状态
 
-```
+```bash
 # 10s 会打印一次
 tail /userdata/cpu-stress.log
 ```
@@ -88,7 +88,7 @@ tail /userdata/cpu-stress.log
 
 10、bpu test log 存放在/userdata/bpu-stress.log，查看当前运行状态
 
-```
+```bash
 # 只要 log 在更新，就是在测试，默认一直运行
 tail /userdata/bpu-stress.log
 ```

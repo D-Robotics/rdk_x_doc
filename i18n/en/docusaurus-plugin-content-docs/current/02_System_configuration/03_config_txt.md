@@ -46,7 +46,7 @@ Supports device tree overlays, providing a more flexible way to adjust the devic
 dtoverlay=ion_resize,size=0x40000000
 ```
 
-[RDK X5] Use dtoverlay_spi5_spidev to add /dev/spidev5.0(Note: The CAN device has also received SPI5, so Spidev and CAN can only choose one from the other)
+[RDK X5] Use dtoverlay_spi5_spidev to add /dev/spidev5.0 (Note: CAN and spidev share SPI5. Enable only one of them at a time.)
 
 ```Shell
 dtoverlay=dtoverlay_spi5_spidev

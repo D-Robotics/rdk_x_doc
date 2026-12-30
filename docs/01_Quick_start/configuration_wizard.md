@@ -1,5 +1,7 @@
 ---
 sidebar_position: 3
+sidebar_versions: '>=3.0.0'
+sidebar_products: RDK X3, RDK X3 Module
 ---
 
 # 1.3 入门配置
@@ -14,7 +16,7 @@ sidebar_position: 3
 
 :::info 📋 配置前请先完成系统安装
 
-配置前请先完成系统安装，系统镜像下载请参考：[下载资源汇总](./download)
+配置前请先完成系统安装，系统镜像下载请参考：[下载资源汇总](./download.md)
 
 :::
 
@@ -56,7 +58,7 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="rdk-type">
 <TabItem value="desktop" label="Desktop">
 
-通过菜单栏找到`RDK Configuration` 项，点击打开。
+通过菜单栏找到 `RDK Configuration` 项，点击打开。
 
 ![image-20231127112029088](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/20250507-160737.jpg)
 
@@ -68,7 +70,7 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="server" label="Server">
 
-执行 `sudo srpi-config`命令进入配置菜单。选择 Interface Options -> SSH 项，根据提示选择使能或者关闭 `SSH` 服务。
+执行 `sudo srpi-config` 命令进入配置菜单。选择 Interface Options -> SSH 项，根据提示选择使能或者关闭 `SSH` 服务。
 
 ![image-20231127115009424](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/20250507-160737.jpg)
 
@@ -76,25 +78,25 @@ import TabItem from '@theme/TabItem';
 
 </Tabs>
 
-SSH 的使用请查看 [远程登录 - SSH 登录](./remote_login#ssh)。
+SSH 的使用请查看 [远程登录 - SSH 登录](./remote_login.md#ssh)。
 
 ## 开启 VNC 服务
 
 <Tabs groupId="rdk-type">
 <TabItem value="desktop" label="Desktop">
 
-通过菜单栏找到`RDK Configuration` 项，点击打开。
+通过菜单栏找到 `RDK Configuration` 项，点击打开。
 
 ![image-20231127112029088](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/20250507-160737.jpg)
 
-选择 Interface Options -> VNC 项，根据提示选择使能或者关闭`VNC` 服务。选择使能 `VNC` 时需要设置登录密码，密码必须是一个 8 位长度的由字符组成的字符串。
+选择 Interface Options -> VNC 项，根据提示选择使能或者关闭 `VNC` 服务。选择使能 `VNC` 时需要设置登录密码，密码必须是一个 8 位长度的由字符组成的字符串。
 
 ![image-20231127112202713](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/20250507-160744.jpg)
 
 </TabItem>
 </Tabs>
 
-VNC 的使用请查看 [远程登录 - VNC 登录](./remote_login#vnc-登录)。
+VNC 的使用请查看 [远程登录 - VNC 登录](./remote_login.md#vnc-登录)。
 
 ## 设置登录模式
 
@@ -110,7 +112,7 @@ VNC 的使用请查看 [远程登录 - VNC 登录](./remote_login#vnc-登录)。
 
 X5 系列板卡暂时不支持字符终端登录模式。
 
-通过菜单栏找到`RDK Configuration` 项，点击打开。选择 System Options -> Boot / Auto Login 项进入如下配置项。根据需求选择对应项。
+通过菜单栏找到 `RDK Configuration` 项，点击打开。选择 System Options -> Boot / Auto Login 项进入如下配置项。根据需求选择对应项。
 
 ![image-20231127112703844](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image-20231127112703844.png)
 
@@ -125,7 +127,7 @@ X5 系列板卡暂时不支持字符终端登录模式。
 1. 字符终端，自动登录
 2. 字符终端，用户手动登录
 
-执行 `sudo srpi-config`命令进入配置菜单。选择 System Options -> Boot / Auto Login 项进入如下配置项。根据需求选择对应项。
+执行 `sudo srpi-config` 命令进入配置菜单。选择 System Options -> Boot / Auto Login 项进入如下配置项。根据需求选择对应项。
 
 重启后生效。
 
@@ -137,9 +139,9 @@ X5 系列板卡暂时不支持字符终端登录模式。
 <Tabs groupId="rdk-type">
 <TabItem value="desktop" label="Desktop">
 
-通过菜单栏找到`RDK Configuration` 项，点击打开。选择 Localisation Options -> Locale 项进入如下配置。
+通过菜单栏找到 `RDK Configuration` 项，点击打开。选择 Localisation Options -> Locale 项进入如下配置。
 
-第一步：选择选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8`两项即可。回车确认进入下一步。
+第一步：选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 两项即可。回车确认进入下一步。
 
 ![image-20231127113356503](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image-20231127113356503.png)
 
@@ -158,9 +160,9 @@ X5 系列板卡暂时不支持字符终端登录模式。
 
 <TabItem value="server" label="Server">
 
-执行 `sudo srpi-config`命令进入配置菜单。选择 Localisation Options -> Locale 项进入如下配置。
+执行 `sudo srpi-config` 命令进入配置菜单。选择 Localisation Options -> Locale 项进入如下配置。
 
-第一步：选择选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8`两项即可。回车确认进入下一步。
+第一步：选择需要用到的语言环境（多选），一般选中 `en_US.UTF-8 UTF-8` 和 `zh_CN.UTF-8 UTF-8` 两项即可。回车确认进入下一步。
 
 ![image-20231127113356503](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image-20231127113356503.png)
 
@@ -210,7 +212,7 @@ sudo usermod -d /home/usertest -m usertest
 sudo passwd usertest
 ```
 
-最后将`/etc/lightdm/lightdm.conf.d/22-hobot-autologin.conf`文件中的 `autologin-user=sunrise` 改为`autologin-user=usertest`，更新自动登录的用户名称
+最后将 `/etc/lightdm/lightdm.conf.d/22-hobot-autologin.conf` 文件中的 `autologin-user=sunrise` 改为 `autologin-user=usertest`，更新自动登录的用户名称
 
 **增加新用户**
 

@@ -4,11 +4,11 @@ sidebar_position: 1
 
 # zip
 
-**zip 命令** 可以用来解压缩文件，或者对文件进行打包操作。zip 是个使用广泛的压缩程序，文件经它压缩后会另外产生具有`.zip`扩展名的压缩文件。
+**zip 命令** 可以用来解压缩文件，或者对文件进行打包操作。zip 是个使用广泛的压缩程序，文件经它压缩后会另外产生具有 `.zip` 扩展名的压缩文件。
 
 ## 语法说明
 
-```
+```text
 zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 ```
 
@@ -40,7 +40,7 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 - `-o`：使压缩文件的日期与最新条目相同。
 - `-q`：安静模式运行。
 - `-r`：递归到目录中。
-- `-s`：改变两次刷新之间的延迟时间，单位为秒（如果有小数，以毫秒为单位）。输入 0 值则系统将不断刷新，默认值是 5 秒。
+- `-s`：创建分卷压缩包并设置分卷大小。大小为数字，可跟单位：k（kB）、m（MB）、g（GB）或 t（TB），无单位时默认以 MB 为单位。例如 `zip -s 100m archive.zip file1 file2` 会生成 `archive.z01`、`archive.z02` 等分卷文件和 `archive.zip`。
 - `-T`：测试压缩文件的完整性。
 - `-u`：更新（只包含已更改或新的文件）。
 - `-v`：详细操作，打印版本信息。
@@ -52,18 +52,18 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 
 将 `/app` 这个目录下所有文件和文件夹打包为当前目录下的 `app.zip`：
 
-```
+```text
 zip -q -r app.zip /app
 ```
 
 如果在我们在 `/app` 目录下，可以执行以下命令：
 
-```
+```text
 zip -q -r app.zip *
 ```
 
 从压缩文件 `cp.zip` 中删除文件 `a.c`
 
-```
+```text
 zip -dv cp.zip a.c
 ```

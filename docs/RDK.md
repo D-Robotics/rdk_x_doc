@@ -18,7 +18,17 @@ import DocScope from '@site/src/components/DocScope';
 
 :::
 
-欢迎用户使用，具体方法请参考**系统烧录**章节。
+<DocScope products="RDK-X5">
+
+欢迎用户使用，具体方法请参考 [烧录概述](./01_Quick_start/system-burn/overview.md) 章节。
+
+</DocScope>
+
+<DocScope products="RDK-X3">
+
+欢迎用户使用，具体方法请参考 [系统烧录](/install_os) 章节。
+
+</DocScope>
 
 <DocScope products="RDK-X3">
 
@@ -29,7 +39,7 @@ import DocScope from '@site/src/components/DocScope';
      [旭日 X3 派 Ubuntu 镜像](https://archive.d-robotics.cc/downloads/os_images/)，选择 1.x.x 版本目录下的镜像<br/>
      [旭日 X3 派资料包](https://developer-legacy.d-robotics.cc/api/v1/static/fileData/X3%E6%B4%BE%E8%B5%84%E6%96%99%E5%8C%85_20220711175326.zip)<br/>
 
--  **RDK X3 Module**出厂已经烧写测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成[系统烧录](./01_Quick_start/install_os/rdk_x3_module/01_system_burn.md)章节。
+-  **RDK X3 Module**出厂已经烧录测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成 [系统烧录](./01_Quick_start/install_os/rdk_x3_module/01_system_burn.md) 章节。
 
 用户如需确认系统版本号，可通过该命令查询 `cat /etc/version`, 2.1.0 及以上版本可以通过 `rdkos_info` 命令查看具体的版本信息。
 :::
@@ -98,8 +108,19 @@ import DocScope from '@site/src/components/DocScope';
 **五、机器人应用开发**  
 向机器人厂商和生态开发者推出的机器人操作系统，旨在释放机器人场景的智能潜能，助力生态开发者和商业客户能够高效、便捷的进行机器人开发，打造具有竞争力的智能机器人产品。
 
+<DocScope products="RDK-X5">
+
 **六、应用开发指南**  
-包含了深度学习寻线小车、AMR 开发指南，大模型应用等多方面的应用开发指南。
+包含 [AMR 开发指南](./06_Application_case/amr.md)。
+
+</DocScope>
+
+<DocScope products="RDK-X3">
+
+**六、应用开发指南**  
+包含 [深度学习巡线小车](./06_Application_case/line_follower.md)。
+
+</DocScope>
 
 **七、进阶开发**  
 完整的介绍了硬件开发、系统开发、多媒体应用开发以及算法开发指南，涵盖了硬件设计，系统配置编译，多媒体使用与调试，算法训练与量化上板的开发流程，接口功能丰富，可以实现复杂、灵活的功能需求。
@@ -115,7 +136,7 @@ import DocScope from '@site/src/components/DocScope';
 
 ## 生态项目对接支持
 
-针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“地瓜生态项目对接中心”** 作为统一协同入口。
+针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“D-Robotics 生态项目对接中心”** 作为统一协同入口。
 
 当您涉及以下场景时，建议通过该入口提交项目信息：
 
@@ -133,8 +154,8 @@ import DocScope from '@site/src/components/DocScope';
 4. 问题闭环跟踪  
 5. 产品路线协同沟通（如涉及）  
 
-👉 项目对接入口：  
-[地瓜生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
+项目对接入口：
+[D-Robotics 生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
 
 :::note 说明
 本入口适用于明确的项目或商业落地需求。  
@@ -144,234 +165,6 @@ import DocScope from '@site/src/components/DocScope';
 
 
 
-<DocScope versions=">=3.5.0" products="RDK-X5">
-
 ## 版本发布记录
 
-### RDK X5
-
-<font color="red">注意事项：</font>
-
-- **设备出厂说明**
-设备出厂时已预装匹配的最新版 miniboot 固件，为保障硬件兼容性，严禁降级刷入旧版本固件；降级操作可能导致设备无法启动。
-- **固件升级指南**
-系统更新后，执行 rdk-miniboot-update 命令将系统镜像中的最新 miniboot 固件烧录至 NAND。
-- **升级校验机制**
-自 hobot-miniboot_3.0.3 版本起，rdk-miniboot-update 工具自动显示当前 NAND 固件版本与目标升级版本，以降低升级风险并确保操作安全。
-
-####  版本号：3.4.1
-
-1. 版本概述 (Overview)
-本次更新为 RDK X5 系统的一次重要更新。底层平台软件已全面对齐并同步至最新的 X5 SDK 1.1.1。相比上一版本（基于 X5 SDK 1.0.17），此次更新重点解决了启动稳定性和媒体链路问题，并对开发文档进行了重构。
-
-我们在完成深度的适配与系统裁剪后，将各项核心能力完整集成至 RDK OS，为开发者提供与最新 SDK 保持一致的更完善的平台支持。
-
-2. 新增功能 (New Features)
-
-- [LCD] 新增屏幕适配： 新增对 11.9 英寸微雪宽屏 的完整驱动支持，并修复了多个屏幕型号的触摸坐标漂移/异常问题。
-- [GPIO] PWM 增强： hobot-gpio 库现已支持 多路 PWM 配置，满足更复杂的电机控制需求。
-- [Doc] 文档重构： 全新重写《基础应用开发》章节，补充关键概念说明，丰富了示例代码与实操演示，大幅降低上手门槛。
-
-3. 系统与媒体优化 (System & Media Improvements)
-
-- [System] 启动稳定性增强： 针对底层 Bootloader 进行了深度优化，适配多品牌 SD/TF 卡，显著提高了冷启动与热重启的成功率。
-- [System] 音频配置优化： srpi-config 现已支持与 Ubuntu PulseAudio 通道同步切换，减少用户手动配置成本。
-- [Media] 媒体链路修复： 大规模修复了 ISP、VIO、编解码模块在特定异常场景下的稳定性问题；优化了 HDMI 对多分辨率显示器的兼容性。
-
-4. TogetheROS.Bot 组件更新
-
-- hobot_cv 修复： 修复了图像处理加速模块使用 VSE 硬件加速图像 Resize 时可能出现的 Bug。
-- hobot_dnn 修复： 修正了板端模型推理框架统计“推理延迟”数值错误的问题，性能分析更准确。
-- ROS 组件修复： 修复了 MIPI Cam 和算法模块 ros component so 安装路径错误导致运行时加载失败的问题。
-- hobot_codec 优化： 优化了图像编解码模块配置，删除了无效参数，并新增用于 Debug 的配置项。
-
-####  TROS 算法升级 2.4.3 & 版本号：3.3.3
-
-- 新增 御光-SC132GS 双目摄像头模组驱动
-- srpi-config 功能增强：支持接口自动管脚复用，新增 MIPI 屏幕选择
-- GPU 桌面稳定性提升
-- Wi-Fi 驱动升级至 2025_0410，提升无线稳定性
-- 闪连接口增强：
-- - 支持在 macOS 上使用
-- - 新增 RDK Studio 链接 U 盘功能
-- hobot-dnn-rdkx5 与 hobot-vio-rdkx5 库已发布至 PyPI
-- Bug 修复
-
-TROS V2.4.3
-
-- 单目 MIPI 图像采集支持启动多路图像采集。
-- 双目 MIPI 图像采集支持 sc132gs 双目相机。
-
-####  版本号：3.3.1
-
-新功能
-
-- 支持普通内核，实时内核切换；
-- 支持 CPU,GPU 桌面切换,默认 CPU 桌面;
-- 上电后一段时间内，根据所在地自动切换成官方源和清华源；
-- 支持通过桌面来配置 wifi 热点；
-- 支持通过桌面来配置有线网络；
-- 适配新硬件 X5_MD_V1P1，X5_MD_V1P0；
-- rdk-miniboot-update 限制烧录旧版本 miniboot；
-- 支持配置降频温度和关机温度；
-- deb 包 包含 github 提交信息；
-
-修复
-
-- 修复 8G 板卡，内存减少 2G 的问题，需要更新 miniboot；
-- 优化 can 通信，支持高速双向通信；
-- 更正引脚电压域和驱动强度配置；
-- 修复 X5 MD emmc 系统无法使用 rdk-backup 进行备份的问题；
-- 修复休眠唤醒异常；
-- 修补其他系统和示例 BUG；
-
-####  TROS 算法升级 & 版本号：3.2.3
-
-镜像更新
-
-- **20250610** 更新 ROS 仓库 GPG 签名密钥；支持[实时内核切换](./Advanced_development/linux_development/realtime_kernel#x5-系列板卡)；集成了最新版的 iniboot 固件，使用 rdk-miniboot-update 命令烧录 nand 后，会释放更多内存给系统。
-- **20250604** 修复了配置幻尔载板系统启动失败的问题。
-
-系统层更新
-
-- **桌面显示优化** Ubuntu 桌面支持 3D GPU 加速渲染，视觉体验更流畅。
-- **音频子板适配新增** 支持 微雪 WM8960 Audio HAT 与 幻尔载板，加快语音方案集成效率。
-- **WIFI 驱动升级** 增强弱信号环境下连接稳定性，优化休眠/唤醒过程中的自动重连机制。
-- **Sensor 采集框架支持扩展** 集成 V4L2 框架，已适配：imx477，ov5647，imx219，更多 Sensor 支持持续更新中。
-- **网络与远程优化** 默认切换至 iptables legacy 模式，VNC 显示流畅性提升，远程桌面不卡顿。
-- **接口增强** CAN 接口稳定性优化，解决高速数据丢包问题。srpi-config 工具新增 Uart7 支持，提升串口扩展能力。
-- **存储兼容性优化** 提升对 SD 卡的兼容性，适配更多存储卡型号。
-
-应用层更新
-
-- **语音能力增强** 新增 ASR 语音识别方案，语音算法开发更高效。
-- **双目深度算法升级** 深度估计算法优化，检测速度与精度全面提升。
-- **多模态示例集成** 内置端侧大模型多模态示例，3 分钟快速构建自定义应用方案。
-
-####  双目算法升级 & 版本号：3.1.1
-
-**核心功能亮点：**
-
-- **系统备份** 全新 rdk-backup 工具，一键备份当前系统，轻松生成可烧录镜像。[rdk-backup 介绍](./Appendix/rdk-command-manual/cmd_rdk-backup)。
-- **配置管理** 支持使用 config.txt 配置 40pin 引脚在 U-Boot 阶段的初始化状态，提升系统启动稳定性。
-- **触摸屏增强** 新增双击和长按操作，长按模拟右键，屏幕控制更加灵活。
-- **设备树覆盖支持** 增加 1_wire 设备树覆盖（dtoverlay）示例，为定制硬件连接提供更多选择。
-- **双目算法升级**  StereoNet 深度算法升级，显著提升深度效果；新增 ZED 相机支持，实现双目图像采集，搭配 StereoNet 轻松构建智能视觉系统。
-- **全新应用方案：智能视频盒子** hobot_rtsp_client：支持 RTSP 拉流、解码、智能推理，并通过 Web 界面展示推理结果，快速集成边缘 AI 解决方案。
-- **开放词汇检测方案：DOSOD** hobot_dosod：基于地瓜自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活。
-
-**问题修复与优化：**
-
-- 模型导入修复：解决 efficientnasnet_m_300x300_nv12.bin 模型导入异常问题。
-- 兼容性提升：优化 SD 卡协议支持，提升兼容性。
-- 显示修复：修复竖屏显示导致的黑屏问题。
-- 后处理优化：dnn_node 修复 YOLOv8-seg 后处理 box 越界崩溃问题。
-- 帧率统计修复：hobot_codec 修复帧率计算错误。
-- 无效文件清理：hobot_stereonet_utils 删除无法启动的 launch 文件。
-- MIPI 摄像头修复：解决多路 I2C 检测问题，增加 LPWM 开关配置。
-
-#### 版本号：3.1.0
-
-新增功能：
-- 增加按键休眠和唤醒功能;
-- 开放 40Pin 第二功能；
-
-优化改进：
-- 修复 BUG；
-- 修正 can 频率 异常；
-- 支持更多 sensor 和分辨率；
-
-<font color="red">注意事项：</font>
-
-- 旧版本使用`apt update && apt upgrade`升级到该版本时，需要先卸载`tros-humble-stereonet-model`，再安装`tros-humble-hobot-stereonet`包。
-```shell
-sudo apt-get remove tros-humble-stereonet-model
-sudo dpkg --remove --force-all tros-humble-stereonet-model
-sudo apt install -y tros-humble-hobot-stereonet
-```
-
-
-#### 版本号：3.0.1
-
-新增功能：
-- 提供 Server 版本固件；
-- 支持 7 款 微雪 MIPI DSI LCD 屏幕的桌面显示和触控;
-- 支持非 root 用户执行示例程序；
-
-优化改进：
-
-- 修复 BUG；
-- 支持更多 sensor 和分辨率；
-- 优化高分辨率显示稳定性；
-
-#### 版本号：3.0.0
-
-首次发布的 RDK X5 固件，基于 Ubuntu 22.04，提供丰富的多媒体示例，算法示例，支持多种应用场景的机器人应用开发。
-
-</DocScope>
-
-<DocScope versions=">=3.0.0" products="RDK X3">
-
-## 版本发布记录
-
-### RDK X3
-
-#### 版本号：3.0.0
-
-新增功能：
-
-- 支持 ubuntu 22.04
-
-#### 版本号：2.1.0
-
-新增功能：
-
-- 完善 srpi-config 系统配置工具，支持 Wi-Fi 连接，开/关 SSH、VNC，使能/禁用 40pin 上的外设总线，本地化语言配置，设置 CPU 超频，设置 ION 内存大小等系统配置。
-- 支持了/boot/config.txt 系统配置文件，支持设置 dtoverlay、cpu 超频、io 启动状态配置等选项。
-- 添加 yolov5s v6/v7 模型示例。
-
-优化改进：
-
-- 支持在 hdmi 显示器上输出启动日志和进入用户命令行，方便用户使用。
-- 支持更多的 hdmi 显示分辨率，极大的增强了兼容性。
-- 优化了 Desktop 和 server 版本的预装软件清单，删除冗余项，补充必要软件，如添加 vlc。
-- 优化了 Desktop 菜单栏的布局，精简选项。
-- 默认开启蓝牙功能。
-- 增加后处理的 C++接口，提高后处理效率。
-- 使用 udisk2 自动挂载 U 盘，解决 NTFS 文件系统自动挂载后不能访问的问题。
-- 支持用户保留 vnc 密码文件。
-- VNC 服务默认不自动开启，可以减少系统的资源消耗。用户可以通过 srpi-config 工具打开。
-- RDK X3 v2.1 和 RDK Module 开发板 CPU 正常模式下最高运行在 1.5GHz 频率，超频后最高运行频率 1.8GHz
-
-问题修复：
-
-- 删除 Wi-Fi 驱动的冗余内核日志。
-- 修改 apt 源域名为 archive.d-robotics.cc
-
-其他更新：
-
-- 支持 chromium 浏览器，用户可以使用 `sudo apt install chromium` 安装使用。
-
-#### 版本号：2.0.0
-
-这次发布带来了许多令人期待的功能和改进，旨在提供更好的开发体验和更广泛的应用场景支持。以下是本次版本发布的主要亮点：
-
-开放源代码：
-
-- 我们完全开放了操作系统的源代码，包括系统核心模块和功能模块的源代码。开发者可以自由地查看和修改源代码，为定制化和优化提供了更大的灵活性。
-- 详细的代码文档和注释将提供给开发者，以帮助他们更好地理解和使用源代码。
-- 我们欢迎开发者通过开源社区参与代码贡献和讨论，共同推动操作系统的改进和优化，源码在 [D-Robotics](https://github.com/D-Robotics) 上维护。
-
-支持 RDK X3 Module：
-
-- 我们引入了全新的核心板开发者套件，RDK X3 Module。
-- RDK X3 Module 拥有更小的尺寸，并兼容树莓派 CM4 接口。
-- 开发者可以根据需求选择适配的第三方载板，从而扩展核心板的功能和应用场景。
-
-其他更新：
-
-- 我们对已有功能进行了优化，修复了已知问题和漏洞，提升了操作系统的稳定性和性能。
-- 修订了文档和帮助文档，提供更全面、准确的技术资料和指南。
-- 我们提供了更低层的 API，方便开发者进行二次开发和集成，使其能够更加灵活地定制软件。
-
-</DocScope>
+各版本的完整更新说明请参见 [RDK X 系列历史发布](./10_Release_Note/01_release_note.md)。

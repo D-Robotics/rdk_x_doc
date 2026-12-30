@@ -8,7 +8,7 @@ sidebar_position: 3
 语义分割示例是一组位于 `/app/pydev_demo/03_instance_segmentation_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行语义分割任务。这些示例基于不同的神经网络模型实现语义分割功能。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 .
 ├── 01_unetmobilenet
@@ -19,17 +19,17 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 两个示例均实现了语义分割的效果，但二者效果不同，这里给出两个模型的效果展示。
 ### unetmobilenet 效果展示
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_unetmobilenet.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_unetmobilenet.png)
 
 ### yolov11 效果展示
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_yolov11.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_yolov11.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -37,7 +37,7 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 
 进入到 `/app/pydev_demo/03_instance_segmentation_sample/` 位置，可以看到包含了两个示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample# tree
 .
 ├── 01_unetmobilenet
@@ -55,7 +55,7 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample# tree
 ### 编译以及运行
 Python 示例无需编译，直接运行即可：
 
-```
+```bash
 cd /app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet
 python unet_mobilenet.py 
 
@@ -67,7 +67,7 @@ python ultralytics_yolo11_seg.py
 
 #### UNetMobileNet 执行效果
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet# python unet_mobilenet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)! soc info(x5)
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -91,7 +91,7 @@ unet_mobilenet_1024x2048_nv12:
 
 #### YOLOv11 实例分割执行效果
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample/02_ultralytics_yolo11_seg# python ultralytics_yolo11_seg.py
 [BPU_PLAT]BPU Platform Version(1.3.6)! soc info(x5)
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -153,7 +153,7 @@ yolo11n_seg_bayese_640x640_nv12:
 
 本部分介绍语义分割示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向。由于两个示例的架构大致相同，这里给出一个软件架构图
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_software_arch.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载预编译的模型文件
@@ -165,12 +165,12 @@ yolo11n_seg_bayese_640x640_nv12:
 
 ### API 流程说明
 
-本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。由于两个示例采用的 API 接口有所不同，这里分别给出对应的 API 流程图。其中， `cv2.` 开头的是 OPENCV 的通用接口，`np.` 开头的是 Numpy 的通用接口，其余为地瓜自定义接口。
+本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。由于两个示例采用的 API 接口有所不同，这里分别给出对应的 API 流程图。其中， `cv2.` 开头的是 OPENCV 的通用接口，`np.` 开头的是 Numpy 的通用接口，其余为 D-Robotics 自定义接口。
 
 #### UNetMobileNet API 流程
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_unet_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_unet_sample_api_flow.png)
 </center>
 
 <!-- <center>
@@ -216,7 +216,7 @@ yolo11n_seg_bayese_640x640_nv12:
 #### YOLOv11 实例分割 API 流程
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_yolo11_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_yolo11_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

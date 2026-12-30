@@ -1,4 +1,5 @@
 ---
+description: "通过 40 针排针的 I2C 总线连接传感器和其他外设。"
 sidebar_position: 5
 ---
 
@@ -19,7 +20,7 @@ RDK X5 在 40PIN 上默认使能 I2C5（物理管脚号 3 和 5）和 I2C0（物
 
 </DocScope>
 
-请参阅 `/app/40pin_samples/test_i2c.py`了解如何使用 I2C 的详细信息。
+请参阅 `/app/40pin_samples/test_i2c.py` 了解如何使用 I2C 的详细信息。
 
 ## 测试方法
 

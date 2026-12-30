@@ -2081,7 +2081,7 @@ typedef struct HB_MIPI_DESERIAL_INFO_T {
 |      成员      | 含义                                         |
 | :------------: | :------------------------------------------- |
 |    bus_type    | 总线类型，0 是 i2c,1 是 spi                      |
-|    bus_num     | 总线号,根据具体板子硬件原理图确定，目前用的 5 |
+|    bus_num     | 总线号,根据具体开发板硬件原理图确定，目前用的 5 |
 | deserial_addr  | serdes 地址                                   |
 | physical_entry | 保留                                         |
 | deserial_name  | serdes 名字                                   |
@@ -2121,7 +2121,7 @@ typedef struct HB_MIPI_SNS_INFO_S {
 |      port      | 当前 sensor 的一个逻辑编号，必须从 0 开始                                      |
 |    dev_port    | 每路 sensor 操作的驱动节点，一个驱动支持多个节点。                           |
 |    bus_type    | 总线类型，0 是 i2c,1 是 spi                                                    |
-|    bus_num     | 总线号，根据具体板子硬件原理图确定,现在默认 i2c5                            |
+|    bus_num     | 总线号，根据具体开发板硬件原理图确定,现在默认 i2c5                            |
 |      fps       | 帧率                                                                       |
 |   resolution   | Sensor 的分辨率                                                             |
 |  sensor_addr   | sensor 地址                                                                 |
@@ -2922,11 +2922,11 @@ typedef enum HB_VIN_LENS_MOTOR_TYPE_E {
 
 | ISP 应用场景          | SIF_MCLK(MHz) |
 | :------------------- | :-----------: |
-| 8M 30fps 输入         |     326.4     |
-| 2M 30fps 2 路分时多工 |    148.36     |
-| 2M 30fps 1 路输入     |    102.00     |
-| 8M DOL2 30fps        |    544.00     |
-| 2M 15fps 4 路分时多工 |    148.36     |
+| 8M 30 fps 输入         |     326.4     |
+| 2M 30 fps 2 路分时多工 |    148.36     |
+| 2M 30 fps 1 路输入     |    102.00     |
+| 8M DOL2 30 fps        |    544.00     |
+| 2M 15 fps 4 路分时多工 |    148.36     |
 
 ### VPU CLK
 
@@ -2966,4 +2966,4 @@ VIN 错误码如下表：
 | -268565523 | HB_ERR_VIN_SWITCH_SNS_TABLE_FAIL | ISP 模式 linear\DOL 切换失败    |
 
 ## 参考代码
-VIN 部分示例代码可以参考，[get_sif_data](./multimedia_samples#get_sif_data)和[get_isp_data](./multimedia_samples#get_isp_data)。
+VIN 部分示例代码可以参考，[get_sif_data](./multimedia_samples.md#get_sif_data) 和 [get_isp_data](./multimedia_samples.md#get_isp_data)。

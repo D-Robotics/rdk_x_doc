@@ -64,7 +64,7 @@ RDK X3 Module 载板提供 CAM 0/1/2 三组 MIPI CSI 接口，可以满足 3 路
 | 4    | IMX477 | 1200W  | H:62  V:37 D:68  | 0x1a         |
 | 5    | OV5647 | 500W   | H:62  V:37 D:68  | 0x36         |
 
-上述 Camera 模组的购买方式可参考[购买链接](./accessory.md)。
+上述 Camera 模组的购买方式可参考 [购买链接](./accessory.md)。
 
 :::caution 注意
 重要提示：严禁在开发板未断电的情况下插拔摄像头，否则非常容易烧坏摄像头模组。
@@ -74,15 +74,15 @@ RDK X3 Module 载板提供 CAM 0/1/2 三组 MIPI CSI 接口，可以满足 3 路
 
 RDK X3 Module 载板提供一路 MIPI DSI 接口（接口 10），可以用于 LCD 显示屏等接入。接口采用 15pin FPC 连接器，可直接接入树莓派多款 LCD 显示屏。
 
-对于 MIPI DSI 接口的详细使用方法，可参考[MIPI DSI 显示屏使用](./display.md)。
+对于 MIPI DSI 接口的详细使用方法，可参考 [MIPI DSI 显示屏使用](./display.md)。
 
 ## USB 接口
 
-RDK X3 核心模组只支持一路 USB3.0 接口，因此载板通过外围电路及 USB HUB 扩展，实现了 4 路 USB3.0 Host 接口和 1 路 Micro USB2.0 Device 接口，满足用户对 USB 接口的多样需求，接口描述如下：
+RDK X3 核心模组只支持一路 USB3.0 接口，因此载板通过外围电路及 USB hub 扩展，实现了 4 路 USB3.0 Host 接口和 1 路 Micro USB2.0 Device 接口，满足用户对 USB 接口的多样需求，接口描述如下：
 
 | 接口类型            | 接口序号 | 接口数量 | 接口描述                  |
 | ------------------- | -------- | -------- | ------------------------- |
-| USB3.0 Type A Host  | 接口 3    | 4 路      | 用于 USB 外设接入           |
+| USB3.0 Type-A Host  | 接口 3    | 4 路      | 用于 USB 外设接入           |
 | Micro USB2.0 Device | 接口 7    | 1 路      | 用于 adb 调试、fastboot 烧录 |
 
 :::caution 注意
@@ -93,7 +93,7 @@ USB 主从模式切换完全由硬件电路实现，用户只需按照上表的�
 
 ## Micro SD 卡接口
 
-RDK X3 Module 载板提供一路 Micro SD 存储卡接口（接口 18）。推荐使用至少 8GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
+RDK X3 Module 载板提供一路 Micro SD 卡接口（接口 18）。推荐使用至少 8GB 容量的存储卡，以便满足 Ubuntu 操作系统及相关功能包的安装要求。
 
 :::caution 注意
 开发板使用中禁止热插拔 TF 存储卡，否则会造成系统运行异常，甚至造成存储卡文件系统损坏。
@@ -101,7 +101,7 @@ RDK X3 Module 载板提供一路 Micro SD 存储卡接口（接口 18）。推�
 
 ## 调试接口{#debug_uart}
 
-RDK X3 Module 载板提供一路调试（接口 15），硬件上通过`CH340`芯片将核心模组调试串口转换为 USB 接口，用户可使用该接口进行各种调试工作。电脑串口工具的参数需按如下方式配置：
+RDK X3 Module 载板提供一路调试（接口 15），硬件上通过 `CH340` 芯片将核心模组调试串口转换为 USB 接口，用户可使用该接口进行各种调试工作。电脑串口工具的参数需按如下方式配置：
 
 - 波特率（Baud rate）：921600
 - 数据位（Data bits）：8
@@ -109,7 +109,7 @@ RDK X3 Module 载板提供一路调试（接口 15），硬件上通过`CH340`�
 - 停止位（Stop bits）：1
 - 流控（Flow Control）：无
 
-通常情况下，用户第一次使用该接口时需要在电脑上安装 CH340 驱动，用户可搜索`CH340串口驱动`关键字进行下载、安装。
+通常情况下，用户第一次使用该接口时需要在电脑上安装 CH340 驱动，用户可搜索 `CH340串口驱动` 关键字进行下载、安装。
 
 ## 功能控制接口
 
@@ -144,8 +144,8 @@ RDK X3 Module 载板提供 IO 电平切换功能，用于控制 40pin header 电
 默认情况下，RDK X3 Module 核心模组固件、载板电平配置为 3.3V，如需要切换 IO 电平时，需要按如下步骤进行：
 
 1. 下载支持 1.8V 电平配置的启动固件，[固件下载地址](https://archive.d-robotics.cc/downloads/miniboot)。
-2. 使用官方烧录工具`hbupdate`，更新核心板启动固件，具体方法请参考[镜像烧录](../../../01_Quick_start/install_os/rdk_x3_module/01_system_burn.md)。
-3. 设备断电，使用跳线帽将`vref`、`1.8V`信号短接后重新上电。
+2. 使用官方烧录工具 `hbupdate`，更新核心板启动固件，具体方法请参考 [镜像烧录](../../../01_Quick_start/install_os/rdk_x3_module/01_system_burn.md)。
+3. 设备断电，使用跳线帽将 `vref`、`1.8V` 信号短接后重新上电。
 :::
 
 ## 40pin header 接口
@@ -155,5 +155,5 @@ RDK X3 Module 载板提供一组 40pin header 接口（接口 9），接口信�
 ![image-40pin-header](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/01_hardware_development/rdk_x3_module/image/rdk_x3_module/image-40pin-header.png)
 
 :::caution 注意
-默认情况下，RDK X3 Module 核心模组固件、载板电平配置为 3.3V，如需要切换 IO 电平时，请参考[IO 电平选择 header 接口](#io-电平切换接口)。
+默认情况下，RDK X3 Module 核心模组固件、载板电平配置为 3.3V，如需要切换 IO 电平时，请参考 [IO 电平选择 header 接口](#io-电平切换接口)。
 :::

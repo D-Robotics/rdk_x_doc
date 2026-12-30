@@ -60,31 +60,24 @@ function normalizePathTail(path) {
     .replace(/^\/en\//, '/');
 }
 
-function collectLabelMap(items, map = new Map()) {
-  if (!Array.isArray(items)) return map;
+function findBreadcrumbTrail(items, targetPathname, trail = []) {
+  if (!Array.isArray(items)) return null;
   for (const item of items) {
     const permalink = item?.href || item?.permalink || null;
-    if (permalink && item?.label) {
-      map.set(normalizePath(permalink), item.label);
-      map.set(normalizePathTail(permalink), item.label);
+    const matches =
+      permalink &&
+      (normalizePath(permalink) === normalizePath(targetPathname) ||
+        normalizePathTail(permalink) === normalizePathTail(targetPathname));
+    if (matches) {
+      return [...trail, item];
     }
     if (item?.type === 'category' && Array.isArray(item.items)) {
-      collectLabelMap(item.items, map);
+      const found = findBreadcrumbTrail(item.items, targetPathname, [
+        ...trail,
+        item,
+      ]);
+      if (found) return found;
     }
-  }
-  return map;
-}
-
-function resolveLabelFromMap(labelMap, href, fallbackPathname) {
-  if (href) {
-    const key = normalizePath(href);
-    const keyTail = normalizePathTail(href);
-    return labelMap.get(key) || labelMap.get(keyTail) || null;
-  }
-  if (fallbackPathname) {
-    const current = normalizePath(fallbackPathname);
-    const currentTail = normalizePathTail(fallbackPathname);
-    return labelMap.get(current) || labelMap.get(currentTail) || null;
   }
   return null;
 }
@@ -125,18 +118,19 @@ export default function DocBreadcrumbs() {
     return processSidebarItems(docsSidebar?.items, version, product);
   }, [docsSidebar?.items, version, product]);
 
-  const labelMap = useMemo(() => {
-    return collectLabelMap(processedSidebarItems, new Map());
-  }, [processedSidebarItems]);
-
+  // 面包屑按当前页在「筛选 + 扁平化 + 重排编号」后的侧边栏里回溯祖先链，
+  // 与侧边栏、页面标题共用同一份编号；只替换标签会留下被拍平的中间目录，
+  // 出现「上一级 1.5、当前页 1.4」这类错位。
   const scopedBreadcrumbs = useMemo(() => {
-    if (!breadcrumbs) return null;
-    return breadcrumbs.map((item, idx) => {
-      const isLast = idx === breadcrumbs.length - 1;
-      const mapped = resolveLabelFromMap(labelMap, item?.href, isLast ? pathname : null);
-      return mapped ? {...item, label: mapped} : item;
-    });
-  }, [breadcrumbs, labelMap, pathname]);
+    const trail = findBreadcrumbTrail(processedSidebarItems, pathname);
+    if (trail) {
+      return trail.map((item) => ({
+        label: item.label,
+        href: item.href || item.permalink || undefined,
+      }));
+    }
+    return breadcrumbs;
+  }, [processedSidebarItems, pathname, breadcrumbs]);
 
   if (!scopedBreadcrumbs) {
     return null;

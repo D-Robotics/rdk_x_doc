@@ -8,7 +8,7 @@ sidebar_position: 13
 
 ## 驱动代码
 
-```
+```text
 drivers/rtc/rtc-pcf8563.c
 ```
 

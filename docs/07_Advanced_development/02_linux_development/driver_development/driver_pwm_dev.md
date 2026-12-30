@@ -29,7 +29,7 @@ Device Drivers
 
 ### DTS 节点配置
 
-在`hobot-xj3.dtsi`这个文件里面有`pwm`和`lpwm`的配置，一般来讲不需要做任何修改。
+在 `hobot-xj3.dtsi` 这个文件里面有 `pwm` 和 `lpwm` 的配置，一般来讲不需要做任何修改。
 
 ```c
 /* arch/arm64/boot/dts/hobot/hobot-xj3.dtsi */
@@ -66,7 +66,7 @@ pwm_c0: pwm@0xA500D000 {
 ...
 ```
 
-当需要使能对应串口的时候，可以到对应的板级文件修改，这里以`hobot-x3-sdb_v4.dts`为例，使能`pwm0-2`、`pwm3-5`。
+当需要使能对应串口的时候，可以到对应的板级文件修改，这里以 `hobot-x3-sdb_v4.dts` 为例，使能 `pwm0-2`、`pwm3-5`。
 
 ```c
 /* arch/arm64/boot/dts/hobot/hobot-x3-sdb_v4.dts */
@@ -88,7 +88,7 @@ pwm_c0: pwm@0xA500D000 {
 
 ## 测试
 
-用户可以使用如下脚本进行`pwm`功能测试，并进行信号测量，验证`pwm`工作是否正常。
+用户可以使用如下脚本进行 `pwm` 功能测试，并进行信号测量，验证 `pwm` 工作是否正常。
 
 ```shell
 echo 8 8 8 8  > /proc/sys/kernel/printk

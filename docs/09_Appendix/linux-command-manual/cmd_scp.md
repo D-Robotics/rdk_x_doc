@@ -6,13 +6,13 @@ sidebar_position: 1
 
 Linux scp 命令用于 Linux 之间复制文件和目录。
 
-scp 是 secure copy 的缩写, scp 是 linux 系统下基于 ssh 登陆进行安全的远程文件拷贝命令。
+scp 是 secure copy 的缩写, scp 是 linux 系统下基于 ssh 登录进行安全的远程文件拷贝命令。
 
 scp 是加密的，[rcp](https://www.runoob.com/linux/linux-comm-rcp.html) 是不加密的，scp 是 rcp 的加强版。
 
 ## 语法说明
 
-```
+```bash
 scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
             [-J destination] [-l limit] [-o ssh_option] [-P port]
             [-S program] source ... target
@@ -20,12 +20,12 @@ scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
 
 简易写法:
 
-```
+```bash
 scp [option] file_source file_target 
 ```
 
 - **file_source**：指定要复制的源文件。
-- **file_target**：目标文件。格式为`user@host：filename`（文件名为目标文件的名称）。
+- **file_target**：目标文件。格式为 `user@host：filename`（文件名为目标文件的名称）。
 
 ## 选项说明
 
@@ -53,7 +53,7 @@ scp [option] file_source file_target
 
 命令格式：
 
-```
+```bash
 scp local_file remote_username@remote_ip:remote_folder 
 或者 
 scp local_file remote_username@remote_ip:remote_file 
@@ -68,7 +68,7 @@ scp local_file remote_ip:remote_file
 
 应用实例：
 
-```
+```bash
 scp /home/sunrise/test.c root@192.168.1.10:/userdata 
 scp /home/sunrise/test.c root@192.168.1.10:/userdata/test_01.c
 scp /home/sunrise/test.c 192.168.1.10:/userdata
@@ -77,7 +77,7 @@ scp /home/sunrise/test.c 192.168.1.10:/userdata/test_01.c
 
 复制目录命令格式：
 
-```
+```bash
 scp -r local_folder remote_username@remote_ip:remote_folder 
 或者 
 scp -r local_folder remote_ip:remote_folder 
@@ -88,12 +88,12 @@ scp -r local_folder remote_ip:remote_folder
 
 应用实例：
 
-```
+```bash
 scp -r /home/sunrise/app/ root@192.168.1.10:/userdata/app/ 
 scp -r /home/sunrise/app/ 192.168.1.10:/userdata/app/ 
 ```
 
-上面命令将本地 `app` 目录复制到远程`/userdata/app/`目录下。
+上面命令将本地 `app` 目录复制到远程 `/userdata/app/` 目录下。
 
 **从远程复制到本地**
 
@@ -105,4 +105,4 @@ scp -r /home/sunrise/app/ 192.168.1.10:/userdata/app/
 scp sunrise@192.168.1.10:/userdata/log.log /home/sunrise/
 ```
 
-从 192.168.1.10 机器上的`/userdata/`的目录中下载`log.log` 文件到本地`/home/sunrise/`目录中。
+从 192.168.1.10 机器上的 `/userdata/` 的目录中下载 `log.log` 文件到本地 `/home/sunrise/` 目录中。

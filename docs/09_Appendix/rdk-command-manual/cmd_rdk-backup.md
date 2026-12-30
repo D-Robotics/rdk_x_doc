@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## 语法说明
 
-```
+```bash
 sudo rdk-backup [dir]
 ```
 
@@ -20,7 +20,7 @@ sudo rdk-backup [dir]
 
 使用前需要先联网，rdk-backup 执行过程中会下载安装所需的工具
 
-```
+```bash
 sudo rdk-backup
 ```
 

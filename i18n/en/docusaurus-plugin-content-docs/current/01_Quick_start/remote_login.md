@@ -3,14 +3,18 @@ sidebar_position: 4
 ---
 # 1.4 Remote Login
 
-This chapter is intended to introduce users who need to remotely access the development board through their personal computer (PC) on how to remotely login via serial port, RDK Studio and network (VNC, SSH) methods.
+```mdx-code-block
+import DocScope from '@site/src/components/DocScope';
+```
+
+This chapter shows you how to log in to the development board from a computer through a serial port, RDK Studio, or the network (VNC, SSH).
 
 :::tip
 
-Before remote login via network, the development board needs to be connected to the network via wired Ethernet or wireless WiFi, and the IP address needs to be configured:
+Before remote login via network, the development board needs to be connected to the network via wired Ethernet or wireless Wi-Fi, and the IP address needs to be configured:
 
-- Wired Ethernet: The development board defaults to static IP mode. For the IP address, refer to the [Network Status Confirmation](#network-status-confirmation) section.
-- Wireless WiFi: The development board's IP address is generally assigned by the router and can be viewed in the device command line using the `ifconfig` command for the wlan0 network.
+- Wired Ethernet: The development board defaults to static IP mode, with IP address `192.168.127.10`, netmask `255.255.255.0`, and gateway `192.168.127.1`. For details, refer to the [Network Status Confirmation](#network-status-confirmation) section.
+- Wireless Wi-Fi: The development board's IP address is generally assigned by the router and can be viewed in the device command line using the `ifconfig` command for the wlan0 network.
 
 :::
 
@@ -19,7 +23,19 @@ Before remote login via network, the development board needs to be connected to 
 
 Video: https://www.youtube.com/watch?v=dYV5nw_PDMw&list=PLSxjn4YS2IuFUWcLGj2_uuCfLYnNYw6Ld&index=16
 
-Before using serial port login, it is necessary to confirm that the serial port cable of the development board is correctly connected to the computer. Refer to the [Serial Port Debugging](/hardware_introduction) chapter to verify the serial connection.
+Before using serial port login, it is necessary to confirm that the serial port cable of the development board is correctly connected to the computer. For the connection method, refer to the debug serial port section of the corresponding board:
+
+<DocScope versions=">= 3.0.0" products="RDK-X3">
+
+- [RDK X3 Debug UART](../01_Quick_start/hardware_introduction/rdk_x3.md#debug_uart)
+
+</DocScope>
+
+<DocScope versions=">= 3.5.0" products="RDK-X5">
+
+- [RDK X5 Debug Serial Port](../01_Quick_start/hardware_introduction/rdk_x5.md#debug_uart)
+
+</DocScope>
 
 Serial port login requires a PC terminal tool. The commonly used tools are `PuTTy`, `MobaXterm`, etc. Users can select their terminal tool according to their own preferences, as the port configuration process is similar for different tools. Below is an example with `MobaXterm` to explain the process of creating a new serial port connection:
 
@@ -109,7 +125,7 @@ Before using remote login, it is necessary to confirm that the computer and deve
 
 Configure the IP address of the computer to be on the same subnet as the development board. For example, the development board: `192.168.127.10` and the computer: `192.168.127.100`. Assigning an IP address depends on the Operating System of the computer. Taking the WIN10 system as an example, the method to modify the static IP of the computer is as follows:
 
-![image-setstaticip-en](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-setstaticip-en.png)
+![image-setstaticip-en](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-setstaticip-en.png)
 
 If you want to configure the wired network of the development board to obtain IP dynamically via DHCP mode, please refer to the [Wired Network](../02_System_configuration/01_network_bluetooth.md) chapter for configuration.
 
@@ -122,7 +138,10 @@ Video: https://www.youtube.com/watch?v=whwi7O2XBKs&list=PLSxjn4YS2IuFUWcLGj2_uuC
 This section is for users using the Ubuntu Desktop system version, and it explains how to use "VNC Viewer" to achieve remote desktop login. "VNC Viewer" is a graphical desktop sharing software that allows you to remotely log in and control the desktop of the device on your computer. With this software, you can preview the system desktop of the development board on your computer screen and use your computer's mouse and keyboard for remote operation. By using VNC Viewer, you can achieve the same effect as local operation on the development board. You can download VNC Viewer from the following link: [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/).
 
 **Connect to the Development Board**
-Currently, VNC supports two connection methods: direct connection and cloud connection. Users can choose according to their own needs. This article recommends using the direct connection method. The connection steps are as follows:- Enter the IP address of the input device, for example: 192.168.127.10
+
+Currently, VNC supports two connection methods: direct connection and cloud connection. Users can choose according to their own needs. This article recommends using the direct connection method. The connection steps are as follows:
+
+- In VNC Viewer, enter the IP address of the development board, for example `192.168.127.10`. Press Enter to connect.
 
 ![image-20220610160658103](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-20220610160658103.png)
 

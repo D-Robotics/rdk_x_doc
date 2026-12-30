@@ -134,6 +134,16 @@ function findClosestVisiblePermalink(items, currentPathname) {
   return best || ordered[0]?.permalink || null;
 }
 
+function findVisiblePermalinkByTail(items, tail) {
+  const ordered = collectOrderedSidebarLinks(items, []);
+  for (const entry of ordered) {
+    if (entry?.permalink && normalizePathTail(entry.permalink) === tail) {
+      return entry.permalink;
+    }
+  }
+  return null;
+}
+
 function normalizePermalink(permalink) {
   if (!permalink) return '';
   return String(permalink)
@@ -290,6 +300,18 @@ function DocCategoryGeneratedIndexPageContent({categoryGeneratedIndex, displayTi
     const hasVisibleCards = Array.isArray(filteredItems) && filteredItems.length > 0;
     if (currentCategoryItems !== null || hasVisibleCards) {
       return;
+    }
+    // /install_os 已迁到 system-burn：在当前产品（如 RDK X5）下分类不可见时，
+    // 旧地址直接落到该产品可见的烧录概述，而不是按前缀兜底回首页。
+    if (normalizePathTail(location.pathname) === '/install_os') {
+      const burnOverview = findVisiblePermalinkByTail(
+        processedSidebarItems,
+        '/Quick_start/system-burn/overview',
+      );
+      if (burnOverview) {
+        history.replace(`${burnOverview}${location.search || ''}`);
+        return;
+      }
     }
     const nearestVisible =
       findClosestVisiblePermalink(processedSidebarItems, location.pathname) ||

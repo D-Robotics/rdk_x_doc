@@ -4,11 +4,11 @@ sidebar_position: 3
 
 
 
-## Accessories List
+# Accessories List
 
 The Certified Accessories List refers to third-party accessories that are officially endorsed by D-Robotics for the RDK X3 development board. It covers various categories such as basic components (power supply, enclosure, cooler), cameras, displays, and more. This list is regularly updated with additional model options being added over time.
 
-### Basic Accessories{#basic_accessories}
+## Basic Accessories{#basic_accessories}
 
 | Type | Supplier | Model | Description | Purchase Link |
 | --- | --------- | -------- | --------------- | --------- |
@@ -18,11 +18,11 @@ The Certified Accessories List refers to third-party accessories that are offici
 | Enclosure | WHEELTEC | N/A | Aluminum custom enclosure | [Buy Now](https://detail.tmall.com/item.htm?abbucket=2&id=670534732857&rn=0b151aa6abd5b8d65e5533b8259449f1&spm=a1z10.3-b-s.w4011-24713677160.27.ef207988tOY0c9&skuId=5004448047864)  |
 | Cooler | Waveshare | N/A | Fan expansion board for cooling | [Buy Now](https://www.waveshare.net/shop/X3-PI-FAN-HAT.htm)  |
 | Cooler | Yahboom | N/A | Mainboard fan with OLED display support | [Buy Now](https://detail.tmall.com/item.htm?de_count=1&id=607959748338)  |
-| Wi-Fi Antenna | Waveshare | ORD-CM4-ANTENNA | SMA antenna supporting 2.4G/5G WiFi bands | [Buy Now](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
-| 4G Communication Module | Waveshare | SIM7600G-H 4G DTU | Industrial-grade 4G communication module, supports USB/UART/RS232/RS485 interfaces, 4G/3G/2G networks and GNSS positioning | [Buy Now](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
+| Wi-Fi Antenna | Waveshare | ORD-CM4-ANTENNA | SMA antenna supporting 2.4G/5G Wi-Fi bands | [Buy Now](https://www.waveshare.net/shop/ORD-CM4-ANTENNA.htm)  |
+| 4G Communication Module | Waveshare | SIM7600G-H 4G DTU | Industrial-grade 4G communication module, supports USB/UART/RS-232/RS-485 interfaces, 4G/3G/2G networks and GNSS positioning | [Buy Now](https://www.waveshare.net/shop/SIM7600G-H-4G-DTU.htm)  |
 
 
-### Cameras
+## Cameras
 
 | Type | Supplier | Model | Description | Purchase Link |
 | --- | --------- | -------- | --------------- | --------- |
@@ -35,7 +35,7 @@ The Certified Accessories List refers to third-party accessories that are offici
 | USB | WHEELTEC | USB Camera | Metal case, 1080p USB camera | [Buy Now](https://detail.tmall.com/item.htm?abbucket=12&id=666156389569&ns=1&spm=a230r.1.14.1.13e570f3eFF1sJ&skuId=4972914294771)  |
 
 
-### Displays
+## Displays
 
 | Type | Supplier | Model | Description | Purchase Link |
 | --- | --------- | -------- | --------------- | --------- |
@@ -46,7 +46,7 @@ The Certified Accessories List refers to third-party accessories that are offici
 | MIPI | Waveshare | 4.3-inch MIPI LCD | 800x480 resolution, IPS wide viewing angle, MIPI DSI interface | [Buy Now](https://www.waveshare.net/shop/4.3inch-DSI-LCD.htm)  |
 
 
-### Interface Boards
+## Interface Boards
 
 
 | Type           | Supplier   | Model               | Description                                                  | Purchase Link                                                                 |

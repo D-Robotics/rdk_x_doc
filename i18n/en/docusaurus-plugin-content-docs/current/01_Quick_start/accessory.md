@@ -1,4 +1,5 @@
 ---
+description: "Cameras, displays, audio boards, and other accessories supported by the RDK boards."
 sidebar_position: 8
 ---
 
@@ -44,8 +45,8 @@ This section summarizes the third-party accessory list officially certified by D
 | Case | RDK X3|Switch Science | RDK X3 Case | Frosted black finish. The I/O interface and antenna area <br/>feature precision openings and are secured with four screws. | [Purchase Link](https://www.switch-science.com/products/9837?_pos=3&_sid=8abe13fe9&_ss=r)  |Japan region|
 | Heat Sink | RDK X3|Waveshare | N/A | Cooling fan expansion board | [Purchase Link](https://www.waveshare.com/x3-pi-fan-hat.htm)  |-|
 | Heat Sink | RDK X3 Module|Waveshare   | CM4-HEATSINK-B           | Heat sink                       | [Purchase Link](https://www.waveshare.com/cm4-heatsink-b.htm) |-|
-| Wi-Fi Antenna | RDK X3<br/>RDK X3 Module|Waveshare | ORD-CM4-ANTENNA | SMA antenna supporting 2.4G/5G WiFi bands | [Purchase Link](https://www.waveshare.com/catalogsearch/result/?q=ORD-CM4-ANTENNA)  |-|
-| 4G Communication Module | RDK X3<br/>RDK X3 Module|Waveshare | SIM7600G-H 4G DTU | Industrial-grade 4G communication module, <br/>supports USB/UART/RS232/RS485 interfaces, 4G/3G/2G networks and GNSS positioning | [Purchase Link](https://www.waveshare.com/catalogsearch/result/?q=SIM7600G-H+4G+DTU)  |-|
+| Wi-Fi Antenna | RDK X3<br/>RDK X3 Module|Waveshare | ORD-CM4-ANTENNA | SMA antenna supporting 2.4G/5G Wi-Fi bands | [Purchase Link](https://www.waveshare.com/catalogsearch/result/?q=ORD-CM4-ANTENNA)  |-|
+| 4G Communication Module | RDK X3<br/>RDK X3 Module|Waveshare | SIM7600G-H 4G DTU | Industrial-grade 4G communication module, <br/>supports USB/UART/RS-232/RS-485 interfaces, 4G/3G/2G networks and GNSS positioning | [Purchase Link](https://www.waveshare.com/catalogsearch/result/?q=SIM7600G-H+4G+DTU)  |-|
 | Carrier Board | RDK X3 Module|Waveshare   | CM4-IO-BASE-B            | Custom carrier board                   | [Purchase Link](https://www.waveshare.com/cm4-io-base-c.htm) |-|
 
 ### Cameras
@@ -90,8 +91,8 @@ This section summarizes the third-party accessory list officially certified by D
 | Case | Switch Science | RDK X5 Case | Metal black casing for effective heat dissipation, stable signal transmission, and plug-and-play functionality. <br/>Includes a mounting bracket compatible with the RDK X5 camera module and various other camera modules | [Purchase Link](https://www.switch-science.com/products/10501?_pos=3&_sid=c0f5a4285&_ss=r)  |Japan region|
 | Case | NTREX | RDK X5 Case | Metal black casing for effective heat dissipation, stable signal transmission, and plug-and-play functionality. <br/>Includes a mounting bracket compatible with the RDK X5 camera module and various other camera modules | [Purchase Link](https://www.devicemart.co.kr/goods/view?no=15763605)  |Korea region|
 | Case | Cytron | RDK X5 Case | Metal black casing for effective heat dissipation, stable signal transmission, and plug-and-play functionality. <br/>Includes a mounting bracket compatible with the RDK X5 camera module and various other camera modules | [Purchase Link](https://my.cytron.io/p-rdk-x5-metal-case-black)  |Southeast Asia Region|
-| Wi-Fi Antenna | Waveshare | ORD-CM4-ANTENNA | SMA antenna supporting 2.4G/5G WiFi bands | [Purchase Link](https://www.waveshare.com/ord-cm4-antenna.htm)  |-|
-| 4G Communication Module | Waveshare | SIM7600G-H 4G DTU | Industrial-grade 4G communication module, supports USB/UART/RS232/RS485 interfaces, 4G/3G/2G networks and GNSS positioning | [Purchase Link](https://www.waveshare.com/sim7600g-h-4g-dtu.htm?sku=21137)  |-|
+| Wi-Fi Antenna | Waveshare | ORD-CM4-ANTENNA | SMA antenna supporting 2.4G/5G Wi-Fi bands | [Purchase Link](https://www.waveshare.com/ord-cm4-antenna.htm)  |-|
+| 4G Communication Module | Waveshare | SIM7600G-H 4G DTU | Industrial-grade 4G communication module, supports USB/UART/RS-232/RS-485 interfaces, 4G/3G/2G networks and GNSS positioning | [Purchase Link](https://www.waveshare.com/sim7600g-h-4g-dtu.htm?sku=21137)  |-|
 | 4G Communication Module | Waveshare | SIM7600G-H 4G DONGLE | Industrial-grade 4G communication module, supports USB/UART interfaces, 4G/3G/2G networks and GNSS positioning | [Purchase Link](https://www.waveshare.com/sim7600g-h-4g-dongle.htm)  |-|
 | PoE Power Supply Module | Waveshare | RDK X5 PoE Module | Based on the 40PIN GPIO interface connection, compatible with IEEE 802.3af/at network standards, <br/>featuring a fully isolated switch-mode power supply (SMPS) design, equipped with an onboard high-speed active cooling fan and metal heat sink| [Purchase Link](https://www.waveshare.com/rdk-poe-module.htm)  |-|
 | PoE Power Supply Module | Switch Science | RDK X5 PoE Module | Based on the 40PIN GPIO interface connection, compatible with IEEE 802.3af/at network standards, <br/>featuring a fully isolated switch-mode power supply (SMPS) design, equipped with an onboard high-speed active cooling fan and metal heat sink| [Purchase Link](https://www.switch-science.com/products/10504?_pos=1&_sid=9114e57e6&_ss=r)  |-|
@@ -131,14 +132,14 @@ MIPI DSI screens require driver adaptation before use. The supported MIPI DSI sc
 
 | Type | Supplier | Model | Description | Resolution | Purchase Link | User Guide |
 | --- | --------- | -------- | --------------- | --------- | --------- | --------- |
-| MIPI | Waveshare | 2.8-inch MIPI LCD | IPS fully laminated capacitive touch screen | 480×640 | [Purchase Link](https://www.waveshare.com/2.8inch-dsi-lcd.htm) | [2.8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 3.4-inch MIPI LCD | Round capacitive touch screen, IPS display panel, 10-point touch | 800×800 | [Purchase Link](https://www.waveshare.com/3.4inch-dsi-lcd-c.htm) | [3.4inch DSI LCD](./display_use/display_rdkx5.md) | 
-| MIPI | Waveshare | 4.3-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 800×480 | [Purchase Link](https://www.waveshare.com/4.3inch-dsi-lcd.htm) | [4.3inch DSI LCD](./display_use/display_rdkx5.md) | 
-| MIPI | Waveshare | 7-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1024×600 | [Purchase Link](https://www.waveshare.com/7inch-dsi-lcd-c.htm) | [7inchC DSI LCD](./display_use/display_rdkx5.md) | 
-| MIPI | Waveshare | 7.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 400×1280 | [Purchase Link](https://www.waveshare.com/7.9inch-dsi-lcd.htm) | [7.9inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 8-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/8inch-dsi-lcd-c.htm) | [8inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 10.1-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/10.1inch-dsi-lcd-c.htm) | [10.1inch DSI LCD](./display_use/display_rdkx5.md) |
-| MIPI | Waveshare | 11.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 320×1480 | [Purchase Link](https://www.waveshare.com/11.9inch-dsi-lcd.htm) | [11.9inch DSI LCD](./display_use/display_rdkx5.md) |
+| MIPI | Waveshare | 2.8-inch MIPI LCD | IPS fully laminated capacitive touch screen | 480×640 | [Purchase Link](https://www.waveshare.com/2.8inch-dsi-lcd.htm) | [2.8inch DSI LCD](./display_use/display_rdkx5.md#28inch-dsi-lcd) |
+| MIPI | Waveshare | 3.4-inch MIPI LCD | Round capacitive touch screen, IPS display panel, 10-point touch | 800×800 | [Purchase Link](https://www.waveshare.com/3.4inch-dsi-lcd-c.htm) | [3.4inch DSI LCD](./display_use/display_rdkx5.md#34inch-dsi-lcd) |
+| MIPI | Waveshare | 4.3-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 800×480 | [Purchase Link](https://www.waveshare.com/4.3inch-dsi-lcd.htm) | [4.3inch DSI LCD](./display_use/display_rdkx5.md#43inch-dsi-lcd) |
+| MIPI | Waveshare | 7-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1024×600 | [Purchase Link](https://www.waveshare.com/7inch-dsi-lcd-c.htm) | [7inchC DSI LCD](./display_use/display_rdkx5.md#7inchc-dsi-lcd) |
+| MIPI | Waveshare | 7.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 400×1280 | [Purchase Link](https://www.waveshare.com/7.9inch-dsi-lcd.htm) | [7.9inch DSI LCD](./display_use/display_rdkx5.md#79inch-dsi-lcd) |
+| MIPI | Waveshare | 8-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/8inch-dsi-lcd-c.htm) | [8inch DSI LCD](./display_use/display_rdkx5.md#8inch-dsi-lcd) |
+| MIPI | Waveshare | 10.1-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle | 1280×800 | [Purchase Link](https://www.waveshare.com/10.1inch-dsi-lcd-c.htm) | [10.1inch DSI LCD](./display_use/display_rdkx5.md#101inch-dsi-lcd) |
+| MIPI | Waveshare | 11.9-inch MIPI LCD | Capacitive touch screen, IPS wide viewing angle, ultra-long screen | 320×1480 | [Purchase Link](https://www.waveshare.com/11.9inch-dsi-lcd.htm) | [11.9inch DSI LCD](./display_use/display_rdkx5.md#119inch-dsi-lcd) |
 
 ### Adapter Boards
 

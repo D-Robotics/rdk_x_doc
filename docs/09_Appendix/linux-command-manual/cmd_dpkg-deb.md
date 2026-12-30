@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## 语法说明
 
-```
+```text
   dpkg-deb [<option> ...] <command>
 ```
 

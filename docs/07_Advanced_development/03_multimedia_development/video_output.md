@@ -2083,4 +2083,4 @@ VOT 错误码如下表所示。
 | 0xa480 | HB_ERR_VOT_BUF_MANAGER_ILLEGAL_OPERATION | Buffer manger 非法的工作状态 |
 
 ## 参考代码
-VO 部分示例代码可以参考，[sample_vot](./multimedia_samples#sample_vot)和[sample_lcd](./multimedia_samples#sample_lcd)。
+VO 部分示例代码可以参考，[sample_vot](./multimedia_samples.md#sample_vot) 和 [sample_lcd](./multimedia_samples.md#sample_lcd)。

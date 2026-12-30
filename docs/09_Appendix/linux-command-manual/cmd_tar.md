@@ -12,13 +12,13 @@ sidebar_position: 1
 
 ## 语法说明
 
-```
+```bash
 tar [OPTION...] [FILE]...
 ```
 
 ## 选项说明
 
-```
+```text
 -A, --catenate, --concatenate   追加 tar 文件至归档
 -c, --create               创建一个新归档
 -d, --diff, --compare      找出归档和文件系统的差异
@@ -319,7 +319,7 @@ tar [OPTION...] [FILE]...
 
 压缩文件 非打包
 
-```
+```bash
 touch a.c       
 tar -czvf test.tar.gz a.c   //压缩 a.c文件为test.tar.gz
 ```
@@ -332,14 +332,14 @@ tar -czvf test.tar.gz a.c   //压缩 a.c文件为test.tar.gz
 
 列出压缩文件内容
 
-```
+```bash
 tar -tzvf test.tar.gz 
 -rw-r--r-- root/root     0 2010-05-24 16:51:59 a.c
 ```
 
 解压文件
 
-```
+```bash
 tar -xzvf test.tar.gz 
 a.c
 ```

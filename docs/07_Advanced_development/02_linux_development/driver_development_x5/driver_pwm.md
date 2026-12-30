@@ -82,7 +82,7 @@ x5.dtsi 中的节点主要声明 SoC 共有特性，和具体电路板无关，�
 
 尽管 pwm 和 lpwm 都属于 pwmchip，但 PWM/LPWM 下含的设备数量不一致，所以无法通过 aliases 固定序号，因此在板端操作 pwm 时，需要 cat pwmchip 下的 device/uevent，查看 pwm 地址是否与目标 pwm 地址是否一致。以 pwm0 为例，在板端使用以下命令查看 pwmchip 的 uevent
 
-```
+```bash
 root@ubuntu:~# cat /sys/class/pwm/pwmchip0/device/uevent
 DRIVER=drobot-pwm
 OF_NAME=pwm
@@ -108,7 +108,7 @@ MODALIAS=of:NpwmT(null)Cd-robotics,pwm
 
 
 除了上述手动查表的方法来确认对应关系以外，我们还可以直接通过 `hb_gpioinfo  | grep pwm` 命令，直接查询到已经使用了的 pwm 相关引脚。其中 403、404、356 等等是该引脚的 gpio 编号，和 40pin 的序号不是一个概念。
-```
+```bash
 root@ubuntu:~# hb_gpioinfo  | grep pwm
         line 24:        unnamed input                             LSIO_SPI3_SCLK        403      pinctrl_lpwm1_0
         line 25:        unnamed input                             LSIO_SPI3_SSN         404      pinctrl_lpwm1_1

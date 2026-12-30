@@ -8,7 +8,7 @@ The **rdk-backup** command backs up the current system into an image file.
 
 ## Syntax
 
-```
+```bash
 sudo rdk-backup [dir]
 ```
 
@@ -22,7 +22,7 @@ The packaging directory is ignored while the image is being produced.
 
 Network access is required first; **rdk-backup** downloads and installs tools it needs during execution.
 
-```
+```bash
 sudo rdk-backup
 ```
 
