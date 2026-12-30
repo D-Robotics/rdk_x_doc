@@ -1,4 +1,5 @@
 ---
+description: "RDK X 系列各版本的系统镜像、功能与已知问题。"
 sidebar_position: 1
 ---
 

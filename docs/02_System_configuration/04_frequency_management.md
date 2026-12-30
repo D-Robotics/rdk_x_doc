@@ -1,4 +1,5 @@
 ---
+description: "查看和调整开发板的温度控制与 CPU 频率。"
 sidebar_position: 4
 ---
 

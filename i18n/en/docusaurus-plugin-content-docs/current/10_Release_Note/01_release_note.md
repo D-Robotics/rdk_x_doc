@@ -1,4 +1,5 @@
 ---
+description: "System images, features, and known issues for each RDK X series release."
 sidebar_position: 1
 ---
 

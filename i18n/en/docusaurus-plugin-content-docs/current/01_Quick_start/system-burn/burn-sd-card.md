@@ -261,3 +261,12 @@ After flashing, follow these steps for the first power-on:
 
 If the development board shows no output for more than 2 minutes after power-on, the board has failed to boot normally. Connect a serial cable to debug the board, and see [Q7 in the FAQ](../../08_FAQ/01_hardware_and_system.md#q7-what-could-cause-the-board-to-fail-to-boot-show-nothing-on-power-up-or-keep-rebooting-how-to-troubleshoot) for troubleshooting.
 
+## Next steps
+
+After boot verification succeeds, continue based on how you use the board:
+
+- **With a display**: once the desktop appears, see [Remote Login](../remote_login.md) to connect from your computer over SSH or VNC, or run the image classification example in [Image Classification Algorithm Example](../classification.md) directly on the board.
+- **Without a display**: see [Remote Login](../remote_login.md) to log in over the serial console or SSH.
+
+[Upgrade miniboot](./upgrade-miniboot.md) only when the board fails to boot normally. A board that boots normally does not need a firmware upgrade.
+

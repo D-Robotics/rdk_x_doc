@@ -1,4 +1,5 @@
 ---
+description: "通过 40 针排针的串口与外部设备通信。"
 sidebar_position: 4
 ---
 

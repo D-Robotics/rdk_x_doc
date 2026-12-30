@@ -1,4 +1,5 @@
 ---
+description: "列出 RDK 开发板支持的摄像头、显示屏、音频板和其他配件。"
 sidebar_position: 8
 ---
 

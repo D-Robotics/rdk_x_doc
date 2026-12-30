@@ -1,4 +1,5 @@
 ---
+description: "Cameras, displays, audio boards, and other accessories supported by the RDK boards."
 sidebar_position: 8
 ---
 

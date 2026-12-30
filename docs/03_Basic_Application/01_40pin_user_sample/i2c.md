@@ -1,4 +1,5 @@
 ---
+description: "通过 40 针排针的 I2C 总线连接传感器和其他外设。"
 sidebar_position: 5
 ---
 
