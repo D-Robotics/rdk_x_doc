@@ -18,7 +18,17 @@ import DocScope from '@site/src/components/DocScope';
 
 :::
 
-欢迎用户使用，具体方法请参考**系统烧录**章节。
+<DocScope products="RDK-X5">
+
+欢迎用户使用，具体方法请参考 [烧录概述](./01_Quick_start/system-burn/overview.md) 章节。
+
+</DocScope>
+
+<DocScope products="RDK-X3">
+
+欢迎用户使用，具体方法请参考 [系统烧录](/install_os) 章节。
+
+</DocScope>
 
 <DocScope products="RDK-X3">
 
