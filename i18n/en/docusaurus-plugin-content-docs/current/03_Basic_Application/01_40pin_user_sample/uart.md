@@ -1,4 +1,5 @@
 ---
+description: "Communicate with external devices through the UART on the 40-pin header."
 sidebar_position: 4
 ---
 

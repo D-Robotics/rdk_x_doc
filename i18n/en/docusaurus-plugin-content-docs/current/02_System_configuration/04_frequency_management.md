@@ -1,4 +1,5 @@
 ---
+description: "Check and adjust the board’s thermal control and CPU frequency."
 sidebar_position: 4
 ---
 # 2.4 Thermal Control and CPU Frequency Management

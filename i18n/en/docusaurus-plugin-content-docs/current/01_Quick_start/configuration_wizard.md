@@ -1,5 +1,7 @@
 ---
 sidebar_position: 3
+sidebar_versions: '>=3.0.0'
+sidebar_products: RDK X3, RDK X3 Module
 ---
 # 1.3 Getting Started Configuration
 

@@ -1,4 +1,5 @@
 ---
+description: "Connect sensors and other peripherals through the I2C bus on the 40-pin header."
 sidebar_position: 5
 ---
 
