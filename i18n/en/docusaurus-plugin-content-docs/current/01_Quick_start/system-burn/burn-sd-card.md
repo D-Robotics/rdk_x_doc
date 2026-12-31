@@ -64,20 +64,7 @@ The RDK X5 Module has onboard eMMC and supports both microSD cards and eMMC as s
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
-2. Enter the selected version directory, for example `rdk_os_3.5.0-2026-4-9/`, and click the image file name to download it. The directory contains the following files:
-
-    | File | Size | Description |
-    | --- | --- | --- |
-    | `rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img.xz` | about 2.77 GB | Desktop version system image |
-    | `rdk-x5-ubuntu22-preinstalled-server-3.5.0-arm64.img.xz` | about 2.23 GB | Server version system image |
-    | `rdk-x5-ubuntu22-preinstalled-desktop-3.5.0-arm64.img.xz.md5sum` | about 90 bytes | MD5 checksum file for the desktop image |
-    | `rdk-x5-ubuntu22-preinstalled-server-3.5.0-arm64.img.xz.md5sum` | about 89 bytes | MD5 checksum file for the server image |
-
-    :::warning Do not flash the `.md5sum` file
-
-    The `.img.xz.md5sum` files are small text files containing checksums. They are not system images and cannot be flashed. Select only the `.img.xz` file.
-
-    :::
+2. Enter the selected version directory and download the file whose name ends with `.img.xz` (about 2–3 GB).
 
     :::info Image types
 
