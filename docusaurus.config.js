@@ -11,6 +11,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 import remarkDirective from "remark-directive";
 import remarkDocScope from "./src/remark/remark-doc-scope.js";
 
+const guajiAssistantOrigin = process.env.GUAJI_ASSISTANT_ORIGIN?.trim();
 
 const buildProduct = process.env.DOC_BUILD_PRODUCT?.trim() || "";
 const buildVersion = process.env.DOC_BUILD_VERSION?.trim() || "";
@@ -230,7 +231,7 @@ const config = {
     ],
   ],
   plugins:  [
-    '@d-robotics/docusaurus-plugin-guaji',
+    ['@d-robotics/docusaurus-plugin-guaji', guajiAssistantOrigin ? { assistantOrigin: guajiAssistantOrigin } : {}],
     require.resolve("./src/plugins/sidebar-scope-config-plugin"),
     require.resolve("./src/plugins/locale-aware-404-plugin"),
     "docusaurus-plugin-image-zoom",
