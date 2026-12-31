@@ -240,6 +240,10 @@ RDK X5 Module 作为核心板，集成了 D-Robotics Sunrise®5 智能计算芯�
 
 ## MIPI Camera 接口{#mipi_port}
 
+:::caution
+重要提示：严禁在开发板未断电的情况下插拔摄像头，否则非常容易烧坏摄像头模组。连接或更换摄像头前，请先断开开发板的所有电源。
+:::
+
 <DocScope versions=">=3.5.0" products="RDK X5">
 
 开发板提供 2 路 22pin MIPI CSI 接口(接口 5)，可实现 2 路 MIPI 摄像头的接入,支持双目相机的接入。目前开发板适配了多种规格的摄像头模组，模组型号、规格如下：
@@ -345,10 +349,6 @@ root@ubuntu:~# i2cdetect -y -r 4
 ```
 
 </DocScope>
-
-:::caution
-重要提示：严禁在开发板未断电的情况下插拔摄像头，否则非常容易烧坏摄像头模组。
-:::
 
 ## LCD 显示接口
 

@@ -99,7 +99,8 @@ This section is intended for users who log in to the development board using RDK
 - RDK Studio download links:
 - [Click here to download the Windows version](https://developer.d-robotics.cc/en/rdkstudio)
 
-- For more guidance on using RDK Studio, please refer to the [RDK Studio User Guide](https://developer.d-robotics.cc/rdk_studio_doc/quick-start/install-and-login)
+- For RDK Studio account sign-in guidance, see [Install and sign in](https://developer.d-robotics.cc/rdk_studio_doc/en/quick-start/install-and-login)
+- To connect RDK Studio to the development board, see [Connect a device](https://developer.d-robotics.cc/rdk_studio_doc/en/quick-start/connect-device/)
 
 :::
 
